@@ -58,3 +58,5 @@ hpwaterLevels/CR_HP_WaterLevel_20220421.csv
 .positai
 
 data/flatFilesforApp/CombinedData_df_list.rds
+
+.RDataTmp2

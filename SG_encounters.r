@@ -4486,3 +4486,20 @@ allNotes <- WGFP_GhostTags2026 %>%
   left_join(WGFP_GhostTags2025, by = "TagID")
 
 write_csv(allNotes, "GhostTags2026WorkingCopy.csv")
+##############
+#my tags from the sheet i just filled out
+guess_encoding("GhostTags2026_finalpropsed.csv")
+
+GhostTags2026_finalpropsed <- read_csv("GhostTags2026_finalpropsed.csv", locale = locale(encoding = "ISO-8859-1")) %>%
+  mutate(TagID = as.character(TagID))
+
+# already known ghost tags
+ghostTags <- indiv_datasets_list$ghostdata
+#wnat to combine notes
+combinedNotes <- ghostTags %>%
+  left_join(GhostTags2026_finalpropsed, by = "TagID", suffix = c("_ghostTagsNotes", "_NewDataComemnts"))
+  
+write_csv(combinedNotes, "ghostTagsOnlytoCombineNOtes.csv")
+
+#wan tto get 2 files: one to put in working copy folder
+x <- 
