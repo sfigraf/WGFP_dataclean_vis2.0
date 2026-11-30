@@ -12,6 +12,7 @@ library(plotly)
 
 ####want to do all movements, species graph, etc
 #exlcude no movements?
+#this is just the df from movementsList
 movements <- readRDS("movements.rds")
 
 # define antenna order: upstream to downstream

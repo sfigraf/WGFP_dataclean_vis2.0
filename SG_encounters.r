@@ -4476,3 +4476,13 @@ setdiff(unique(movements$det_type), unique(movements_old$det_type))
 names(movements)
 x1 <- movements %>%
   right_join(movements_old)
+#######ghost tags 2026
+WGFP_GhostTags2025 <- read_csv("WGFP_GhostTags2025.csv") %>%
+  select(TagID, Analysis, Notes)
+WGFP_GhostTags2026 <- read_csv("WGFP_GhostTags2026.csv") %>%
+  select(TagID, Total)
+
+allNotes <- WGFP_GhostTags2026 %>%
+  left_join(WGFP_GhostTags2025, by = "TagID")
+
+write_csv(allNotes, "GhostTags2026WorkingCopy.csv")

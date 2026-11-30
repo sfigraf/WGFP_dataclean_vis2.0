@@ -1,0 +1,618 @@
+TagID,Fall 2020,Spring 2021,Summer 2021,Fall 2021,Spring 2022,Fall 2022,Summer 2023,Fall 2024,Spring 2025,Summer 2025,Fall 2025,Total,Ghost,Analysis,Notes
+230000142513,0,0,1,1,1,0,1,1,1,1,1,8,Flag,Confirmed ghost tag,Already flagged as a tag with no release data
+230000228344,1,1,1,1,1,1,1,1,1,1,1,11,Flag,Confirmed ghost tag,
+230000228378,1,1,1,1,1,1,1,1,1,1,1,11,Flag,Confirmed ghost tag,
+230000228406,1,1,1,1,1,1,1,1,1,1,1,11,Flag,Confirmed ghost tag,
+230000228448,1,1,1,1,1,1,1,1,1,1,1,11,Flag,Confirmed ghost tag,
+230000229079,1,1,1,1,1,1,1,1,1,1,1,11,Flag,Confirmed ghost tag,qaqc
+230000228052,1,1,1,1,1,1,1,1,0,1,1,10,Flag,Confirmed ghost tag,
+230000228077,1,1,1,1,1,0,1,1,1,1,1,10,Flag,Confirmed ghost tag,
+230000228138,0,1,1,1,1,1,1,1,1,1,1,10,Flag,Confirmed ghost tag,
+230000228325,1,1,1,1,1,1,1,1,0,1,1,10,Flag,Confirmed ghost tag,
+230000228417,0,1,1,1,1,1,1,1,1,1,1,10,Flag,Confirmed ghost tag,
+230000228420,0,1,1,1,1,1,1,1,1,1,1,10,Flag,Confirmed ghost tag,qaqc
+230000228836,0,1,1,1,1,1,1,1,1,1,1,10,Flag,Confirmed ghost tag,
+230000228848,1,1,1,1,1,1,1,1,0,1,1,10,Flag,Confirmed ghost tag,
+230000228875,0,1,1,1,1,1,1,1,1,1,1,10,Flag,Confirmed ghost tag,
+230000228948,0,1,1,1,1,1,1,1,1,1,1,10,Flag,Confirmed ghost tag,
+230000228959,0,1,1,1,1,1,1,1,1,1,1,10,Flag,Confirmed ghost tag,
+230000142619,0,0,1,1,1,1,1,1,1,1,1,9,Flag,Confirmed ghost tag,qaqc - 7/26 ghost date on app vs 7/28 in excel
+230000142639,0,0,1,1,1,1,1,1,1,1,1,9,Flag,Confirmed ghost tag,
+230000142733,0,0,1,1,1,1,1,1,1,1,1,9,Flag,Confirmed ghost tag,
+230000228341,0,0,1,1,1,1,1,1,1,1,1,9,Flag,Confirmed ghost tag,
+230000228357,0,0,1,1,1,1,1,1,1,1,1,9,Flag,Confirmed ghost tag,
+230000228405,1,1,1,1,1,1,1,0,1,1,0,9,Flag,Confirmed ghost tag,
+230000228795,0,1,1,1,1,1,1,0,1,1,1,9,Flag,Confirmed ghost tag,qaqc
+230000228939,0,1,1,1,1,1,1,1,1,0,1,9,Flag,Confirmed ghost tag,
+230000229036,0,0,1,1,1,1,1,1,1,1,1,9,Flag,Confirmed ghost tag,
+230000229056,0,1,1,1,0,1,1,1,1,1,1,9,Flag,Confirmed ghost tag,
+230000229074,1,1,1,1,1,0,1,1,0,1,1,9,Flag,Confirmed ghost tag,
+230000272225,0,0,1,1,1,1,1,1,1,1,1,9,Flag,Confirmed ghost tag,
+230000272664,0,0,1,1,1,1,1,1,1,1,1,9,Flag,Confirmed ghost tag,qaqc
+230000272788,0,0,1,1,1,1,1,1,1,1,1,9,Flag,Confirmed ghost tag,
+230000142590,0,0,1,1,1,1,0,1,1,1,1,8,Flag,Confirmed ghost tag,
+230000142611,0,0,1,1,1,1,0,1,1,1,1,8,Flag,Confirmed ghost tag,
+230000142998,0,0,0,1,1,1,1,1,1,1,1,8,Flag,Confirmed ghost tag,
+230000224236,0,0,0,1,1,1,1,1,1,1,1,8,Flag,Confirmed ghost tag,
+230000224263,0,0,0,1,1,1,1,1,1,1,1,8,Flag,Confirmed ghost tag,qaqc
+230000224319,0,0,0,1,1,1,1,1,1,1,1,8,Flag,Confirmed ghost tag,
+230000228007,0,0,1,1,0,1,1,1,1,1,1,8,Flag,Confirmed ghost tag,
+230000228030,1,1,1,1,1,1,1,0,1,0,0,8,Flag,Confirmed ghost tag,
+230000228426,1,1,1,1,0,1,1,0,0,1,1,8,Flag,Confirmed ghost tag,
+230000228453,1,1,1,1,1,1,1,0,0,1,0,8,Flag,Confirmed ghost tag,
+230000228574,1,0,1,1,1,1,1,0,1,0,1,8,Flag,Confirmed ghost tag,qaqc
+230000228747,1,0,1,1,1,1,0,0,1,1,1,8,Flag,Confirmed ghost tag,
+230000228793,0,1,1,0,1,0,1,1,1,1,1,8,Flag,Confirmed ghost tag,
+230000228925,0,1,1,1,1,0,0,1,1,1,1,8,Flag,Confirmed ghost tag,
+230000229030,0,0,1,1,1,1,1,1,0,1,1,8,Flag,Confirmed ghost tag,
+230000229068,0,1,1,1,1,0,1,1,1,0,1,8,Flag,Confirmed ghost tag,
+230000229075,1,1,0,1,1,0,0,1,1,1,1,8,Flag,Confirmed ghost tag,qaqc
+230000229099,0,1,1,1,1,1,0,0,1,1,1,8,Flag,Confirmed ghost tag,
+230000272011,0,0,1,1,1,0,1,1,1,1,1,8,Flag,Confirmed ghost tag,
+230000272037,0,0,1,1,1,1,0,1,1,1,1,8,Flag,Confirmed ghost tag,
+230000272094,0,0,1,1,1,1,1,0,1,1,1,8,Flag,Confirmed ghost tag,
+230000272112,0,0,1,1,1,1,0,1,1,1,1,8,Flag,Confirmed ghost tag,
+230000272147,0,0,1,1,1,0,1,1,1,1,1,8,Flag,Confirmed ghost tag,qaqc
+230000272294,0,0,0,1,1,1,1,1,1,1,1,8,Flag,Confirmed ghost tag,
+230000272539,0,0,1,1,0,1,1,1,1,1,1,8,Flag,Confirmed ghost tag,
+230000272561,0,0,1,1,1,1,0,1,1,1,1,8,Flag,Confirmed ghost tag,
+230000272652,0,0,1,1,1,1,0,1,1,1,1,8,Flag,Confirmed ghost tag,
+230000272886,0,0,1,1,0,1,1,1,1,1,1,8,Flag,Confirmed ghost tag,
+230000272927,0,0,1,1,0,1,1,1,1,1,1,8,Flag,Confirmed ghost tag,qaqc
+230000142518,0,0,1,1,0,1,1,1,1,1,0,7,Flag,Confirmed ghost tag,
+230000142521,0,0,1,1,0,1,0,1,1,1,1,7,Flag,Confirmed ghost tag,
+230000142591,0,0,0,1,0,1,1,1,1,1,1,7,Flag,Confirmed ghost tag,
+230000142640,0,0,1,1,1,1,1,0,1,0,1,7,Flag,Confirmed ghost tag,
+230000224069,0,0,0,1,1,1,0,1,1,1,1,7,Flag,Confirmed ghost tag,
+230000224189,0,0,0,1,0,1,1,1,1,1,1,7,Flag,Confirmed ghost tag,qaqc
+230000224349,0,0,0,1,1,0,1,1,1,1,1,7,Flag,Confirmed ghost tag,
+230000224445,0,0,1,1,1,1,1,1,0,0,1,7,Flag,Confirmed ghost tag,
+230000224507,0,0,1,1,1,1,0,0,1,1,1,7,Flag,Confirmed ghost tag,
+230000228038,1,1,1,1,1,1,1,0,0,0,0,7,Flag,Confirmed ghost tag,
+230000228040,0,0,0,0,1,1,1,1,1,1,1,7,Flag,Confirmed ghost tag,
+230000228142,1,1,1,1,1,1,1,0,0,0,0,7,Flag,Confirmed ghost tag,qaqc
+230000228461,0,1,0,1,0,1,0,1,1,1,1,7,Flag,Confirmed ghost tag,
+230000228464,0,1,1,1,0,1,1,1,1,0,0,7,Flag,Confirmed ghost tag,
+230000228465,0,0,1,1,1,1,0,1,1,1,0,7,Flag,Confirmed ghost tag,
+230000228545,0,0,0,0,1,1,1,1,1,1,1,7,Flag,Confirmed ghost tag,
+230000228626,1,1,1,1,0,1,0,1,0,0,1,7,Flag,Confirmed ghost tag,
+230000228672,0,1,1,1,1,1,1,1,0,0,0,7,Flag,Confirmed ghost tag,qaqc
+230000228689,0,1,1,0,1,1,1,1,0,0,1,7,Flag,Confirmed ghost tag,
+230000229023,0,0,1,1,0,1,0,1,1,1,1,7,Flag,Confirmed ghost tag,
+230000229055,0,1,1,1,0,1,1,1,1,0,0,7,Flag,Confirmed ghost tag,
+230000272071,0,0,1,1,0,0,1,1,1,1,1,7,Flag,Confirmed ghost tag,
+230000272108,0,0,1,1,0,1,1,0,1,1,1,7,Flag,Confirmed ghost tag,
+230000272178,0,0,1,1,1,0,0,1,1,1,1,7,Flag,Confirmed ghost tag,qaqc
+230000272226,0,0,1,1,1,0,0,1,1,1,1,7,Flag,Confirmed ghost tag,
+230000272230,0,0,1,0,0,1,1,1,1,1,1,7,Flag,Confirmed ghost tag,
+230000272238,0,0,0,0,1,1,1,1,1,1,1,7,Flag,Confirmed ghost tag,
+230000272242,0,0,1,1,0,1,1,1,0,1,1,7,Flag,Confirmed ghost tag,
+230000272254,0,0,1,0,0,1,1,1,1,1,1,7,Flag,Confirmed ghost tag,
+230000272284,0,0,0,1,1,1,0,1,1,1,1,7,Flag,Confirmed ghost tag,qaqc
+230000272360,0,0,1,0,0,1,1,1,1,1,1,7,Flag,Confirmed ghost tag,
+230000272612,0,0,1,1,1,1,0,1,0,1,1,7,Flag,Confirmed ghost tag,
+230000272621,0,0,0,1,1,0,1,1,1,1,1,7,Flag,Confirmed ghost tag,
+230000272639,0,0,0,1,0,1,1,1,1,1,1,7,Flag,Confirmed ghost tag,
+230000272659,0,0,1,1,1,1,1,1,0,0,1,7,Flag,Confirmed ghost tag,
+230000272699,0,0,0,1,0,1,1,1,1,1,1,7,Flag,Confirmed ghost tag,qaqc
+230000272781,0,0,1,1,1,0,1,1,0,1,1,7,Flag,Confirmed ghost tag,
+230000272891,0,0,1,1,0,0,1,1,1,1,1,7,Flag,Confirmed ghost tag,
+230000142649,0,0,1,1,1,1,1,0,1,0,0,6,Flag,Confirmed ghost tag,
+230000142663,0,0,0,0,0,1,1,1,1,1,1,6,Flag,Confirmed ghost tag,
+230000142668,0,0,0,0,0,1,1,1,1,1,1,6,Flag,Confirmed ghost tag,
+230000143053,0,0,0,0,0,1,1,1,1,1,1,6,Flag,Confirmed ghost tag,qaqc
+230000143070,0,0,0,0,0,1,1,1,1,1,1,6,Flag,Confirmed ghost tag,
+230000143499,0,0,0,0,0,1,1,1,1,1,1,6,Flag,Confirmed ghost tag,
+230000143514,0,0,0,0,0,1,1,1,1,1,1,6,Flag,Confirmed ghost tag,
+230000143653,0,0,0,0,0,1,1,1,1,1,1,6,Flag,Confirmed ghost tag,
+230000224086,0,0,0,0,0,1,1,1,1,1,1,6,Flag,Confirmed ghost tag,
+230000224122,0,0,0,1,1,0,1,1,1,0,1,6,Flag,Confirmed ghost tag,qaqc
+230000224583,0,1,0,1,1,0,1,0,1,1,0,6,Flag,Confirmed ghost tag,
+230000228050,1,1,0,0,1,0,1,1,1,0,0,6,Flag,Confirmed ghost tag,
+230000228056,0,0,1,1,0,1,1,1,1,0,0,6,Flag,Confirmed ghost tag,
+230000228060,0,0,0,0,1,1,1,0,1,1,1,6,Flag,Confirmed ghost tag,
+230000228075,0,1,1,1,1,0,1,0,1,0,0,6,Flag,Confirmed ghost tag,
+230000228343,1,0,1,0,1,0,1,1,0,1,0,6,Flag,Confirmed ghost tag,qaqc
+230000228441,0,0,1,0,0,1,1,1,1,0,1,6,Flag,Confirmed ghost tag,
+230000228445,0,0,0,1,1,0,1,1,1,0,1,6,Flag,Confirmed ghost tag,
+230000228487,1,1,1,1,0,1,1,0,0,0,0,6,Flag,Confirmed ghost tag,
+230000228641,0,1,1,1,1,1,0,0,1,0,0,6,Flag,Confirmed ghost tag,
+230000228785,0,1,1,1,1,1,1,0,0,0,0,6,Flag,Confirmed ghost tag,
+230000228789,0,1,1,1,1,0,1,1,0,0,0,6,Flag,Confirmed ghost tag,qaqc
+230000228797,0,0,1,1,0,0,1,1,0,1,1,6,Flag,Confirmed ghost tag,
+230000228805,0,0,0,1,1,0,1,1,1,1,0,6,Flag,Confirmed ghost tag,
+230000229033,1,1,1,1,1,1,0,0,0,0,0,6,Flag,Confirmed ghost tag,
+230000229046,1,1,1,1,1,1,0,0,0,0,0,6,Flag,Confirmed ghost tag,
+230000272034,0,0,0,1,0,0,1,1,1,1,1,6,Flag,Confirmed ghost tag,
+230000272159,0,0,0,0,1,1,1,1,1,1,0,6,Flag,Confirmed ghost tag,qaqc
+230000272184,0,0,1,1,1,0,0,0,1,1,1,6,Flag,Confirmed ghost tag,
+230000272297,0,0,0,1,0,0,1,1,1,1,1,6,Flag,Confirmed ghost tag,
+230000272337,0,0,1,0,1,1,1,1,1,0,0,6,Flag,Confirmed ghost tag,
+230000272381,0,0,0,0,0,1,1,1,1,1,1,6,Flag,Confirmed ghost tag,
+230000272391,0,0,0,0,1,0,1,1,1,1,1,6,Flag,Confirmed ghost tag,
+230000272418,0,0,1,0,1,1,0,1,0,1,1,6,Flag,Confirmed ghost tag,qaqc
+230000272429,0,0,1,0,0,1,1,0,1,1,1,6,Flag,Confirmed ghost tag,
+230000272465,0,0,1,1,1,1,1,0,1,0,0,6,Flag,Confirmed ghost tag,
+230000272472,0,0,1,0,1,0,0,1,1,1,1,6,Flag,Confirmed ghost tag,
+230000272538,0,0,0,0,1,1,1,1,0,1,1,6,Flag,Confirmed ghost tag,
+230000272682,0,0,0,1,0,1,0,1,1,1,1,6,Flag,Confirmed ghost tag,
+230000272685,0,0,1,0,1,0,1,1,1,0,1,6,Flag,Confirmed ghost tag,qaqc
+230000272768,0,0,1,0,1,1,0,0,1,1,1,6,Flag,Confirmed ghost tag,
+230000272832,0,0,1,0,0,0,1,1,1,1,1,6,Flag,Confirmed ghost tag,
+230000272961,0,0,0,0,0,1,1,1,1,1,1,6,Flag,Confirmed ghost tag,
+230000272989,0,0,0,1,0,1,1,1,1,1,0,6,Flag,Confirmed ghost tag,
+226001581475,0,1,0,1,1,1,0,0,1,0,0,5,Flag,Confirmed ghost tag,
+230000142594,0,0,0,0,1,1,0,1,1,1,0,5,Flag,Confirmed ghost tag,qaqc
+230000142602,0,0,1,1,1,1,1,0,0,0,0,5,Flag,Confirmed ghost tag,
+230000142659,0,0,1,1,0,0,1,0,1,1,0,5,Flag,Confirmed ghost tag,
+230000142661,0,0,0,1,0,1,0,1,1,1,0,5,Flag,Confirmed ghost tag,
+230000142825,0,0,0,0,0,1,1,1,0,1,1,5,Flag,Confirmed ghost tag,
+230000224113,0,0,0,1,1,1,1,0,0,1,0,5,Flag,Confirmed ghost tag,
+230000224158,0,0,0,1,1,1,0,1,1,0,0,5,Flag,Confirmed ghost tag,qaqc
+230000224243,0,0,0,1,1,1,1,0,0,1,0,5,Flag,Confirmed ghost tag,
+230000224447,0,0,0,1,1,1,1,0,1,0,0,5,Flag,Confirmed ghost tag,
+230000224450,0,0,1,1,1,1,0,0,0,1,0,5,Flag,Confirmed ghost tag,
+230000224550,0,0,1,1,0,1,0,0,0,1,1,5,Flag,Confirmed ghost tag,
+230000228019,1,1,1,1,1,0,0,0,0,0,0,5,Flag,Confirmed ghost tag,
+230000228041,0,0,1,1,1,1,1,0,0,0,0,5,Flag,Confirmed ghost tag,qaqc
+230000228093,1,0,1,1,1,1,0,0,0,0,0,5,Flag,Confirmed ghost tag,
+230000228449,0,0,0,1,1,1,0,0,1,1,0,5,Flag,Confirmed ghost tag,
+230000228458,0,1,1,1,1,1,0,0,0,0,0,5,Flag,Confirmed ghost tag,
+230000228494,1,1,0,1,0,1,0,1,0,0,0,5,Flag,Confirmed ghost tag,
+230000228531,0,1,1,1,1,1,0,0,0,0,0,5,Flag,Confirmed ghost tag,
+230000228609,0,1,1,1,1,1,0,0,0,0,0,5,Flag,Confirmed ghost tag,qaqc
+230000228621,0,1,1,1,1,1,0,0,0,0,0,5,Flag,Confirmed ghost tag,
+230000228654,0,1,1,1,1,1,0,0,0,0,0,5,Flag,Confirmed ghost tag,
+230000228669,0,1,1,1,1,1,0,0,0,0,0,5,Flag,Confirmed ghost tag,
+230000228683,0,1,0,1,1,0,0,0,0,1,1,5,Flag,Confirmed ghost tag,
+230000228698,0,1,1,1,1,1,0,0,0,0,0,5,Flag,Confirmed ghost tag,
+230000228886,0,0,0,0,1,1,1,0,0,1,1,5,Flag,Confirmed ghost tag,qaqc
+230000228926,0,1,1,1,1,1,0,0,0,0,0,5,Flag,Confirmed ghost tag,
+230000228931,0,1,1,1,1,0,0,0,1,0,0,5,Flag,Confirmed ghost tag,
+230000228935,0,1,1,1,1,1,0,0,0,0,0,5,Flag,Confirmed ghost tag,
+230000228976,0,1,1,1,1,1,0,0,0,0,0,5,Flag,Confirmed ghost tag,
+230000229006,1,0,1,1,1,1,0,0,0,0,0,5,Flag,Confirmed ghost tag,
+230000229058,1,1,1,1,1,0,0,0,0,0,0,5,Flag,Confirmed ghost tag,qaqc
+230000272020,0,0,1,1,1,1,0,0,1,0,0,5,Flag,Confirmed ghost tag,
+230000272052,0,0,1,1,0,1,1,0,0,0,1,5,Flag,Confirmed ghost tag,
+230000272056,0,0,1,0,1,1,1,0,1,0,0,5,Flag,Confirmed ghost tag,
+230000272066,0,0,1,0,1,0,0,1,0,1,1,5,Flag,Confirmed ghost tag,
+230000272096,0,0,1,1,1,1,1,0,0,0,0,5,Flag,Confirmed ghost tag,
+230000272143,0,0,1,1,0,1,0,0,0,1,1,5,Flag,Confirmed ghost tag,qaqc
+230000272251,0,0,0,0,1,1,1,0,1,0,1,5,Flag,Confirmed ghost tag,
+230000272258,0,0,0,1,1,1,0,0,1,0,1,5,Flag,Confirmed ghost tag,
+230000272365,0,0,1,0,0,1,1,0,1,1,0,5,Flag,Confirmed ghost tag,
+230000272448,0,0,0,1,1,1,0,0,1,1,0,5,Flag,Confirmed ghost tag,
+230000272502,0,0,0,0,1,0,1,1,0,1,1,5,Flag,Confirmed ghost tag,
+230000272622,0,0,1,0,1,1,1,0,0,1,0,5,Flag,Confirmed ghost tag,qaqc
+230000272866,0,0,1,1,1,0,1,0,1,0,0,5,Flag,Confirmed ghost tag,
+230000272870,0,0,0,1,0,1,1,1,0,0,1,5,Flag,Confirmed ghost tag,
+230000272938,0,0,0,1,0,1,1,0,1,1,0,5,Flag,Confirmed ghost tag,
+230000142603,0,0,1,1,1,1,0,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000142644,0,0,1,1,1,0,1,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000142988,0,0,0,0,1,1,0,1,0,0,1,4,Flag,Confirmed ghost tag,qaqc
+230000142997,0,0,0,1,0,1,0,1,0,0,1,4,Flag,Confirmed ghost tag,
+230000143666,0,0,0,0,0,1,1,1,0,0,1,4,Flag,Confirmed ghost tag,
+230000224033,0,0,0,0,1,1,1,1,0,0,0,4,Flag,Confirmed ghost tag,
+230000224053,0,0,0,1,1,1,1,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000224097,0,0,0,1,0,1,1,1,0,0,0,4,Flag,Confirmed ghost tag,
+230000224125,0,0,0,1,1,0,0,1,1,0,0,4,Flag,Confirmed ghost tag,qaqc
+230000224214,0,0,0,1,1,1,1,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000224372,0,0,0,1,1,1,1,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000224384,0,0,0,0,1,1,1,0,1,0,0,4,Flag,Confirmed ghost tag,
+230000224448,0,0,1,1,1,1,0,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000224474,0,0,0,1,1,1,0,0,1,0,0,4,Flag,Confirmed ghost tag,
+230000224518,0,0,1,1,1,1,0,0,0,0,0,4,Flag,Confirmed ghost tag,qaqc
+230000224571,0,0,1,1,1,1,0,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000228607,0,1,1,1,1,0,0,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000228790,0,1,1,1,1,0,0,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000228794,1,0,0,1,0,1,1,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000228842,1,0,1,1,1,0,0,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000228862,0,0,0,0,1,0,1,1,0,0,1,4,Flag,Confirmed ghost tag,qaqc
+230000228872,0,1,1,0,0,1,1,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000228911,0,1,0,1,1,1,0,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000228918,0,0,1,1,1,1,0,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000229034,0,1,1,1,1,0,0,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000229049,1,1,1,0,0,1,0,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000229053,0,1,1,1,1,0,0,0,0,0,0,4,Flag,Confirmed ghost tag,qaqc
+230000229059,0,0,0,1,1,1,0,0,1,0,0,4,Flag,Confirmed ghost tag,
+230000272117,0,0,0,1,0,0,1,1,1,0,0,4,Flag,Confirmed ghost tag,
+230000272239,0,0,1,0,1,1,0,0,0,1,0,4,Flag,Confirmed ghost tag,
+230000272261,0,0,1,1,1,1,0,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000272371,0,0,1,1,1,1,0,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000272453,0,0,1,1,1,1,0,0,0,0,0,4,Flag,Confirmed ghost tag,qaqc
+230000272635,0,0,1,1,1,1,0,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000272660,0,0,0,1,0,1,1,0,1,0,0,4,Flag,Confirmed ghost tag,
+230000272677,0,0,1,1,1,1,0,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000272680,0,0,1,1,1,1,0,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000272715,0,0,1,1,1,1,0,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000272716,0,0,1,1,1,0,0,0,1,0,0,4,Flag,Confirmed ghost tag,qaqc
+230000272754,0,0,1,0,1,1,0,0,0,1,0,4,Flag,Confirmed ghost tag,
+230000272756,0,0,1,1,1,1,0,0,0,0,0,4,Flag,Confirmed ghost tag,
+230000272812,0,0,0,0,1,1,1,0,1,0,0,4,Flag,Confirmed ghost tag,
+230000272834,0,0,1,1,0,1,0,0,1,0,0,4,Flag,Confirmed ghost tag,
+230000272858,0,0,1,1,1,1,0,0,0,0,0,4,Flag,Confirmed ghost tag,
+226001581289,1,0,0,1,0,0,0,1,0,0,0,3,Flag,Confirmed ghost tag,qaqc
+230000142593,0,0,1,0,1,0,0,1,0,0,0,3,Flag,Confirmed ghost tag,
+230000142636,0,0,1,1,0,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000142669,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000142676,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000142713,0,0,1,1,0,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000142979,0,0,0,0,0,1,1,1,0,0,0,3,Flag,Confirmed ghost tag,qaqc
+230000142981,0,0,0,1,0,1,1,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000143677,0,0,0,0,0,1,1,1,0,0,0,3,Flag,Confirmed ghost tag,
+230000224014,0,0,0,1,1,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000224017,0,0,0,0,1,1,1,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000224092,0,0,0,1,1,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000224096,0,0,0,0,1,1,1,0,0,0,0,3,Flag,Confirmed ghost tag,qaqc
+230000224148,0,0,0,1,1,0,0,1,0,0,0,3,Flag,Confirmed ghost tag,
+230000224157,0,0,0,0,0,1,1,1,0,0,0,3,Flag,Confirmed ghost tag,
+230000224187,0,0,0,1,1,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000224208,0,0,0,1,0,1,0,1,0,0,0,3,Flag,Confirmed ghost tag,
+230000224209,0,0,0,1,1,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000224259,0,0,0,1,1,0,1,0,0,0,0,3,Flag,Confirmed ghost tag,qaqc
+230000224585,0,1,1,0,1,0,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000228081,1,1,0,0,1,0,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000228372,0,0,1,0,0,0,1,1,0,0,0,3,Flag,Confirmed ghost tag,
+230000228394,0,0,1,1,0,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000228437,0,0,1,1,0,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000228490,0,0,0,1,1,0,1,0,0,0,0,3,Flag,Confirmed ghost tag,qaqc
+230000228510,1,1,0,0,0,0,1,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000228572,0,1,0,1,0,0,1,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000228729,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000228884,0,1,1,0,1,0,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000229060,1,0,1,0,1,0,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272030,0,0,1,0,1,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,qaqc
+230000272131,0,0,1,1,0,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272188,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272195,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272232,0,0,1,0,1,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272316,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272317,0,0,1,1,0,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,qaqc
+230000272320,0,0,1,1,0,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272341,0,0,0,1,1,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272385,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272422,0,0,0,1,1,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272442,0,0,1,1,0,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272544,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Confirmed ghost tag,qaqc
+230000272552,0,0,0,0,0,1,1,1,0,0,0,3,Flag,Confirmed ghost tag,
+230000272569,0,0,1,1,0,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272583,0,0,1,1,0,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272643,0,0,1,1,0,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272695,0,0,0,1,1,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272698,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Confirmed ghost tag,qaqc
+230000272705,0,0,1,1,0,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272710,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272760,0,0,1,1,0,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272787,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272800,0,0,0,1,1,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272811,0,0,0,1,1,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,qaqc
+230000272848,0,0,1,1,0,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272861,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Confirmed ghost tag,
+230000272099,0,0,1,0,1,0,1,0,1,0,0,4,Flag,Confirmed ghost tag,"Big fish when tagged; upstream movement after release likely back to capture location; likely died/spawned between 7-28-2021 and 4-20-22 (ghost tag date), with ghost tag moving downstream in spring 2023 flows to new location on 7-26-23"
+230000228444,1,1,1,1,0,1,1,1,1,1,1,10,Flag,Confirmed ghost tag,"however, flag as avian predation prior to becoming ghost (moved from RB to CF on same day in one hour in June 2021); avian predation suspected on 6/3/2021"
+230000272245,0,0,1,1,1,0,1,0,1,0,0,5,Flag,Confirmed ghost tag,Likely injured during tagging and died by 7-28-21 (ghost tag date); high spring flows moved tag past antenna to new location in 2023
+230000142519,0,0,1,1,0,1,0,0,0,0,0,3,Flag,Confirmed ghost tag,"Likely injured during tagging, swam upstream and died (ghost tag date of 7-28-21); runoff moved tag over antenna in May 2023"
+230000142546,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Confirmed ghost tag,"Likely injured during tagging, swam upstream and died (ghost tag date of 7-28-21); runoff moved tag over antenna in May 2023"
+230000224176,0,0,0,1,1,0,1,1,1,1,1,7,Flag,Confirmed ghost tag,"tag likely spawned out in October 2021 between release date and mobile run date (""movement"" after this point likely GPS error) - ghost tag date of 10-18-2021"
+230000272557,0,0,1,0,1,0,1,1,1,0,1,6,Flag,Confirmed ghost tag,"upstream movement after release likely back to capture location; likely died/spawned between 7-28-2021 and 4-20-22 (ghost tag date), with ghost tag moving downstream in spring 2023 flows to new location on 7-26-23"
+230000142570,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Confirmed ghost tag,runoff moved tag over antenna in May 2023
+230000272004,0,0,1,0,0,1,1,1,1,1,0,6,Flag,Confirmed ghost tag,"likely died/spawned between 7-28-2021 and 10-19-22 (ghost tag date), with ghost tag moving downstream in spring 2023 flows to new location on 7-26-23; alternative explanation is that it was injured during tagging and drifted downstream into the ""railroad hole"" where it died prior to 7-28-21 (could be the ghost tag date instead) - not a lot of spawning habitat in the 7-28-21 location, so I kind of like this explanation better, upgraded to confirmed 2025"
+230000142516,0,0,1,1,1,1,1,1,1,1,1,9,Flag,Confirmed ghost tag,"Stays in same spot all thourghout , upgraded to confirmed 2025"
+230000228679,0,1,0,0,1,0,1,1,1,1,0,6,Flag,Confirmed ghost tag,"appears like fish was living around Hitching post before moving upwards and dying/spawning near bridge, Tag then flows down in spring 2023, crossing antenna, then sits at spot picked up in 2024 and 2025, upgraded to confirmed 2025"
+230000272542,0,0,0,0,0,1,1,1,1,1,1,6,Flag,Confirmed ghost tag,"Moves in spring 2023 then sits at same spot through 2025, ugraded to confirmed 2025"
+230000272279,0,0,0,1,0,0,1,1,0,1,1,5,Flag,Confirmed ghost tag,"Detected in same spot 2025, upgraded to confirmed 2025"
+230000272308,0,0,0,0,0,1,1,1,0,0,1,4,Flag,Confirmed ghost tag,"Detected in same spot 2025, upgraded to confirmed 2025"
+230000228933,0,1,1,1,0,0,1,1,1,1,1,8,Flag,Confirmed ghost tag,"Detected in same spot 2025, upgraded to confirmed 2025"
+230000228813,0,1,1,1,0,0,1,1,1,0,1,7,Flag,Confirmed ghost tag,"Detected in same spot since 2021, upgraded to confirmed 2025"
+230000224311,0,0,0,1,1,1,1,1,1,1,1,8,Flag,Confirmed ghost tag,"Detected in same spot since Oct 2022, upgraded to confirmed 2025"
+230000229031,0,1,0,1,1,1,1,0,1,1,1,8,Flag,Confirmed ghost tag,"Spring 2023 flows appears to have moved tag, but no movement since, upgraded to confirmed 2025"
+230000224301,0,0,0,1,1,1,0,1,1,0,0,5,Flag,Confirmed ghost tag,"Sits in multiple spots for years each, flows seem to have moved it slightly downstream, upgraded to confirmed 2025"
+230000224336,0,0,0,1,1,1,0,1,0,0,1,5,Flag,Confirmed ghost tag,"Flows in 2023 appear to have caused movement, but its been in the same spot through 24 and 25, upgraded to confirmed 2025"
+230000272949,0,0,1,1,1,0,1,1,1,1,1,8,Flag,Confirmed ghost tag,"Big fish when tagged; upstream movement after release likely back to capture location and probably spawned in that same location shortly after being tagged (ghost tag date of 7-28-21); ghost tag downstream movement due to high flows between 4-20-22 and 7-26-23, , same spot in 2025 with seemingly some gps error, upgraded to confirmed"
+230000224169,0,0,0,1,1,1,1,1,1,1,1,8,Flag,Confirmed ghost tag,"tag likely spawned out in October 2021 between release date and mobile run date (""movement"" after this point likely GPS error) - ghost tag date of 10-18-2021, in same spot in 2025, upgraded to confirmed 2025"
+230000228389,0,0,1,1,1,0,1,1,1,1,0,7,Flag,Confirmed ghost tag,"No movement from July 2023 onwards throuh multiple detections in 2024 and 2025, ghost date of 7/24/2023"
+230000272372,0,0,1,1,1,1,1,0,1,0,1,7,Flag,Confirmed ghost tag,"After release in 2021, gets hit in mobile runs at same spot through 2021 and 2022, then moves downstream and is hit in July 2023 and at same spot through Oct 2025. Compared to previous evidence used to confirm ghost tags: Upgraded to confirmed 2025 with ghost date of 7/28/2021"
+230000272033,0,0,0,1,0,1,1,1,1,1,1,7,Flag,Confirmed ghost tag,"Since July 2023 it was detected at same spot through 2024 and in Apr/Jul/Oct of 2025. ugraded to confirmed tag in 2025, ghost date of 7/26/2023"
+230000228087,1,0,1,0,1,0,1,0,1,1,1,7,Flag,Confirmed ghost tag,"initial movement downstream, but back upstream for last two detections in 7/21 and 4/22; not added to Ghost Tag list - need field confirmation, detected in same spot in July 2023 and Apr/Jul/Oct 2025 so upgraded to confirmed ghost tag with 7/27/2021 ghostdate"
+230000142993,0,0,0,1,1,1,1,1,1,1,1,8,Flag,Confirmed ghost tag,"Detected at same spot starting 4/18/2022 (ghostdate) through Oct 2022, July 2023, Oct 2024, Apr/Jul/Oct 2025, changed from Uncertain to confirmed tag 2025"
+230000224521,0,0,0,0,1,0,0,1,1,1,1,5,Flag,Confirmed ghost tag,"10 separate detections between Oct 2024 and Oct 2025 at same spot, was 476mm RBT in 2021 soooo dead probably. Ghost date of 10/15/2024"
+230000228428,0,0,0,0,0,0,1,1,1,1,1,5,Flag,Confirmed ghost tag,"Released in 2020 as LOC 287mm, first detected afterwards in Jul 2023 and has been detected at same spot in Oct 2024 and Apr/Jul/Oct 2025, ghost date of 7/24/2023"
+230000228678,0,0,0,0,1,0,0,1,1,1,1,5,Flag,Confirmed ghost tag,"A 376mm LOC in 2020 that passes DS HP later in 2020, sits at same spot Oct 2024 through many detections in 2025. Whether the 2022 detection US from this spot is ghost as well before 2023 flows is hard to tell so ghostdate 10/14/2024 chosen in 2025"
+230000272423,0,0,0,0,0,0,1,1,1,1,1,5,Flag,Confirmed ghost tag,"2023 detection and many mobile detections, ghost date of 7/26/2023, Previously Big fish likely dead with many detections Oct 2024 through Oct 2025 at same spot"
+230000272584,0,0,0,0,0,0,1,1,1,1,1,5,Flag,Confirmed ghost tag," Previously Big fish likely dead with many detections Oct 2024 through Oct 2025 at same spot with corresponding 2023 detection, ghost date 7/26/2023"
+230000272611,0,0,0,0,0,0,1,1,1,1,1,5,Flag,Confirmed ghost tag," Previously Big fish likely dead with many detections Oct 2024 through Oct 2025 at same spot with overwhelming detection in 2025, ghost date 10/14/2024"
+230000142533,0,0,0,0,0,1,1,0,1,1,0,4,Flag,Confirmed ghost tag," Previously Big fish, 333mm LOC in 2021, likely dead with many detections at same spot starting Oct 2022, some DS movemnet that could be 2023 flows but detected same spot ever since, ghost date of 7/26/2023"
+230000143086,0,0,0,0,0,0,1,1,1,0,1,4,Flag,Confirmed ghost tag,"Detected same spot Jul 2023 through 24 and 25, ghost date 7/24/2023"
+230000143148,0,0,0,0,0,1,0,1,1,1,0,4,Flag,Confirmed ghost tag,"404 LOC from 2022, Detected same spot Oct 2022 through 2025, confirmed with ghost date 10/18/2022"
+230000143265,0,0,0,0,0,1,1,0,1,1,0,4,Flag,Confirmed ghost tag,"402 LOC in 2022, detected at same spot since Jul/2023, ghostdate of 7/26/2023"
+230000228605,0,0,0,0,0,1,1,0,1,1,0,4,Flag,Confirmed ghost tag,"LOC 367mm in 2020, stayed in same spot Oct 2022 and Jul 2023, then moves slightly DS and is detected at new spot Apr/Jul 2025. Ghost date of 10/19/2022"
+230000229038,0,0,0,0,0,0,1,1,0,1,1,4,Flag,Confirmed ghost tag,"LOC 311mm in 2020, been in same spot Oct 2024 and beyond. Some small movements but appear to be gps error, ghostdate of 10/14/2024"
+230000272068,0,0,0,0,0,0,1,0,1,1,1,4,Flag,Confirmed ghost tag,"LOC 331 in 2021, been in same spot Jul 2023 and beyond with minor gps error feeling movements of 10m back and forth through Oct 2025"
+230000272987,0,0,0,0,0,0,0,1,1,1,1,4,Flag,Confirmed ghost tag,"385mm LOC in 2021, crosses RB before detection in Oct 2024 where it stays in same spot Apr/Jul/Oct 2025, marked as confirmed just for how old the fish would be and consistent detections at same spot. Ghostdate of 10/15/2024"
+230000142994,0,0,0,1,0,0,0,1,1,1,1,5,Flag,Confirmed ghost tag,"Oct 2024 throuh Oct 2025 detections with no movement listed, hard to say, RBT was large when released in 2021- are four detections from Oct 24 through Oct 25 at same spot enough to list as a ghost, ghost date of 10/14/2024"
+230000143306,0,0,0,0,0,0,1,1,1,1,1,5,Flag,Confirmed ghost tag,"Been detected in same spot since Jul 2023, some light movements possibly gps error, marked as confirmed 2025 with ghostdate of 7/26/2023"
+230000228634,0,1,0,1,0,0,0,0,1,1,1,5,Flag,Confirmed ghost tag,"Fish detected by HP antenna a lot in 2020 then by mobile run in 2021 and all three in 2025, was 330mm LOC in 2020 so maybe dead, 4/14/2021 ghostdate"
+230000144223,0,0,0,0,0,0,0,1,1,1,1,4,Flag,Confirmed ghost tag,"US movement to the detected spot in 10/24 and little movement since, marked as confirmed due to 4 detections as same spot, ghostdate of 10/15/2024"
+230000224098,0,0,0,0,0,0,0,1,1,1,1,4,Flag,Confirmed ghost tag,"Recap 2023 as 421mm LOC, detected in same spot starting Oct/24 though Jul/25, but does move 20m US for a second Jul detection and Oct/25 detection. Marked as confirmed due to four detections at same spot, ghostdate of 10/14/2024"
+230000272259,0,0,0,0,1,0,1,0,0,1,1,4,Flag,Confirmed ghost tag,"Four detections on mobile runs around same area but with small movements, marked as conmfirmed as of 2025 with a ghost date of 4/20/2022 due to time between detections"
+230000087852,0,0,0,0,0,0,0,1,0,1,1,3,Flag,Confirmed ghost tag,"Released in Oct 2024, detected 5x in same spot across Oct 2024, Jul/Oct 2025, is a big fish, marked as confirmed due to four detections at same spot, ghostdate of 10/14/2024"
+230000143216,0,0,0,0,0,1,0,0,1,1,0,3,Flag,Confirmed ghost tag,"Recap in 2022, 3 detections in Oct 2022, Apr 2025, and Jul 2025 all at same spot. Marked as confirmed ghost in 2025, three detections in same spot plus the many years in between, ghostdate of 10/18/2022"
+230000224360,0,0,0,1,1,0,1,0,0,0,0,3,Flag,Likely ghost tag,"likely spawned out tag in October 2021, though hard to tell if before or after 10-19-21 detections (not really a spwning location); best guess is that detection on 4-19-22 is spawning location in good gravel riffle (and ghost date), with downstream movement between 2022 and 2023 caused by high floods in spring 2023"
+230000228702,0,1,1,1,0,0,0,0,0,0,0,3,Flag,Likely ghost tag,"added to ghost tag list, but field confirmation needed"
+230000228397,1,1,0,0,1,1,1,0,0,0,0,5,Flag,Likely ghost tag,"added to ghost tag list, but field confrimation needed, no new info 2025"
+230000272084,0,0,1,1,0,1,1,1,0,0,0,5,Flag,Likely ghost tag,"added to ghost tag list, but field confrimation needed, no new info 2025"
+226001581525,0,0,1,1,0,1,1,0,0,0,0,4,Flag,Likely ghost tag,"added to ghost tag list, but field confrimation needed, no new info 2025"
+230000142525,0,0,1,1,1,1,0,0,0,0,0,4,Flag,Likely ghost tag,"added to ghost tag list, but field confrimation needed, no new info 2025"
+230000228967,0,0,1,1,1,1,0,0,0,0,0,4,Flag,Likely ghost tag,"added to ghost tag list, but field confrimation needed, no new info 2025"
+226001581442,1,0,0,1,1,0,0,0,0,0,0,3,Flag,Likely ghost tag,"added to ghost tag list, but field confrimation needed, no new info 2025"
+230000228088,0,1,0,0,1,1,0,0,0,0,0,3,Flag,Likely ghost tag,"added to ghost tag list, but field confrimation needed, no new info 2025"
+230000272452,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Likely ghost tag,"added to ghost tag list, but field confrimation needed, no new info 2025"
+230000272503,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Likely ghost tag,"added to ghost tag list, but field confrimation needed, no new info 2025"
+226001581297,1,1,0,1,0,0,1,0,0,0,0,4,Flag,Likely ghost tag,"Hard to tell with sculpin, but given that it has been in our shocking site since it's release and never recaptured, I would call this a ghost tag as of 10-19-20, no new evidence 2025"
+230000224473,0,0,0,1,1,0,1,0,1,1,1,6,Flag,Likely ghost tag,"Looks clearly a ghost from 2023 onwards due to 2025 detections at same spot in april and july, may be a ghost from 21-22 but ghost date of 7/26/2023 chosen since it was counted as a tagged fish in 2024, upgraded to likely 2025"
+230000228728,0,1,0,0,0,1,1,0,1,1,1,6,Flag,Likely ghost tag,"Looks like a ghost from 7/26/2023 onwards, passed HP on 5/3/2023, upgraded to likely 2025"
+230000272240,0,0,0,1,0,1,1,0,1,1,1,6,Flag,Likely ghost tag,"Was a big LOC in 2021, slightly downstream from 2023, but detected in same spot all of 2025, upgraded to likely 2025 with ghost date of 7/26/2023"
+230000229070,0,1,1,1,1,0,1,0,1,1,0,7,Flag,Likely ghost tag,"No movement from July 2023 through detections in April and July 2025, also no movement in 2021 and 2022 detections before large movement in early 2023, ghost date would be 7/26/2023, changed to likely tag from tagged fish in 2025"
+230000272701,0,0,1,1,1,0,1,0,0,1,0,5,Flag,Likely ghost tag,"After release in 2021 is detected as same spot through 2021 and 2022, then downstream movement to new spot where its detected at in 2023 and in 2025, could be fish likelihood seems low, ghost date would be 7/28/2021"
+230000228483,0,1,0,0,0,1,0,1,1,0,0,4,Flag,Likely ghost tag,"mobile data was upstream, moved upstream to spot in Oct 2022 and has been detected at same spot in Oct 2024 and April 2025, changed to likely ghost in 2025"
+230000272745,0,0,0,0,1,0,1,1,1,1,1,6,Flag,Likely ghost tag,"Detected at same spot Oct 2024, and in April, July, and Oct 2025, Upgraded to likely ghost tag 2025, ghost date of 10/14/2024"
+230000143018,0,0,0,0,0,1,1,1,1,1,1,6,Flag,Likely ghost tag,"too far US movement to confirm in 2023, detected at same spot from July 2023 through Oct 2024, and Apr/Jul/Oct 2025. Detected right before bridge at River Run. Upgraded to likely ghost tag 2025 with ghostdate of 7/24/2023"
+230000224387,0,0,0,0,1,1,1,0,1,1,1,6,Flag,Likely ghost tag,"Detected at same spot Apr, Jul, Oct 2025 as the tag was in 2023, downstrean movement after 2022 may be due to high flows, but ghos date of 7/25/2023 chosen since there was movement back in 2022. Upgraded to likely ghost in 2025"
+226001581552,0,0,1,1,1,1,0,1,1,0,0,6,Flag,Likely ghost tag,"detected at confluence A LOT of times; detected in same spot under highway bridge in CR 7/26/21 through 10/17/22; could be a sculpin in a new home or ghost tag; not added to Ghost Tag list, since then its been detected once in 2024 and once in 2025 at the same spot. Would be a very old sculpin that was already large in 2020 so upgraded to likely ghost tag in 2025 with ghostdate 7/26/2021"
+230000143221,0,0,0,0,0,1,1,1,1,1,1,6,Flag,Likely ghost tag,"went DS significant amount in 2024 when the water wasn't as high in 2023. It was in the fraser though, detected in May/Jul/Oct 2025 at same spot as 2024, upgraded to likely ghost tag but a future detection would be nice to confirm"
+230000142586,0,0,0,0,0,0,1,1,1,1,1,5,Flag,Likely ghost tag,"Unknown whether it was a ghost tag in Jul 2023, afterwards moves 30m DS in Oct 2024 where its detected in exact same spot Apr/Jul/Oct 2025, Set as Likely ghost in 2025 with 10/14/2024 ghostdate"
+230000142900,0,0,0,0,0,1,1,0,1,1,1,5,Flag,Likely ghost tag,"Detected at same spot July 2023, and Apr/Jul/Oct 2025. Appears like slight 10m in Apr 2025 is gps error as is moves back 10m to same excact spot. Marked as likely 2025"
+230000143434,0,0,0,0,0,1,1,0,1,1,1,5,Flag,Likely ghost tag,"Been detected in same spot since Jul 2023, some light movements possibly gps error, marked as likely ghost tag 2025"
+230000143453,0,0,0,0,0,0,1,1,1,1,1,5,Flag,Likely ghost tag,"Detected on all 8 days of running from Oct 2024 onwards at same spot, very close detection in 2023 as well, marked as likely with ghost date of 10/14/2024"
+230000224334,0,0,0,0,1,0,0,1,1,1,1,5,Flag,Likely ghost tag,"Same spot detected Oct 2024 onwards, is an old RXN that was 389mm in 2021 so likely dead, ghost date of 10/14/2024"
+230000224338,0,0,0,1,0,0,0,1,1,1,1,5,Flag,Likely ghost tag,"Same spot detected Oct 2024 onwards with 5x detections here, ghost date of 10/15/2024 and marked as likely"
+230000224355,0,0,0,0,0,0,1,1,1,1,1,5,Flag,Likely ghost tag,"Same spot detected Oct 2024 onwards, is an old LOC that was 357mm in 2021 so likely dead, ghost date of 10/15/2024"
+230000228472,0,0,0,0,0,0,1,1,1,1,1,5,Flag,Likely ghost tag,"Released in 2020 as LOC 172mm, 10m movement between runs in Jul 2023 then detected in same spot Oct 2024 through Apr/Jul/Oct 2025, marked as likely ghost 2025 with ghost date of 10/14/2024, could be good to check next year to confirm"
+230000228506,0,0,0,0,0,0,1,1,1,1,1,5,Flag,Likely ghost tag,"Released in 2020 as LOC 185mm, has been deected on each mobile run since 2023 in same pool, slight movements which may be gps error, marked as likely 2025 with 7/24/2023 ghostdate"
+230000229005,0,0,0,0,0,1,1,0,1,1,1,5,Flag,Likely ghost tag,"I am sus of 10m movements, it seems to happen too often among all tags to be a coincidence - Some GPS thing with UTM idk or maybe minimum value that counts as movement?, anyways, tag was in a 207mm LOC back in 2020 so likely dead and detected in same spot Jul 2023, and Apr/Jul/Oct 2025, ghost date of 7/26/2023 and another detection next year would confirm it"
+230000272322,0,0,1,0,0,0,0,1,1,1,1,5,Flag,Likely ghost tag,"336mm LOC in 2021, detected in same spot Oct 2024 and Apr/Jul/Oct 2025, this pattern of large fish four or five years ago and then stll detection Oct 2024 onwards is repeating across tags, a 2023 in same spot or overwhelming 2025 detections across runs I'm using to classify as a confirmed ghost, but without those I'm marking as a likely tag, ghost date here 10/15/2024"
+230000272508,0,0,0,0,0,0,1,1,1,1,1,5,Flag,Likely ghost tag," Previously Big fish likely dead with many detections Oct 2024 through Oct 2025 at same spot, close 2023 detection but some DS movement to 2024 so marked as likely, ghost date of 10/14/2024, "
+230000142541,0,0,0,0,0,1,0,1,1,0,1,4,Flag,Likely ghost tag,"LOC 364 from 2021, Many detections at HP, has been still slightly DS since Oct 2024, ghost date of 10/14/2024"
+230000142563,0,0,0,0,0,0,0,1,1,1,1,4,Flag,Likely ghost tag,"LOC 337 from 2021, been detected same spot Oct 2024 onwards, likely tag since fish is old and detected for in run in 2025, ghost date of 10/15/2024"
+230000142794,0,0,0,0,0,0,1,1,0,1,1,4,Flag,Likely ghost tag,"390 LOC from 2022, detected same spot Oct 2024, Jul/Oct 2025, marked as likely in 2025 with ghost date of 10/15/2024"
+230000142804,0,0,0,0,0,0,1,1,0,1,1,4,Flag,Likely ghost tag,"292 LOC from 2022, detected same spot Oct 2024, Jul/Oct 2025, marked as likely in 2025 with ghost date of 10/15/2024"
+230000142824,0,0,0,0,0,0,1,1,1,0,1,4,Flag,Likely ghost tag,"Would be an old fish, detected at same spot Oct 2024 and Apr/Oct 2025, marked as likely 2025 with ghost date of 10/15/2024"
+230000142891,0,0,0,0,0,1,0,1,0,1,1,4,Flag,Likely ghost tag,"Similar spot 2022 onwards, tiny movements between 2024 and 2025 might be error, hard to tell, marked as likely with 10/19/2022 ghost date"
+230000143205,0,0,0,0,0,0,0,1,1,1,1,4,Flag,Likely ghost tag,"363 LOC in 2022, Detected same spot 10/15/2024 through apr/jul/oct 2025, marked as likely in 2025 with ghostdate of 10/15/2024"
+230000143245,0,0,0,0,0,0,0,1,1,1,1,4,Flag,Likely ghost tag,"Detected multiple times on each run since Oct 2024, marked as likely with ghost date of 10/15/2024"
+230000143356,0,0,0,0,0,0,1,1,1,0,1,4,Flag,Likely ghost tag,"Some DS movement between Jul/23 and Oct/24 but has been detected in same spot for years, marked as likely 2025 with ghostdate of 7/26/2023"
+230000143399,0,0,0,0,0,1,0,1,0,1,1,4,Flag,Likely ghost tag,"detected in same spot Oct24, Apr/Nov2025 on separate runs, marked as likely 2025 with 10/15/2024 ghostdate"
+230000143531,0,0,0,0,0,1,1,0,1,0,1,4,Flag,Likely ghost tag,"Detected in same spot Oct/22, Jul/23, Apr/Oct/25, marked as likely in 2025 with ghostdate of 10/17/2022, some "
+230000143812,0,0,0,0,0,0,0,1,1,1,1,4,Flag,Likely ghost tag,"Same spot Oct/24 through Apr/Jul/Oct 2025, marked as likely with 10/15/2024 ghostdate"
+230000143833,0,0,0,0,0,0,0,1,1,1,1,4,Flag,Likely ghost tag,"Same spot Oct/24 through Apr/Jul/Oct 2025, marked as likely with 10/15/2024 ghostdate"
+230000144294,0,0,0,0,0,0,0,1,1,1,1,4,Flag,Likely ghost tag,"Many detections from Oct 2024 through 2025 at same spot, marked as likely in 2025 with ghostdate of 10/14/2024"
+230000224253,0,0,0,0,0,1,0,0,1,1,1,4,Flag,Likely ghost tag,"402mm loc in 2021, recap in 2022, detected apr/jul/oct 2025 in same spot, due to age and consistent 2025 detections, marked as likely with 4/22/2025 ghostdate"
+230000228137,1,0,0,0,0,0,0,1,1,1,0,4,Flag,Likely ghost tag,"recap 2021 as 438mm LOC is main evidence for ghost tag, detected three times in same spot, Oct 24, Apr/Jul 25, marked as likely 2025 with ghost date 10/15/2024"
+230000228410,0,0,0,0,1,1,0,0,1,1,0,4,Flag,Likely ghost tag,"Release and recap in 2021, been still Apr/Oct 2022 and Apr/Oct 2025, marked as likely with ghost date 4/18/2022"
+230000272075,0,0,1,0,1,0,0,0,1,1,0,4,Flag,Likely ghost tag,"Released in may 2021, detected in same spot Jul 2021, Apr 2022, Apr/Jul 2025, due to long period of time as same place and age of fish marked as likely in 2025 with ghostdate of 7/28/2021"
+230000272100,0,0,0,0,0,0,1,1,0,1,1,4,Flag,Likely ghost tag,"A 372mm LOC in 2021 that crosses RB, stayd in same area through Jul 2023, Oct 2024, and Jul/Oct 2025 detections. There is 10m movement back and forth but this appears like gps error. Marked as likely with ghost date of 7/26/2023"
+230000143581,0,0,0,0,0,0,1,1,0,1,0,3,Flag,Likely ghost tag,"Tag has been detected in same spot 6x times with no movement, marked as likely 2025 with ghostdate of 7/26/2025"
+230000144235,0,0,0,0,0,0,0,0,1,1,1,3,Flag,Likely ghost tag,"9x total detections across 2025 mobile runs in same spot, LOC was 375mm in 2023, marked as likely due to overwhelming detections with ghostdate of 4/22/2025"
+230000224087,0,0,0,0,0,0,1,0,1,1,0,3,Flag,Likely ghost tag,"4x detections at same spot from Jul 2023 to Jul 2025, was 210 RBT in 2021, due to long time between detections marked as likely with ghost date of 7/26/2025"
+230000224118,0,0,0,1,0,0,1,0,1,0,0,3,Flag,Likely ghost tag,"Tag has been detected on same spot in Oct 2021, Jul 2023, and Apr 2025, though is once detected 20m off the river, near bridge to maybe error, marked as likely with 10/18/2021 ghostdate"
+230000224451,0,0,1,0,1,0,0,0,0,0,1,3,Flag,Likely ghost tag,"398mm RBT in 2021, sits still for a few detections 2021 through 2022, then next detection is Oct 2025 DS, due to age of fish I marked as likely ghost for 2025, flows may have been cause to movement between 2022 and 2025"
+230000228519,0,0,0,0,0,0,0,1,1,0,1,3,Flag,Likely ghost tag,"387mm LOC in 2020, 6x detections in same spot from Oct 2024 and Apr/Oct 2025, due to age and consistent detection marked as likely, ghost date of 10/14/2024"
+230000228740,0,0,0,1,0,1,0,0,0,0,1,3,Flag,Likely ghost tag,"Been detected in same spot since Oct 2021, 5x detections total but stretches from 2021 to 2025, marked as likely with ghost date of 10/20/2021"
+230000228810,0,0,0,0,1,0,0,1,1,0,0,3,Flag,Likely ghost tag,"Detected in similar area with some DS movement in Apr 2022, Oct 2024 and Apr 2025, marked as likely due to time at same spot, DS could be 2023 flows, ghost date 4/20/2022"
+230000228916,0,1,0,0,0,0,0,0,1,1,0,3,Flag,Likely ghost tag,"358mm LOC in 2020, crosses RB then detected below barrier at same spot Apr 2021, Apr 2025, and Jul 2025, marked as likely ghost with ghost date of 4/14/2021"
+230000228928,0,0,0,0,0,0,1,0,1,1,0,3,Flag,Likely ghost tag,"310mm LOC in 2020, Detected 4x in same spot Jul 2023, Apr/Jul 2025, marked as likely with 7/26/2023 ghostdate"
+230000272062,0,0,1,0,1,0,0,0,1,0,0,3,Flag,Likely ghost tag,"358mm LOC in 2021, 4x detections since in same spot in Jul 2021, Apr 2022, Apr 2025, marked as likely due to age and consistent detections with ghost date 7/28/2021"
+230000272152,0,0,0,0,1,0,1,0,1,0,0,3,Flag,Likely ghost tag,"366mm LOC in 2021, four mobile detections through Apr 2022, Jul 2023 and Apr 2025 in same spot, I'd say fish is likely a ghost with age and spread of detections, ghostdate of 4/20/2022"
+230000272155,0,0,1,0,0,1,0,0,0,0,1,3,Flag,Likely ghost tag,"376mm LOC in 2021, four mobile detections across Jul 2021, Oct 2022, Oct 2025 in same spot, marked as likely with ghostdate of 7/28/2021"
+230000272550,0,0,0,0,0,0,1,1,0,0,1,3,Flag,Likely ghost tag,"347mm LOC in 2021, four mobile detections since through Jul 2023, Oct 2024 and Oct 2025, all in same spot, due to age of fish and consistent detections over many years, marked as likely, ghostdate of 7/26/2023"
+230000272551,0,0,0,0,0,0,0,1,1,0,1,3,Flag,Likely ghost tag,"379mm LOC in 2021, four mobile detections since through Oct 2024, Apr 2025 and Oct 2025, all in same spot, age and consistent detections drove a likely ghost tag mark with ghostdate of 10/14/2024"
+230000272623,0,0,0,0,0,0,0,0,1,1,1,3,Flag,Likely ghost tag,"340mm LOC in 2021, no detections till 2025 where it was detectd on all 6 days of running at same spot, marked as likely with 4/22/2025 ghostdate"
+230000272634,0,0,0,1,0,0,0,0,0,1,1,3,Flag,Likely ghost tag,"378mm RBT in 2021, three detections in 2025 through Jul/Oct all at same spot, marked as likely in 2025 with a 7/15/2025 ghostdate"
+230000272654,0,0,0,0,0,1,1,0,0,1,0,3,Flag,Likely ghost tag,"Same detected spot Oct 2022, Jul 2023, Jul 2025, is a somewhat old fish, marked as likely for time at same spot, ghost date of 10/19/2022"
+226001581347,0,0,0,1,1,0,0,1,1,0,0,4,Flag,Likely ghost tag,"Could be sculpin camped out, no significant movement from 2022 to 2025 and would be quite old, changed to likely, ghost date of 10/14/2024"
+230000228565,1,1,1,0,0,0,1,0,0,0,0,4,Flag,Likely ghost tag,"no movement between 2021 and 2023, three detections in same location so upgraded to likely in 2025 with 4/12/2021 ghostdate"
+230000272758,0,0,1,1,1,1,1,0,1,1,1,8,Flag,Likely ghost tag,"Upstream movement in 2023, all detections in Apr, July, Oct 2025 are at same location or slightly off, changed to likely from tagged fish 2025 with 4/22/2025 ghostdate"
+230000272993,0,0,1,1,1,0,1,0,1,0,0,5,Flag,Likely ghost tag,"Released in 2021, detected in same spot in July and Oct of 2021 as well as April 2022, then moves to a new spot where its detected in July 2023 and april 2025, marked as likely with ghostdate 7/28/2021"
+230000272733,0,0,1,1,0,0,0,1,1,0,1,5,Flag,Likely ghost tag,"has good history, detected at same spot Oct 2024, April 2025, and Oct 2025, Changed to likely in 2025 do to three detections at same spot with ghostdate of 10/15/2024"
+230000224503,0,0,0,1,1,0,0,1,0,1,1,5,Flag,Likely ghost tag,"good history until Oct 2024 where its detected at same spot through 2025, may have died of spawned here before Oct 2024, changed to likely due to three detections at same spot with ghostdate of 10/15/2024"
+230000224064,0,0,0,0,0,1,1,1,0,1,1,5,Flag,Likely ghost tag,"Detected at same spot from Oct 2024 through multiple detections in 2025, detected at spot spot on three occasions, upgraded to likely in 2025 with a ghostdate of 10/15/2024"
+230000224449,0,0,1,1,1,1,1,0,1,0,1,7,Flag,Likely ghost tag,"some detections in same [long] pool, but most recent downstream movement was 170 m (more than flows could push through large pool?); not added to Ghost Tag list, moves DS a bit in 2022 and 2023 before being detected at same spot as 2023 twice in 2025, I'd wait to see if there's more detections at this spot next year before change to a ghost tag, kept as uncertain, ghostdate of 10/19/2022"
+230000142806,0,0,0,0,0,0,1,1,1,1,1,5,Flag,Likely ghost tag,"Since Jul 2023 tag has been detected DS of barrier on 4 separate occasions around same spot with slight movements, maybe due to gps error?  Set as likely 2025 with ghostdate of 10/14/2024"
+230000142854,0,0,0,0,0,0,1,1,1,1,1,5,Flag,Likely ghost tag,"13 mobile detections at same spot DS of HP from Jul 2023 through Oct 2025 but there is slight movements possibly gps error. Counted as uncertain 2025, another detection in same spot next year would likely confirm it, ghostdate of 7/26/2023"
+230000142869,0,0,0,0,0,0,1,1,1,1,1,5,Flag,Likely ghost tag,"Moved DS across HP in May 2023, then detected 70m DS in 2023 and 50m more DS in Oct 2024 before sitting at the same spot througout 2025, marked as likely 2025 with ghostdate of 10/14/2025"
+230000143682,0,0,0,0,0,0,1,1,1,1,1,5,Flag,Likely ghost tag,"US movement in 2024 to the riffle its been detected Apr/Jul/Oct 2025, ghostdate of 10/14/2024"
+230000087501,0,0,0,0,0,0,0,1,1,1,1,4,Flag,Likely ghost tag,"Recap/release Sept 2024 then detected at same spot Oct 2024 through 2025, marked as uncertain since it was a recap in 2024 but there decent evidence it died soon after, ghostdate of 10/15/2024"
+230000087627,0,0,0,0,0,0,0,1,1,1,1,4,Flag,Likely ghost tag,"Recap in 2024, detected at same spot, Oct 2024 and Apr/Jul/Oct 2025, slight US movement but could be GPS error, marked as likely with ghostdate of 10/14/2024"
+230000087691,0,0,0,0,0,0,0,1,1,1,1,4,Flag,Likely ghost tag,"US movement in Apr 2025, but detected at same spot Jul and Oct 2025, marked as likely due to thrre detections in same spot with ghostdate of 4/22/2025"
+230000087819,0,0,0,0,0,0,0,1,1,1,1,4,Flag,Likely ghost tag,"Release in Oct 2024, detected at same spot since during each run, marked as likely with ghostdate of 10/14/2024"
+230000142662,0,0,0,0,1,1,0,0,1,0,1,4,Flag,Likely ghost tag,"Would be an old fish, detected twice in 2022 at same spot, then twice in 2025 a bit DS at new spot, likely a ghost with 2023 flows causing the movement, marked as likely 2025 with 4/20/2022"
+230000142815,0,0,0,0,0,0,1,1,0,1,1,4,Flag,Likely ghost tag,"Looks like a fish til Oct 2024, some movement since but could be gps error, due to three separate detections at spot marked as likely 2025, ghostdate of 10/14/2024"
+230000142819,0,0,0,0,0,1,0,1,0,1,1,4,Flag,Likely ghost tag,"Clearly a fish til Oct 2024, sitting around same spot with some movement that appears like gps error, marked as likely with ghostdate of 10/14/2024 in 2025"
+230000143210,0,0,0,0,0,0,1,1,1,0,1,4,Flag,Likely ghost tag,"Still in same spot Oct 2024 onwards as of 2025, 344 RBT as of 2022, marked as likely due to three detection in same spot, ghostdate of 10/15/2024"
+230000143673,0,0,0,0,0,1,0,1,1,0,1,4,Flag,Likely ghost tag,"Detected in same area Oct/24, Apr/Oct 2025, but some small movement aybe error, marked as likely in 2025 with ghostdate in 10/14/2024"
+230000144380,0,0,0,0,0,0,0,1,1,1,1,4,Flag,Likely ghost tag,"Suspiciously stll from Oct 2024 througout 2025, but there is a 10m US movement before going back to same spot, marked as likely with ghostdate of 10/14/2024"
+230000144400,0,0,0,0,0,0,0,1,1,1,1,4,Flag,Likely ghost tag,"Recap in may 2024, very still since but an US movement in Jul 2025, maybe gps error, marked as likely with ghost date of 10/15/2025"
+230000224084,0,0,0,0,1,0,0,0,1,1,1,4,Flag,Likely ghost tag,"10 m US movement in Jul 2025, but also under bridge to maybe gps error, same spot across 2025 at three separate runs, marked as llikely 2025 with ghostdate of 4/23/2025"
+230000224339,0,0,0,0,0,1,0,1,0,1,1,4,Flag,Likely ghost tag,"recap 2022, same spot oct 24 through jul/oct 2025, marked as likely due to three separate detections at same spot, ghostdate kinda subjective but chose 10/15/2024 as of 2025"
+230000272115,0,0,0,0,1,0,0,1,0,1,1,4,Flag,Likely ghost tag,"Has been detected in same area since apr 2022, but there are movements throughout this period. Could be gps error, marked as likely with ghost date of 4/20/2022"
+230000272389,0,0,0,0,1,0,0,1,1,0,1,4,Flag,Likely ghost tag,"Oct 2024 detection not on river, then Apr and Oct detections show slight US movement, overall detected four times since 2022 in same area but with minor movements, marked as likely with ghostdate of 4/20/2022"
+230000272480,0,0,1,0,0,0,0,1,0,1,1,4,Flag,Likely ghost tag,"329mm LOC in 2021 when released, detections from Oct 24 through Oct 25 are in same area but show some movement. Hard to tell if gps error or not, but with three detections in same place it was marked as likely with ghostdate of 10/14/2024"
+230000272907,0,0,0,1,0,0,0,1,0,1,1,4,Flag,Likely ghost tag,Three detections on separate runs at same exact spot marked as likely 2025 with ghostdate of 10/15/2024
+230000087619,0,0,0,0,0,0,0,1,1,1,0,3,Flag,Likely ghost tag,"Recap in 2024, moved a bit DS and has been detected at this spot three times since, is a big fish so could be dead, marked as likely with ghostdate of 10/14/2024"
+230000087620,0,0,0,0,0,0,0,0,1,1,1,3,Flag,Likely ghost tag,"Alive in March 2025, detected each run in 2025 at same area but with slight movements, due to three separate detections atv same spot, marked as likely with ghost date of 4/23/2025"
+230000087640,0,0,0,0,0,0,0,0,1,1,1,3,Flag,Likely ghost tag,"Released in Oct 2024, then detected 4x in same spot Apr/Jul/Oct 2025, pretty big LOC as well, marked as likely due to three detections at same spot, ghostdate of 4/22/2025"
+230000087773,0,0,0,0,0,0,0,0,1,1,1,3,Flag,Likely ghost tag,"Released in Oct 2024, then detected 3 times in same spot Apr/Jul/Oct 2025, marked as likely with ghostdate of 4/22/20256"
+230000142885,0,0,0,0,0,0,0,1,1,1,0,3,Flag,Likely ghost tag,"Detections on HP until three detections at DS spot in Oct 2024, and Apr/Jul 2025. marked as likely due to three detections at same spot with ghostdate of 10/15/2024"
+230000142915,0,0,0,0,0,0,0,1,1,0,1,3,Flag,Likely ghost tag,"6 detections in same spot from Oct 2024, Apr and Oct 2025, leaning towards marking as likely, ghost date of 10/14/2024"
+230000143264,0,0,0,0,0,0,1,0,1,1,0,3,Flag,Likely ghost tag,"Recap in 2022 as 347mm LOC, tag has been detected in same area July 2023 onwards in 5 detections, very sus but could be a fish, marked as likely due to very similar detections at same spot from 2023 onwards, ghostdate of 7/26/2023"
+230000143535,0,0,0,0,0,0,1,1,1,0,0,3,Flag,Likely ghost tag,"Tag has been detected in same ares 5x since Oct 2023, does shows movement but is under bridge so maybe gps error, marked as likelt with ghostdate of 7/24/2023"
+230000143763,0,0,0,0,0,0,0,0,1,1,1,3,Flag,Likely ghost tag,"394mm LOC in 2023, no other detections till 2025 where tag was detected in same spot 4x across Apr/Jul/Oct, hard to say, marked as likely with ghostdate of 4/23/2025"
+230000143946,0,0,0,0,0,0,0,1,1,1,0,3,Flag,Likely ghost tag,"Sus, recaped in 2023 then 3x detections through Oct 2024, Apr/Jul 2025 in same spot, marked as likely due to three separate detections at the same spot with ghostdate of 10/14/2024"
+230000143991,0,0,0,0,0,0,0,1,1,0,1,3,Flag,Likely ghost tag,"3x total mobile detections in same area from Oct 24 to Oct 25, marked as likely due to three separate consistent detections, ghostdate of 10/14/2024"
+230000144254,0,0,0,0,0,0,0,1,1,1,0,3,Flag,Likely ghost tag,"Crossed CS in Jul 2024, then detected at US spot 5x times from Oct 2024 to Jul 2025, marked as likely due to three detections at same spot with ghostdate of 10/15/2024, LOC maybe spawned right here"
+230000144292,0,0,0,0,0,0,0,1,1,1,0,3,Flag,Likely ghost tag,"3x detections in same spot, Oct 2024, Apr/Jul 2025, marked as likely due to three detections as same spot with ghostdate of 10/14/2024"
+230000144335,0,0,0,0,0,0,0,0,1,1,1,3,Flag,Likely ghost tag,"6x detections in same area from Oct 2024 onwards, but some back and forth movement possible error, marked as likely with ghost date of 4/22/2025"
+230000144355,0,0,0,0,0,0,0,0,1,1,1,3,Flag,Likely ghost tag,"Crossed CU Nov 2024, detected 4x across 2025 in same spot, marked as likely with ghostdate of 4/22/2025"
+230000144371,0,0,0,0,0,0,0,1,0,1,1,3,Flag,Likely ghost tag,"4x detections across runs since Oct 2024 at same spot, marked as likely with ghostdate of 10/14/2024, three separate detections"
+230000144451,0,0,0,0,0,0,0,1,1,0,1,3,Flag,Likely ghost tag,"recap may 2024, detected 3x at same spot during mobile runs since, marked as likely with ghostdate of 10/14/2024"
+230000228387,0,0,0,0,0,0,0,1,1,0,1,3,Flag,Likely ghost tag,"3 seperate detections in same location, marked as likely with 10/14/2024 ghost date"
+230000272002,0,0,0,0,0,0,0,1,1,0,1,3,Flag,Likely ghost tag,"Been in same area Oct 2024, Apr 2025, and Oct 2025, though 4x detections total here and some slight movement, marked as likely with ghost date of 10/15/2024"
+230000272399,0,0,0,0,0,0,0,1,0,1,1,3,Flag,Likely ghost tag,"383mm LOC in 2021, detections within Oct 2024 show movement so likely still a fish though movement looks a lil sus, 2025 detections in Jul and Oct are in same spot, Hard to tell if 2024 movement is error since one detection is off the channel, marked as likely with ghost date 10/14/2024"
+230000272673,0,0,0,0,0,0,0,1,0,1,1,3,Flag,Likely ghost tag,"340mm LOC in 2021, Oct 2024 Jul 2025 and Oct 2025 detections all in similar area but does have some movement that looks maybe like gps error, marked as likely with a ghost date of 10/14/2024"
+230000272825,0,0,0,0,0,0,0,0,1,1,1,3,Flag,Likely ghost tag,"Movement throughout 2021, was a 316mm LOC back then, nothing new until Apr and Jul detections in 2025, some movement in between those 2025 detections but unclear if error or not, marked as likely with ghost date 4/22/2025 due to 3 separate detections at same spot"
+230000272882,0,0,0,0,0,0,1,1,0,0,1,3,Flag,Likely ghost tag,"Jul 2023, Oct 2024, Oct 2025 detections around the same area but does has some movement in between, marked as likely due to many multiple detections at same spot and time between"
+230000272578,0,0,1,0,1,1,0,0,1,0,0,4,Flag,Tagged fish,"Marked as very likely a ghost tag at first, found 1150 meters downstream in 2025, so updated to tagged fish in 2025, Removed from ghost tag list"
+230000228408,1,1,1,0,0,0,1,1,0,0,0,5,Flag,Tagged fish,"Has been detected in same spot sparingly betweeb 2021 through 2024 and counted as tagged fish, no new data in 2025 so no change"
+230000228063,0,0,1,1,0,0,1,0,0,0,0,3,Flag,Tagged fish,"Upwards movement, fish 2025"
+230000228065,1,1,0,0,0,0,1,0,0,0,0,3,Flag,Tagged fish,Detected at CF in may 2025
+230000228580,0,0,1,1,0,0,1,0,0,0,0,3,Flag,Tagged fish,No new evidence 2025
+230000228830,0,1,0,1,0,0,1,0,0,0,0,3,Flag,Tagged fish,No new evidence 2025
+230000228930,0,1,0,1,0,0,1,0,0,0,0,3,Flag,Tagged fish,No new evidence 2025
+230000229042,1,0,1,0,0,0,1,0,0,0,0,3,Flag,Tagged fish,No new evidence 2025
+230000272260,0,0,1,1,0,0,1,0,0,0,0,3,Flag,Tagged fish,No new evidence 2025
+230000228630,0,1,0,1,1,0,0,0,0,0,0,3,Flag,Tagged fish,Not a ghost tag: last seen 10/27/2022 at HP site
+230000224357,0,0,0,0,1,1,1,0,0,0,0,3,Flag,Tagged fish,"changed rivers, lots of movement, nothing new 2025"
+226001581292,0,1,0,0,0,1,0,1,1,0,1,5,Flag,Tagged fish,"Could be sculpin camped out, moved upstream a bit between april and october 2025"
+226001581276,0,0,0,1,0,1,0,1,0,0,1,4,Flag,Tagged fish,"Could be sculpin camped out, moved a bit in 2025, would be an very old scuplin if already 121mm in 2020"
+226001581253,0,0,0,0,0,1,1,1,0,0,0,3,Flag,Tagged fish,"Could be sculpin camped out, no new evidence 2025"
+230000142562,0,0,1,1,1,1,1,0,0,0,0,5,Flag,Tagged fish,"detected in different locations on each mobile run; detected on WG biomark antenna on 10/3/21, and 1010 m downstream on 10/19/22, no new evidence 2025"
+230000224139,0,0,0,1,1,1,0,0,0,0,0,3,Flag,Tagged fish,"detected on CF antenna in May 22 prior to mobile detection in October 22, no new evidence 2025"
+230000272348,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Tagged fish,"dowstream movement in October 2021 followed by upstream movement in 2022, no change 2025"
+230000272199,0,0,0,1,1,1,0,0,0,0,0,3,Flag,Tagged fish,"fish moved upstream over a small structure between April 2022 and October 2022, also hung out at HP in 2023 and no new evidence since"
+230000228316,1,1,1,0,1,1,0,0,0,0,0,5,Flag,Tagged fish,"fish moves around in same pool as release, but recaptured in both October 2021 and October 2022, no new evidence 2025"
+230000142528,0,0,0,1,1,1,0,0,0,0,0,3,Flag,Tagged fish,"in a new location in October 2022, seen moving 2023 at last detection, no change 2025"
+230000224304,0,0,0,1,1,1,0,0,0,0,0,3,Flag,Tagged fish,"last seen on CF anetnna in October 2022, no change 2025"
+230000228772,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Tagged fish,last seen moving across RB in July 2023 as of 2025
+230000228809,1,1,1,0,0,0,0,0,0,0,0,3,Flag,Tagged fish,"last seen on RB antenna in July 2022, no change 2025"
+230000272097,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Tagged fish,"last seen on RB antenna in July 2022, no change 2025"
+230000272114,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Tagged fish,"last seen on RB antenna in July 2022, no change 2025"
+230000228806,1,0,1,1,0,0,0,0,0,0,0,3,Flag,Tagged fish,"last seen on RB antenna in November 2021, no change 2025"
+230000228749,1,0,0,1,0,1,0,0,0,0,0,3,Flag,Tagged fish,Recaptured May 2025
+230000228468,1,1,1,1,0,0,0,0,0,0,0,4,Flag,Tagged fish,Last detection involved moving upstream from RB to HP in 2024 as of 2025
+230000228569,1,1,1,0,0,0,0,0,0,0,0,3,Flag,Tagged fish,"moved upstream from CF through River Run; last seen in July 2021, no new evidence 2025"
+230000228557,1,0,1,1,0,0,0,0,0,0,0,3,Flag,Tagged fish,"movement through the dam; last seen on HP antenna in April 2022, no new evidence 2025"
+230000228704,0,0,0,1,1,1,1,0,0,0,0,4,Flag,Tagged fish,"movement through the dam; seen on biomark antenna and later downstream on a mobile run in October 2022, moved down to HP in 2023 and last seen on July 2023 mobile run as fo 2025"
+230000142520,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Tagged fish,"movement up and downstream; recaptured and last seen on 5/2/22, no change 2025"
+230000228760,0,1,0,1,1,1,0,0,0,0,0,4,Flag,Tagged fish,"movement upstream and dowstream across mobile runs; recaptured in May 2022; upstream movement in October 2022 from recap location, no change 2025"
+230000272794,0,0,1,1,1,1,0,0,0,0,0,4,Flag,Tagged fish,"significant movement in 2024, moves fast from CF to RB in late Oct, no new detections in 2025"
+230000228416,0,1,0,1,1,0,0,0,0,0,0,3,Flag,Tagged fish,"moving around in River Run, no change 2025"
+230000142689,0,0,0,1,1,1,0,0,0,0,0,3,Flag,Tagged fish,"multiple movements and detection at HP in May 2022, recap in 2023 and movement at HP afterwards was last detection as of 2025"
+230000228010,1,0,1,1,0,0,0,0,0,0,0,3,Flag,Tagged fish,recapture in september 2023 was last detection as of 2025
+230000228369,1,1,0,0,0,1,0,1,0,1,0,5,Flag,Tagged fish,"recaptured in October 2021, detected with mobile antenna in October 22. Upstream movement on mobile in 2024, downstream movement in 2025"
+230000228334,1,1,1,1,1,0,0,0,0,0,0,5,Flag,Tagged fish,"recaptured in October 2021, moved upstream after recapture but before mobile detection; moved downstream a riffle between October 2021 and April 2022; not seen since, no change as 2025"
+230000228585,1,1,1,0,1,1,0,0,0,0,0,5,Flag,Tagged fish,"recaptured in October 2023, no change 2025"
+230000228360,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Tagged fish,last detected moving arounf CF from February to April 2023 as of 2025
+230000228495,0,1,1,0,1,0,0,0,0,0,0,3,Flag,Tagged fish,"recaptured in October 2022, no change as of 2025"
+230000224232,0,0,0,1,1,1,1,0,0,0,0,4,Flag,Tagged fish,"recaptured in October 2023, no change 2025"
+230000228333,1,1,1,0,0,0,0,0,0,0,0,3,Flag,Tagged fish,"recaptured in October 21, not seen again since as of 2025"
+230000228351,1,1,0,1,0,0,0,0,0,0,0,3,Flag,Tagged fish,"recaptured in October 21, seen upstream with mobile antennas in October 21, not seen again since as of 2025"
+230000272464,0,0,1,1,1,0,1,0,0,0,0,4,Flag,Tagged fish,"significant movement in 2024, no new detections in 2025"
+230000229014,0,1,1,1,1,1,0,0,0,0,0,5,Flag,Tagged fish,"No change 2025, last movement in 2022"
+230000228787,0,0,1,1,1,1,0,0,0,0,0,4,Flag,Tagged fish,"Looks like fish as of 2025, movement between 2021 through 2023"
+230000272139,0,0,1,1,1,1,0,0,0,0,0,4,Flag,Tagged fish,"Looks like fish as of 2025, movement between 2021 through 2023"
+230000272533,0,0,1,0,1,1,1,0,0,0,0,4,Flag,Tagged fish,"Chance it may be a ghost but without another detection it's a fish as of 2025, detected in same spot May 2021 through Oct 2022 then detected once in 2023 downstream"
+230000272556,0,0,1,1,1,0,1,0,0,0,0,4,Flag,Tagged fish,"Chance it may be a ghost but without another detection it's a fish as of 2025, detected in same spot July 2021 through Apr 2022 then detected once in 2023 downstream"
+230000272909,0,0,1,1,1,0,0,0,1,0,0,4,Flag,Tagged fish,"Looks like fish as of 2025, detected on mobile runs and antennas 2021 through 2025"
+230000142618,0,0,1,0,1,1,0,0,0,0,0,3,Flag,Tagged fish,"Looks like fish as of 2025, movement between 2021 through 2023"
+230000228993,1,1,0,0,0,1,0,0,0,0,0,3,Flag,Tagged fish,"Looks like fish as of 2025, movement between 2020 through 2022"
+230000272774,0,0,1,1,0,1,0,0,0,0,0,3,Flag,Tagged fish,"Now that's a fish 2025, recap in 2025 and detected on mutliple antennas 2025"
+230000142667,0,0,1,1,1,1,0,0,0,0,1,5,Flag,Tagged fish,"seen at Hitching Post multiple times 9/18-10/6/22, then moved back downstream, been detected around HP in 2025 as well"
+230000228032,0,0,1,1,1,0,1,0,0,0,0,4,Flag,Tagged fish,"seen on CF in March 22, detected by mobile antenna in April 2022; fish moves between Fraser and Colorado rivers, last detected sept 2024 at CF as of 2025"
+230000272614,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Tagged fish,"seen on RB antenna in July 2022, no new evidence 2025"
+230000272887,0,0,1,0,1,1,0,0,0,0,0,3,Flag,Tagged fish,"seen on RB antenna in May 2022, then upstream on mobile run in October 2022, no new evidence 2025"
+230000272668,0,0,0,1,1,1,0,0,0,0,0,3,Flag,Tagged fish,"seen on RB antenna in November 2022, no new detections 2025"
+226001581554,0,0,1,1,0,0,1,0,0,0,0,3,Flag,Tagged fish,upstream movement in 2023 is last detection as of 2025
+230000228446,1,1,1,0,1,1,0,1,0,0,0,6,Flag,Tagged fish,"pstream movement in 2025, hit by Biomark antenna at River Run"
+230000229027,1,1,0,0,0,0,0,1,0,0,0,3,Flag,Tagged fish,"has extensive history and recapture, no change as of 2025"
+230000272287,0,0,0,1,0,1,0,1,0,0,0,3,Flag,Tagged fish,has good history of movement 2021 to 2024 as of 2025
+230000272332,0,0,1,0,1,0,0,1,0,0,0,3,Flag,Tagged fish,has good history of movement 2021 to 2024 as of 2025
+230000272651,0,0,0,0,1,1,0,1,0,0,0,3,Flag,Tagged fish,has good history of movement 2021 to 2024 as of 2025
+230000228856,1,0,0,0,0,0,1,1,0,0,0,3,Flag,Tagged fish,"mobile data was upstream in 2023, detected in same spot 2024 once and no other detections since, more evidence would be nice but kept as tagged fish in 2025"
+230000224393,0,0,0,1,1,0,0,1,0,0,0,3,Flag,Tagged fish,"has recaptures, slight upstream movement in 2024 is last detection as of 2025"
+230000228962,0,0,1,0,1,1,0,1,0,0,0,4,Flag,Tagged fish,"stationary antenna detections in 2024, recap and seen at RB in 2025"
+230000228979,1,1,0,0,0,1,0,0,0,0,0,3,Flag,Tagged fish,"moves around in same pool in which it was released, but all movements have been upstream; not added to Ghost Tag list, next detection after 2022 was upstream at RB for a few days in Oct 2025 so changed to tagged fish in 2025"
+230000228414,1,1,1,1,1,1,0,0,0,0,0,6,Flag,Tagged fish,"recap in 2023, then detected Sept 2024 on River Run biomark, chsnged from uncertain to tagged fish 2025"
+230000272038,0,0,1,0,1,1,0,0,0,0,0,3,Flag,Tagged fish,"Last detection was recap in 2023, so fish, changed from uncertain to tagged fish"
+230000228356,0,1,1,1,0,0,0,0,0,0,0,3,Flag,Tagged fish,"small fish detected three times in 2021, but not seen since; not added to Ghost Tag list - need field confirmation, no new detections as of 2025, changed to tagged fish from uncertain since tag is moving US and DS in those three 2021 detections"
+230000143167,0,0,0,0,0,1,1,0,1,1,1,5,Flag,Tagged fish,"Moved US in 2023 to a spot that its been detected around since, moved downstream and back upstream to spot in 2025, marked as tagged fish"
+230000224131,0,0,0,1,1,0,0,0,1,1,1,5,Flag,Tagged fish,Recap in Oct 2025
+230000142760,0,0,0,0,0,0,0,1,1,1,1,4,Flag,Tagged fish,"Release in 2022, detecting in same area since but consistent US and DS movement between runs"
+230000142848,0,0,0,0,0,1,0,0,1,1,1,4,Flag,Tagged fish,Movement between each detection through 2025
+230000142868,0,0,0,0,0,0,0,1,1,1,1,4,Flag,Tagged fish,US movements in 2025
+230000143573,0,0,0,0,0,0,1,1,0,1,1,4,Flag,Tagged fish,Movement within the 7/15/2025 runs
+230000143704,0,0,0,0,0,0,1,0,1,1,1,4,Flag,Tagged fish,"US movement between Apr and Jul 2025 but then at same spot in Oct 2025, would be good to check next year but marked as tagged fish"
+230000143943,0,0,0,0,0,0,0,1,1,1,1,4,Flag,Tagged fish,Movement in Oct 2025 between runs
+230000143969,0,0,0,0,0,0,0,1,1,1,1,4,Flag,Tagged fish,Some DS movement between Oct24 and Apr/25 and slight movements between 2025 mobile runs
+230000144330,0,0,0,0,0,0,0,1,1,1,1,4,Flag,Tagged fish,Movement within the 7/15 and 7/16 2025 runs
+230000144419,0,0,0,0,0,0,0,1,1,1,1,4,Flag,Tagged fish,Enough movement through 2025 to feel fishy
+230000087461,0,0,0,0,0,0,0,1,0,1,1,3,Flag,Tagged fish,Swam over CD 10/23/2025
+230000087710,0,0,0,0,0,0,0,1,1,0,1,3,Flag,Tagged fish,Continual movement between detections through 2025
+230000087755,0,0,0,0,0,0,0,0,1,1,1,3,Flag,Tagged fish,US movement in Oct 2025
+230000142658,0,0,0,0,0,0,0,0,1,1,1,3,Flag,Tagged fish,DS movement from July to Oct 2025
+230000142792,0,0,0,0,0,0,1,0,1,1,0,3,Flag,Tagged fish,US movement in Jul 2025 along with continual movement before hand between detections
+230000143011,0,0,0,0,0,0,0,0,1,1,1,3,Flag,Tagged fish,US movement in Oct 2025
+230000143025,0,0,0,0,0,0,1,1,0,0,1,3,Flag,Tagged fish,Recap in Oct 2025
+230000143101,0,0,0,0,0,1,0,0,0,1,1,3,Flag,Tagged fish,US movement in Oct 2025
+230000143204,0,0,0,0,0,0,0,0,1,1,1,3,Flag,Tagged fish,"Movement between detections in 2025, I mean it could be gps error but marked as tagged fish 2025"
+230000143212,0,0,0,0,0,1,0,1,0,0,1,3,Flag,Tagged fish,"Movement US between Oct 2024 and Oct 2025 detections, no clear indication it isn't a fish"
+230000143416,0,0,0,0,0,1,0,0,1,0,1,3,Flag,Tagged fish,Crossed CU in Nov 2025
+230000143524,0,0,0,0,0,0,0,0,1,1,1,3,Flag,Tagged fish,"Crossed CU in June 2025, two detections afterwards show movement"
+230000143642,0,0,0,0,0,1,0,0,0,1,1,3,Flag,Tagged fish,Crossed CU in Oct 2025
+230000143794,0,0,0,0,0,0,0,1,0,1,1,3,Flag,Tagged fish,Recap in Sept 2025
+230000144376,0,0,0,0,0,0,0,1,0,1,1,3,Flag,Tagged fish,"Significant US movement between Oct 2024 and Jul 2025, then DS movement for detection in Oct 2025"
+230000144442,0,0,0,0,0,0,0,1,1,1,0,3,Flag,Tagged fish,"Detected at RB in May 2025, following mobile run detections move DS"
+230000144485,0,0,0,0,0,0,0,1,1,0,1,3,Flag,Tagged fish,"Crossed HP in Apr 2025, only following detection is DS during mobiel run in Oct 2025, no evidence for ghost tag"
+230000224326,0,0,0,1,0,1,0,0,0,0,1,3,Flag,Tagged fish,"Bro has been recaped four times, twice in 2025, so fish"
+230000224344,0,0,0,0,0,0,0,1,1,0,1,3,Flag,Tagged fish,"Recaped four times, once in Sept 2025, so fish"
+230000228083,0,0,1,0,0,0,0,0,1,0,1,3,Flag,Tagged fish,Fishy movement throughout 2025 detections
+230000228370,0,0,1,1,0,0,0,0,1,0,0,3,Flag,Tagged fish,Recap in Oct 2025
+230000272243,0,0,0,0,1,1,0,0,1,0,0,3,Flag,Tagged fish,"Crosses RB in 2023, then one detection afterward DS in Apr 2025, no indication not a fish"
+230000272336,0,0,0,0,0,1,0,0,0,1,1,3,Flag,Tagged fish,"Still a fish till jul 2025, Oct 2025 is in same area but still movement between indep detections"
+230000272361,0,0,0,0,1,0,0,1,1,0,0,3,Flag,Tagged fish,"Best evidence for ghost is that the tag was detected in the same spot in Oct 2024, and Apr 2025, but only detected 1x each, so as of now still a fish"
+230000272398,0,0,0,1,0,0,1,0,1,0,0,3,Flag,Tagged fish,2025 detection is in similar area as 2023 but as of 2025 no clear indication not a fish
+230000272364,0,0,1,0,1,0,1,0,1,0,0,4,Flag,Uncertain,"Detected in same spot in 2025 as 2023 and seems like a old fsh if still alive in 2025, moved from tagged fish to uncertain 2025"
+230000272064,0,0,0,0,1,1,1,0,1,0,0,4,Flag,Uncertain,"detections on RB downstream not consistent enough to say the tag just ot ""hung up"" on the antenna, 2025 detection could be ghost tag but not enough evidence, upgraded from tagged fish to uncertain in 2025 as tag detected in same spot Jul 2023 and April 2025"
+230000272277,0,0,1,1,0,1,1,0,0,1,0,5,Flag,Uncertain,"little bit sus as of 2025 but not enough prove ghost tag, does move downstream from 2023 to 2025 detections after moving downstream from a spot it sat at through 2021 and 2022, changed to uncertain from tagged fish"
+230000272290,0,0,1,1,1,1,1,0,0,0,0,5,Flag,Uncertain,"No clear indication of a ghost tag or fish as of 2025, changed to uncertain from tagged fish in 2025, but lean to fish if no new evidence"
+230000272671,0,0,0,0,1,1,0,1,0,0,0,3,Flag,Uncertain,"Detected once in 2022 and once in 2024 at same spot, not enough evidence to be a ghost as of yet but change to Uncertain in 2025"
+230000224071,0,0,0,0,1,0,1,1,0,0,1,4,Flag,Uncertain,"Detected at same spot in Oct 2024 and Oct 2025, not enough evidence for ghost as of 2025 but changed to uncertain from tagged fish"
+230000228037,1,1,0,0,1,0,0,0,0,0,0,3,Flag,Uncertain,"detected in current location only twice (April 21 and April 22); not added to Ghost Tag list - need field confirmation, no no evidence as of 2025"
+230000272076,0,0,1,1,1,1,0,1,0,0,0,5,Flag,Uncertain,"lived near GP antenna for long time; moved down past red barn in November 21; two detections (4/22 and 10/22) in current location; not added to Ghost Tag list - need field confirmation, moving DS in 2024 was last detection as of 2025"
+230000272735,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Uncertain,"movement past RB in late 2021, with two detections in same location after; current location is same as prior to movement past RB - maybe just its home location?; not added to Ghost Tag list - need field confirmation, no new evidence 2025"
+230000228613,1,0,0,1,0,1,0,0,0,0,0,3,Flag,Uncertain,"only seen twice in the current location in October 21 and October 22; not added to Ghost Tag list - need field confirmation, no new detections or change as of 2025"
+230000228991,1,0,0,1,1,0,0,0,0,0,0,3,Flag,Uncertain,"only two detections below Kinney Creek diversion following one above; not added to Ghost Tag list - need field confirmation, no new detections or change as of 2025"
+230000224556,0,0,1,1,0,1,0,0,0,0,0,3,Flag,Uncertain,"passed RB 9/21; detected only twice in current location (10/21 and 10/22); not added to Ghost Tag list - need field confirmation, no new detectons as of 2025 - fish is being detected at same spot near release site before and after being detected at RB in 2021"
+226001581628,1,0,1,1,0,0,0,0,0,0,0,3,Flag,Uncertain,"some movement, and only to detections in current location (last seen 10/21); not added to Ghost Tag list - need field confirmation, no new detections since Oct 2021 as of 2025"
+230000228352,1,0,0,1,0,1,0,0,1,0,0,4,Flag,Uncertain,"detected in Apr 2025 slightly downstream from the spot it was in both Oct 2021 and Oct 2022, Kept as Uncertain but a 2026 detection in same spot would prolly confirm it as a ghost"
+230000272867,0,0,1,1,1,1,0,0,0,0,0,4,Flag,Uncertain,"three detections in one spot, then downstream movement of 210 m in October 2022; not added to Ghost Tag list, no new detections as of 2025 and kept as uncertain"
+230000272966,0,0,1,0,0,1,1,0,0,0,0,3,Flag,Uncertain,"no clear indication of being a ghost tag as of 2025, would need more detections"
+230000272103,0,0,1,1,1,1,1,1,1,0,0,7,Flag,Uncertain,"Party at Red Barn in 2023 before moving DS in Sept 2023, then moves slightly DS again in Oct 2024 and was detected in the same pool in Apr 2025, could be ghost but not enough evidence to really confirm, left as Uncertain"
+230000272636,0,0,1,1,1,0,0,0,0,0,0,3,Flag,Uncertain,"Hard to tell if the second upstream movement is GPS error; last detection in 2022 suggests it could still be alive and has moved to where either we couldn't detect it or out of the system; not sure we can call this a ghost tag given the data, no new evidence as of 2025"
+230000142923,0,0,0,0,0,0,1,1,1,0,1,4,Flag,Uncertain,"Many HP detections in 2022, been in same area since over many detections but always some slight movement"
+230000143546,0,0,0,0,0,1,0,1,1,0,1,4,Flag,Uncertain,"Suspiciously still at times but there is movement between detection that may be error, hasn't moved much from release site, marked as uncertain 2025 but would lean to ghost if no more evidence given"
+230000224030,0,0,0,0,0,1,1,0,1,1,0,4,Flag,Uncertain,"There is US movement between apr and Jul 2025, but it also was 366mm LOC in 2021 with detection at same spot in 22, 23 and 25, marked as uncertain in 2025"
+230000228733,0,0,0,0,0,1,0,1,0,1,1,4,Flag,Uncertain,"Detections between Oct/2024 and Oct/2025 are in similar area but does move a bit so marked as uncertain, the upstream movement is suspicious but with no new evidence I'd probably say a ghost tag"
+226001581498,0,0,0,0,1,0,0,1,1,0,0,3,Flag,Uncertain,"118mm MTS in 2020 so likely dead, but tag shows movement on three mobile detections in apr Apr22, Oct 2024 and Apr 2025 so marked as uncertain"
+230000087478,0,0,0,0,0,0,0,0,1,1,1,3,Flag,Uncertain,"Some slight US movement in Oct 2025, but looks like error, detection in same spot through 2025, marked as uncertain but could easily be upgraded to likely"
+230000087542,0,0,0,0,0,0,0,0,1,1,1,3,Flag,Uncertain,"DS movement from apr to jul 2025, but would check later"
+230000087554,0,0,0,0,0,0,0,1,0,1,1,3,Flag,Uncertain,Not enough evidence to be ghost but also nothing showing its clearly a fish as of 2025
+230000087887,0,0,0,0,0,0,0,1,1,1,0,3,Flag,Uncertain,"Movement through Apr 2025, detected in same spot apr and Oct 2025, not enough evidence for ghost tag but not proof of fish"
+230000087972,0,0,0,0,0,0,0,1,0,1,1,3,Flag,Uncertain,"Movement until Jul 2025 where 4x detections are then at same spot through Oct 2025, not enough enough to be ghost tag but would be good to check later, marked as uncertain"
+230000142573,0,0,0,0,1,0,1,0,0,0,1,3,Flag,Uncertain,"372 LOC in 2021, detected 2x in same spot in Jul 2023 and Oct 2025, marked as uncertaind 2025"
+230000142741,0,0,0,0,1,0,1,0,0,1,0,3,Flag,Uncertain,"Many stationary antenna detections after its release in 2021, then detected in 2023 DS, and then in Jul 2025 a bit more DS. Hard to tell. Marked as uncertain"
+230000142860,0,0,0,0,0,1,0,1,0,0,1,3,Flag,Uncertain,"2 detections in Oct 2022 at similar spot, then 2 detections at DS spot - one in Oct 2024 and another in Oct 2025, not evidence evidence to be a ghost tag but would check next year"
+230000143238,0,0,0,0,0,1,0,0,0,1,1,3,Flag,Uncertain,"Fish in Oct 2022, but similar tag locations across 2025 give me pause, marked as uncertain in 2025"
+230000143255,0,0,0,0,0,0,0,1,0,1,1,3,Flag,Uncertain,"Similar area of detection since Oct 2024 but 10m movements back and forth within runs, marked as uncertain but would mark as likely if no new evidence appears"
+230000144318,0,0,0,0,0,0,0,1,1,1,0,3,Flag,Uncertain,"Detections in 2024 and 2025 in similar area and but with some movements so marked as uncertain, hard to tell is US movements are error or a fish"
+230000224382,0,0,0,1,1,0,0,0,1,0,0,3,Flag,Uncertain,"Idk, similar tag detections through Oct 2021 and Apr 2022, then a large DS movement to its next detection in apr 2025, def not proof to be a ghost nut marked as uncertain 2025"
+230000228920,0,0,1,1,0,0,0,0,1,0,0,3,Flag,Uncertain,"374mm LOC in 2020, but detection moved DS in 2025 from 2021, so hard to tell, marked as uncertain"
+230000229092,0,0,0,0,0,1,1,0,0,1,0,3,Flag,Uncertain,"Been in same area Jul 2023 and Jul 2025, but some DS movement so could or could not be a tag, marked as uncertain in 2025"
+230000272007,0,0,0,0,1,0,0,1,1,0,0,3,Flag,Uncertain,"Was a 364mm LOC in 2021, detection in Oct 2024 and Apr 2025 are at same spot but only 2x detections totals so marked as uncertain 2025"
+230000272036,0,0,0,1,0,1,0,0,1,0,0,3,Flag,Uncertain,"Detected at RB in 2021, since has three detections DS with some movement, Would be an old fish but could be alive, hard to tell, marked as uncertain"
+230000272133,0,0,0,0,1,1,0,0,0,1,0,3,Flag,Uncertain,"416mm LOC in 2021, Crosses RB in 2021, mobile detections in 2022 show little indication of ghost, the one detection in 2025 seems affected by gps error marked as uncertain in 2025"
+230000272356,0,0,0,0,0,0,0,1,0,1,1,3,Flag,Uncertain,"365mm LOC in 2021, movement between Oct 14 and 15 2024 detections so appears a fish here, then has been at this spot in Jul and Oct 2025 detections. Marked as uncertain because of clear movement in 2024, but should be checked later"
+230000272681,0,0,1,1,0,0,0,0,1,0,0,3,Flag,Uncertain,"363mm LOC in 2021, movement throughout 2021, no other detection until one in Apr 2025, this fish coule be dead but impossible to know if 2025 detection is fish or ghost. "
+230000272712,0,0,0,0,0,0,0,1,0,1,1,3,Flag,Uncertain,"355mm LOC in 2021, detected in Oct 2024, then moves DS to a new spot detected in Jul/Oct 2025, marked as uncertain 2025"
+230000272737,0,0,0,0,1,0,1,0,1,0,0,3,Flag,Uncertain,"Three total detections after 2021 release, Apr 2022 then DS in Jul 2023 then US for Apr 2025, marked as uncertain 2025"
+230000272892,0,0,1,1,0,0,0,0,0,0,1,3,Flag,Uncertain,"Impossible to tell if Oct 2025 singular detection is ghost or not as of 2025, large movement DS from four years prior, LOC was 357mm in 2021, likely dead but still unknown, marked as uncertain"
