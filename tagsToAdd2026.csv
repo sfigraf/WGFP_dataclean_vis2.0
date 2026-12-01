@@ -1,0 +1,151 @@
+TagID,Event,GhostDate,River,ReleaseSite,Date,Time,UTM_X,UTM_Y,Species,Length,Weight,TagType,QAQC,TagSize,Ant,FinClip,Mortality,Notes
+230000224071,Ghost?,10/15/2024,Colorado River,Windy Gap Dam,10/6/2021,11:00:00,416101,4440146,RBT,371,495,HA,NA,32,Handheld,adp,0,"Detected at same spot in Oct 2024 and Oct 2025, not enough evidence for ghost as of 2025 but changed to uncertain from tagged fish. In same run since october 2024 so enough to change to likely ghost"
+230000087972,Ghost?,7/15/2025,Colorado River Connectivity Channel,CRCC Downstream Confluence,10/2/2024,10:00:00,415856,4440178,LOC,178,62,HA,NA,32,Handheld,adp,0,"Movement until Jul 2025 where 4x detections are then at same spot through Oct 2025, in same place since ghost date"
+230000143255,Ghost?,10/14/2024,Colorado River,Upper Red Barn Fry Site,5/5/2022,14:30:00,412728,4439665,LOC,447,743,HA,NA,32,Handheld,adp,0,no movement since ghost date
+230000143546,Ghost?,10/17/2022,Colorado River,Upper River Run,10/4/2022,16:50:00,418781,4440027,LOC,171,48,HA,NA,32,Handheld,adp,0,"no movement since ghost date, right next to release site"
+230000228733,Ghost?,10/14/2024,Colorado River,Hitching Post,10/6/2020,13:58:00,414476,4440260,LOC,340,415,HA,NA,32,Handheld,adp,0,"no significant movement since ghost date, within gps varianace (10-20 m)"
+230000229033,Ghost,10/21/2020,Colorado River,Kinney Creek,10/7/2020,14:42:00,411432,4438897,LOC,314,336,HA,NA,32,Handheld,adp,0,no movement since ghost date
+230000272356,Ghost?,7/16/2025,Colorado River,Below Red Barn Diversion #2,5/4/2021,13:00:00,411887,4438898,LOC,356,394,HA,NA,32,Handheld,adp,0,"365mm LOC in 2021, movement between Oct 14 and 15 2024 detections so appears a fish here, then has been at this spot in Jul and Oct 2025 detections. Has styaed in same spot in subsequent surveys since ghost date so marked as ghost"
+230000087478,Ghost?,4/23/2025,Fraser River,Fraser River Ranch,9/3/2024,12:30:00,417229,4438617,LOC,205,84,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000087689,Ghost,10/14/2024,Colorado River,Lower River Run,10/1/2024,9:00:00,418207,4439939,LOC,510,1336,HA,pass,32,Handheld,adp,0,doesn't move from 2024-2026
+230000087703,Ghost,7/15/2025,Colorado River,Lower River Run,10/1/2024,9:00:00,418207,4439939,LOC,472,1012,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2025
+230000087844,Ghost?,4/15/2026,Colorado River Connectivity Channel,CRCC Downstream Confluence,10/2/2024,10:00:00,415856,4440178,RBT,344,418,HA,NA,32,Handheld,adp,0,recapped spring 2025 but has't moved from hole since then
+230000087887,Ghost?,4/22/2025,Colorado River Connectivity Channel,CRCC Downstream Confluence,10/2/2024,10:00:00,415856,4440178,LOC,279,211,HA,NA,32,Handheld,adp,0,"Movement through Apr 2025, detected in same spot apr and Jul 2025 and april  and october 2026, located in deep channel in crcc"
+230000087927,Ghost,7/15/2025,Colorado River Connectivity Channel,CRCC Above CU Antenna,5/5/2025,11:45:00,416756,4439475,LOC,361,460,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2025
+230000087983,Ghost,7/15/2025,Colorado River Connectivity Channel,CRCC Above CU Antenna,5/5/2025,11:45:00,416756,4439475,LOC,271,180,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2025
+230000142893,Ghost,7/15/2025,Colorado River,Hitching Post,5/2/2022,14:15:00,414476,4440260,RBT,339,389,HA,pass,32,Handheld,adp,0,hasn't moved since summer 2025
+230000143631,Ghost,7/26/2023,Colorado River,Windy Gap Dam,10/5/2022,12:00:00,416101,4440146,RBT,386,529,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2023
+230000143701,Ghost,7/26/2023,Colorado River,Windy Gap Dam,10/5/2022,12:00:00,416101,4440146,LOC,419,642,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2023
+230000144257,Ghost,10/14/2024,Colorado River,Windy Gap Dam,10/4/2023,12:00:00,416101,4440146,LOC,400,592,HA,NA,32,Handheld,adp,0,hasn't moved since fall 2024
+230000144318,Ghost?,10/14/2024,Colorado River,Windy Gap Dam,10/4/2023,12:00:00,416101,4440146,LOC,289,225,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000144333,Ghost,7/15/2025,Colorado River,Windy Gap Dam,10/4/2023,12:00:00,416101,4440146,RBT,370,452,HA,NA,32,Handheld,adp,0,"is right next to CF antenna but has no detections on it since pre-ghost date, hasn't moved, lots of mobile run detecitons since then"
+230000226022,Ghost,7/15/2025,Colorado River,Between CRCC and Hitching Post,5/7/2025,14:30:00,415028,4440342,LOC,347,371,HA,pass,32,Handheld,adp,0,hasn't moved since summer 2025
+230000226025,Ghost,7/15/2025,Colorado River,Between CRCC and Hitching Post,5/7/2025,14:30:00,415028,4440342,LOC,392,516,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2025
+230000226056,Ghost,7/15/2025,Colorado River,Between CRCC and Hitching Post,5/7/2025,14:30:00,415028,4440342,LOC,318,322,HA,pass,32,Handheld,adp,0,hasn't moved since summer 2025
+230000226058,Ghost,7/15/2025,Colorado River,Chimney Rock Below Island,5/8/2025,10:45:00,413330,4440059,RBT,386,552,HA,pass,32,Handheld,adp,0,hasn't moved since summer 2025
+230000226066,Ghost,7/15/2025,Colorado River,Kinney Creek,5/8/2025,13:00:00,411432,4438897,LOC,366,402,HA,pass,32,Handheld,adp,0,hasn't moved since summer 2025
+230000226144,Ghost,7/15/2025,Colorado River Connectivity Channel,CRCC Above US Split Flow,5/7/2025,10:45:00,416572,4439476,RBT,230,133,HA,pass,32,Handheld,adp,0,hasn't moved since summer 2025
+230000226165,Ghost,7/15/2025,Colorado River Connectivity Channel,CRCC Above CU Antenna,5/7/2025,9:50:00,416756,4439475,RBT,235,131,HA,pass,32,Handheld,adp,0,"pretty active fish before this, hasn't moved since ghost date"
+230000226191,Ghost,7/15/2025,Colorado River,Sheriff Ranch Middle Field,5/6/2025,16:30:00,409595,4438221,LOC,400,618,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2025
+230000226192,Ghost,7/15/2025,Colorado River,Sheriff Ranch Middle Field,5/6/2025,16:30:00,409595,4438221,RBT,273,202,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2025
+230000226261,Ghost,7/16/2025,Colorado River,Dark Timber Above Railroad,5/6/2025,14:45:00,410945,4438654,LOC,354,382,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2025
+230000226268,Ghost,7/15/2025,Colorado River,Dark Timber Above Railroad,5/6/2025,14:45:00,410945,4438654,LOC,302,250,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2025
+230000228352,Ghost?,10/18/2021,Colorado River,Lower River Run,10/5/2020,11:20:00,418207,4439939,LOC,160,46,HA,NA,32,Handheld,right pelvic + adp,0,"detected in Apr 2025 slightly downstream from the spot it was in both Oct 2021 and Oct 2022, upgraded to likely ghost tag with new detection in 2026 in same spot"
+230000272007,Ghost?,10/15/2024,Colorado River,Pool Above Red Barn Antenna,5/4/2021,12:00:00,412550,4439453,LOC,364,445,HA,pass,32,Handheld,adp,0,"Was a 364mm LOC in 2021, detection in Oct 2024 and Apr 2025 are at same spot. Upgraded to likely ghost in 2026 with new detections in same spot"
+230000272712,Ghost?,7/16/2025,Colorado River,Sheriff Ranch Upper Field,5/4/2021,15:30:00,410165,4438558,LOC,355,418,HA,NA,32,Handheld,adp,0,"355mm LOC in 2021, detected in Oct 2024, then moves DS to a new spot detected in Jul/Oct 2025. upgraded to likely ghost in 2026 with new mobile runs in same spot"
+230000294028,Ghost,7/15/2025,Colorado River,Dark Timber Above Railroad,5/6/2025,14:45:00,410945,4438654,LOC,373,482,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2025
+230000294034,Ghost,7/16/2025,Colorado River,Dark Timber Above Railroad,5/6/2025,14:45:00,410945,4438654,LOC,345,388,HA,pass,32,Handheld,adp,0,hasn't moved since summer 2025
+230000294116,Ghost,7/15/2025,Colorado River,Pool Above Red Barn Antenna,5/6/2025,12:15:00,412550,4439453,RBT,268,210,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2025
+230000294128,Ghost,7/15/2025,Colorado River,Chimney Rock Below Island,5/6/2025,11:30:00,413330,4440059,LOC,345,392,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2025
+230000294166,Ghost,7/15/2025,Colorado River,Chimney Rock Above Island,5/6/2025,10:45:00,413880,4440093,RBT,346,484,HA,pass,32,Handheld,adp,0,hasn't moved since summer 2025
+230000294208,Ghost,7/15/2025,Colorado River Connectivity Channel,CRCC Lower CRCC Below Dam,5/5/2025,14:15:00,416212,4439774,LOC,295,261,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2025
+230000294238,Ghost,7/15/2025,Colorado River Connectivity Channel,CRCC Lower CRCC Below Dam,5/5/2025,14:15:00,416212,4439774,RBT,264,191,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2025
+230000294290,Ghost,7/16/2025,Colorado River Connectivity Channel,CRCC Above US Split Flow,5/5/2025,13:15:00,416572,4439476,LOC,296,233,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2025
+226001581498,Ghost?,4/18/2022,Colorado River,Lower River Run,10/5/2020,11:20:00,418207,4439939,MTS,118,22,HA,NA,12,Handheld,left pelvic,0,"118mm MTS in 2020 so likely dead, but tag shows movement on three mobile detections in apr Apr22, Oct 2024 and Apr 2025 so marked as uncertain. Upgraded to likely ghost in 2026 with another detection in same place"
+226001581515,Ghost?,10/17/2022,Colorado River,Below Confluence Antenna,9/21/2020,15:45:00,416908,4439467,MTS,124,30,HA,NA,12,Handheld,left pelvic,0,"sculpin that hasn't moved since 2022, but it is a sculpin to be fair."
+230000087554,Ghost?,7/16/2025,Colorado River Connectivity Channel,CRCC Downstream Confluence,10/2/2024,10:00:00,415856,4440178,RBT,316,384,HA,NA,32,Handheld,adp,0,upgraded to likely ghost in november 2026 after 3 mobiel runs detectede in same spot since ghost date
+230000087794,Ghost,7/16/2025,Colorado River Connectivity Channel,CRCC Lower CRCC Below Dam,5/5/2025,14:15:00,416212,4439774,LOC,300,281,HA,pass,32,Handheld,adp,0,hasn't moved since summer 2025
+230000087805,Ghost,4/22/2025,Colorado River,Upper River Run,10/1/2024,16:00:00,418781,4440027,LOC,344,398,HA,NA,32,Handheld,adp,0,hasn't moved since spring 2025
+230000142573,Ghost?,7/26/2023,Colorado River,Hitching Post,5/4/2021,9:45:00,414476,4440260,LOC,372,520,HA,NA,32,Handheld,adp,0,"372 LOC in 2021, detected 2x in same spot in Jul 2023 and Oct 2025, marked as uncertaind 2025, detected 2026 survey in same spot"
+230000142741,Ghost?,7/26/2023,Colorado River,Chimney Rock Above Island,5/4/2021,10:30:00,413880,4440093,LOC,307,286,HA,NA,32,Handheld,adp,0,"Many stationary antenna detections after its release in 2021, then detected in 2023 DS, and then in Jul 2025 a bit more DS. Upgraded to likely ghost in nov 2026 after spring 2026 detection in same run"
+230000142923,Ghost?,7/26/2023,Colorado River,Hitching Post,5/2/2022,14:15:00,414476,4440260,LOC,276,197,HA,NA,32,Handheld,adp,0,"Many HP detections in 2022, been in same area since over many detections but always some slight movement. Upgraded to likely ghost in 2026, Its right next to hp and I think it would have hp detections since its ghost date but it doesn't just no movements on mobile runs"
+230000143097,Ghost?,10/14/2024,Colorado River,Lower River Run,10/4/2022,12:00:00,418207,4439939,LOC,157,36,HA,pass,32,Handheld,adp,0,hasn't moved since october 2024
+230000143145,Ghost,7/16/2025,Fraser River,Fraser River Ranch,8/30/2022,12:00:00,417229,4438617,RBT,200,86,HA,NA,32,Handheld,adp,1,hasn't moved since summer 2025
+230000143164,Ghost,10/15/2024,Fraser River,Fraser River Ranch,8/30/2022,12:00:00,417229,4438617,LOC,307,272,HA,NA,32,Handheld,adp,0,hasn't moved since fall 2024
+230000143176,Ghost,7/16/2025,Fraser River,Fraser River Ranch,8/30/2022,12:00:00,417229,4438617,RBT,209,91,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2025
+230000143230,Ghost,7/16/2025,Fraser River,Fraser River Ranch,8/30/2022,12:00:00,417229,4438617,LOC,257,162,HA,NA,32,Handheld,adp,1,hasn't moved since summer 2025
+230000143767,Ghost,7/16/2025,Fraser River,Fraser River Ranch,9/5/2023,13:00:00,417229,4438617,LOC,430,738,HA,pass,32,Handheld,adp,0,hasn't moved since summer 2025
+230000143782,Ghost,7/16/2025,Fraser River,Fraser River Ranch,9/5/2023,13:00:00,417229,4438617,LOC,321,304,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2025
+230000143966,Ghost,7/15/2025,Colorado River,Lower River Run,10/3/2023,14:00:00,418207,4439939,LOC,182,69,HA,pass,32,Handheld,adp,0,hasn't moved since summer 2025
+230000143982,Ghost,10/14/2025,Colorado River,Lower River Run,10/3/2023,14:00:00,418207,4439939,LOC,271,180,HA,NA,32,Handheld,adp,0,hasn't moved since fall 2025
+230000144229,Ghost,4/22/2025,Colorado River,Windy Gap Dam,10/4/2023,12:00:00,416101,4440146,LOC,402,568,HA,NA,32,Handheld,adp,0,hasn't moved since spring 2025
+230000144381,Ghost?,10/14/2025,Colorado River,Sheriff Ranch Fry Site,6/7/2023,15:45:00,409096,4438050,LOC,358,430,HA,pass,32,Handheld,adp,0,"hasn't really moved since ghost date, 30 m max move which could be gps variance"
+230000144459,Ghost,7/15/2025,Colorado River,Pool Above Red Barn Antenna,6/5/2023,12:30:00,412550,4439453,RBT,220,118,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2025
+230000224227,Ghost,10/17/2022,Colorado River,Upper River Run,10/5/2021,15:00:00,418781,4440027,LOC,296,260,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000226010,Ghost?,10/14/2025,Colorado River,Between CRCC and Hitching Post,5/7/2025,14:30:00,415028,4440342,RBT,283,247,HA,NA,32,Handheld,adp,0,lots of mobile detections since ghost date in same area
+230000226017,Ghost?,10/15/2025,Colorado River,Between CRCC and Hitching Post,5/7/2025,14:30:00,415028,4440342,LOC,391,498,HA,NA,32,Handheld,adp,0,"has stayed put in CRCC, in deep run"
+230000226107,Ghost,7/15/2025,Colorado River Connectivity Channel,CRCC Lower CRCC Below Dam,5/7/2025,11:30:00,416212,4439774,LOC,345,389,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2025
+230000226229,Ghost,7/15/2025,Colorado River,Sheriff Ranch Upper Field,5/6/2025,15:30:00,410165,4438558,LOC,335,350,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2025
+230000226241,Ghost,7/15/2025,Colorado River,Dark Timber Above Railroad,5/6/2025,14:45:00,410945,4438654,LOC,290,NA,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2025
+230000226243,Ghost,7/16/2025,Colorado River,Dark Timber Above Railroad,5/6/2025,14:45:00,410945,4438654,LOC,350,366,HA,NA,32,Handheld,adp,0,hasn't moved since summer 2025
+230000226247,Ghost?,10/14/2025,Colorado River,Dark Timber Above Railroad,5/6/2025,14:45:00,410945,4438654,LOC,326,336,HA,NA,32,Handheld,adp,0,some slight (20m) upstream and downstream movement but no other detections
+230000226248,Ghost,10/14/2025,Colorado River,Dark Timber Above Railroad,5/6/2025,14:45:00,410945,4438654,LOC,366,414,HA,pass,32,Handheld,adp,0,stayed in one spot since ghost date
+230000226272,Ghost,10/14/2025,Colorado River,Sheriff Ranch Upper Field,5/6/2025,15:30:00,410165,4438558,LOC,385,502,HA,pass,32,Handheld,adp,0,stayed in one spot since ghost date
+230000226577,Ghost,10/14/2025,Colorado River,Lower River Run,10/1/2025,15:30:00,418207,4439939,LOC,368,523,HA,pass,32,Handheld,NA,0,stayed in one spot since ghost date
+230000226580,Ghost,10/14/2025,Colorado River,Lower River Run,10/1/2025,15:30:00,418207,4439939,LOC,285,238,HA,NA,32,Handheld,NA,0,stayed in one spot since ghost date
+230000226647,Ghost,10/14/2025,Colorado River,Lower River Run,10/1/2025,15:30:00,418207,4439939,LOC,264,155,HA,pass,32,Handheld,NA,0,stayed in one spot since ghost date
+230000226717,Ghost?,10/15/2025,Colorado River Connectivity Channel,CRCC Downstream Confluence,9/30/2025,14:10:00,415856,4440178,LOC,150,26,HA,NA,32,Handheld,NA,0,one of those fish in once spot but in deep CRCC hole
+230000226718,Ghost?,10/14/2025,Colorado River Connectivity Channel,CRCC Side Channel Below CS,9/30/2025,15:50:00,415774,4439934,LOC,296,257,HA,NA,32,Handheld,NA,0,"moved through the channel into the upper C, stayed in one spot since ghost date"
+230000226841,Ghost?,10/14/2025,Fraser River,Fraser River Ranch,9/2/2025,16:45:00,417229,4438617,LOC,187,62,HA,NA,32,Handheld,NA,0,"interestingly mirrors 230000226718 except started in fraser river, but potentially both tags spawned out in same spot"
+230000228750,Ghost,7/16/2025,Colorado River,Hitching Post,10/6/2020,13:58:00,414476,4440260,LOC,446,888,HA,pass,32,Handheld,adp,0,basically dropped on HP but no detections on that antenna since ghost date
+230000229035,Ghost,10/15/2024,Colorado River,Kinney Creek,10/7/2020,14:42:00,411432,4438897,RBT,162,36,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000229092,Ghost?,7/26/2023,Colorado River,Sheriff Ranch Fry Site,10/7/2020,16:48:00,409096,4438050,LOC,192,67,HA,NA,32,Handheld,adp,0,"Been in same area Jul 2023 and Jul 2025, but some DS movement so could or could not be a tag, marked as uncertain in 2025. upgraded to likely ghost in nov 2026 after mobile detection in same spot 2026"
+230000272036,Ghost?,10/20/2021,Colorado River,Pool Above Red Barn Antenna,5/6/2021,12:00:00,412550,4439453,LOC,232,150,HA,NA,32,Handheld,adp,0,"Detected at RB in 2021, since has three detections DS with some movement, Would be an old fish but could be alive, hard to tell, marked as uncertain. Upgraded to likely ghost after mobile survey 2026 in same spot"
+230000272295,Ghost,10/14/2024,Colorado River,Pool Above Red Barn Antenna,5/4/2021,12:00:00,412550,4439453,LOC,373,450,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000272304,Ghost,10/15/2024,Colorado River,Dark Timber Above Railroad,5/6/2021,14:30:00,410945,4438654,LOC,328,303,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000272495,Ghost,10/15/2024,Colorado River,Below Red Barn Diversion #2,5/4/2021,13:00:00,411887,4438898,RBT,329,360,HA,pass,32,Handheld,adp,0,hasn't moved since ghost date
+230000272737,Ghost?,4/20/2022,Colorado River,Sheriff Ranch Upper Field,5/4/2021,15:30:00,410165,4438558,LOC,209,90,HA,NA,32,Handheld,adp,0,"Three total detections after 2021 release, Apr 2022 then DS in Jul 2023 then US for Apr 2025, marked as uncertain 2025. upgraded to likely ghost after 2026 spring detection in same spot"
+230000272765,Ghost,7/15/2025,Colorado River,Dark Timber Above Railroad,5/4/2021,14:30:00,410945,4438654,LOC,194,72,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000272966,Ghost?,7/28/2021,Colorado River,Sheriff Ranch Middle Field,5/4/2021,16:30:00,409595,4438221,LOC,391,480,HA,pass,32,Handheld,adp,0,"no clear indication of being a ghost tag as of 2025, would need more detections. Upgraded 2026 to likely ghost based on 2026 mobiel run in same spot"
+230000294005,Ghost,7/15/2025,Colorado River,Below Red Barn Diversion #2,5/6/2025,14:00:00,411887,4438898,RBT,332,368,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000294017,Ghost,7/16/2025,Colorado River,Dark Timber Above Railroad,5/6/2025,14:45:00,410945,4438654,LOC,278,236,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000294066,Ghost,7/15/2025,Colorado River,Below Red Barn Diversion #2,5/6/2025,14:00:00,411887,4438898,RBT,263,184,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000294164,Ghost?,4/14/2026,Colorado River,Chimney Rock Above Island,5/6/2025,10:45:00,413880,4440093,RBT,326,362,HA,pass,32,Handheld,adp,0,"hasn't moved since ghost date, but in spot with some stacked up gps points"
+230000294168,Ghost,7/15/2025,Colorado River,Chimney Rock Above Island,5/6/2025,10:45:00,413880,4440093,RBT,301,306,HA,pass,32,Handheld,adp,0,hasn't moved since ghost date
+230000294247,Ghost?,10/14/2025,Colorado River Connectivity Channel,CRCC Above CD Antenna,5/5/2025,14:00:00 PM,415803,4439872,LOC,396,640,HA,pass,32,Handheld,adp,0,"wasn't ghost late sept 2025, but could have spawned out tag, no movement since ghost date"
+230000294249,Ghost?,10/15/2025,Colorado River Connectivity Channel,CRCC Above CD Antenna,5/5/2025,14:00:00 PM,415803,4439872,LOC,332,360,HA,NA,32,Handheld,adp,0,wasn't ghost June 2025 but hasn't moved since ghost date
+230000087449,Ghost?,4/15/2026,Colorado River,Sheriff Ranch Upper Field,5/16/2024,12:30:00,410165,4438558,RBT,379,582,HA,pass,32,Handheld,adp,0,no movement on last 3 mobile runs
+230000087499,Ghost,10/15/2025,Fraser River,Fraser River Ranch,9/3/2024,12:30:00,417229,4438617,LOC,327,374,HA,pass,32,Handheld,adp,0,"very active before this, last 3 mobile surveys has no movement"
+230000087523,Ghost,7/16/2025,Fraser River,Fraser River Ranch,9/3/2024,12:30:00,417229,4438617,LOC,279,228,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000087614,Ghost,10/15/2024,Fraser River,Fraser River Ranch,9/3/2024,12:30:00,417229,4438617,LOC,382,547,HA,NA,32,Handheld,adp,0,hasnt moved since initial release and ghost date
+230000087732,Ghost?,10/14/2025,Colorado River,Lower River Run,10/1/2024,9:00:00,418207,4439939,LOC,273,198,HA,pass,32,Handheld,adp,0,hasn't moved in a year over the past 3 mobiel surveys but was recapped 14 days before ghost date
+230000087826,Ghost?,7/15/2025,Colorado River Connectivity Channel,CRCC Above CU Antenna,5/5/2025,11:45:00,416756,4439475,LOC,274,192,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000087910,Ghost?,4/15/2026,Colorado River Connectivity Channel,CRCC Downstream Confluence,10/2/2024,10:00:00,415856,4440178,LOC,182,64,HA,NA,32,Handheld,adp,0,"no movement since ghost date, but it could just be hanging out in the hole above the red barn diversion"
+230000087992,Ghost?,7/15/2025,Colorado River Connectivity Channel,CRCC Above US Split Flow,5/5/2025,13:15:00,416572,4439476,NA,NA,NA,HA,NA,32,Handheld,NA,0,hasn't moved since ghost date but located in deeper crcc run
+230000142758,Ghost,7/26/2023,Colorado River,Hitching Post,5/2/2022,14:15:00,414476,4440260,RBT,290,205,HA,pass,32,Handheld,adp,0,no movement since ghost date and nextr to HP antenna
+230000142759,Ghost,10/14/2024,Colorado River,Hitching Post,5/2/2022,14:15:00,414476,4440260,RBT,301,235,HA,pass,32,Handheld,adp,0,no movement since ghost date and nextr to HP antenna
+230000142823,Ghost,10/15/2025,Colorado River,Hitching Post,5/2/2022,14:15:00,414476,4440260,LOC,299,275,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000143054,Ghost,10/17/2022,Colorado River,Lower River Run,10/4/2022,12:00:00,418207,4439939,LOC,237,130,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date across 4 years
+230000143287,Ghost?,4/14/2026,Colorado River,Upper Red Barn Fry Site,5/5/2022,14:30:00,412728,4439665,LOC,304,272,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000143344,Ghost,10/15/2025,Colorado River,Upper Red Barn Fry Site,5/5/2022,14:30:00,412728,4439665,LOC,369,445,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000143391,Ghost?,7/26/2023,Colorado River,Kinney Creek,5/2/2022,18:00:00,411432,4438897,LOC,282,193,HA,NA,32,Handheld,adp,0,only slight downstream movement since ghost date
+230000143421,Ghost,10/14/2024,Colorado River,Kinney Creek,5/2/2022,18:00:00,411432,4438897,LOC,306,280,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000143454,Ghost,10/14/2024,Colorado River,Kinney Creek,5/2/2022,18:00:00,411432,4438897,LOC,357,429,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000143513,Ghost,7/24/2023,Colorado River,Upper River Run,10/4/2022,16:50:00,418781,4440027,LOC,302,264,HA,pass,32,Handheld,adp,0,hasn't moved since ghost date across 4 years
+230000144204,Ghost?,7/16/2025,Colorado River,Windy Gap Dam,10/4/2023,12:00:00,416101,4440146,LOC,385,570,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000144285,Ghost?,10/14/2024,Colorado River,Upper River Run,10/3/2023,12:00:00,418781,4440027,LOC,170,52,HA,pass,32,Handheld,adp,0,"hasn't moved since ghost date, right next to release site"
+230000144495,Ghost,10/14/2025,Colorado River,Chimney Rock Below Island,6/5/2023,11:45:00,413330,4440059,RBT,370,636,HA,pass,32,Handheld,adp,0,"hasn't moved since ghost date, right next to release site"
+230000224091,Ghost?,10/19/2022,Colorado River,Windy Gap Dam,10/6/2021,11:00:00,416101,4440146,LOC,283,201,HA,NA,32,Handheld,adp,0,"maybe rolled over hp3 in may 2023 across 25 seconds, hasn't moved on 2025 and 2026 mobiel runs"
+230000224598,Ghost?,10/21/2020,Colorado River,Sheriff Ranch Fry Site,10/7/2020,16:48:00,409096,4438050,LOC,292,284,HA,NA,32,Handheld,adp,0,"movement downstream since ghost date across 6 years, hasn't movbed since 2023 post-big runoff"
+230000226039,Ghost?,10/14/2025,Colorado River,Between CRCC and Hitching Post,5/7/2025,14:30:00,415028,4440342,LOC,324,334,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000226051,Ghost,7/15/2025,Colorado River,Between CRCC and Hitching Post,5/7/2025,14:30:00,415028,4440342,RBT,307,304,HA,NA,32,Handheld,adp,0,"hasn't moved since ghost date, next to release site"
+230000226122,Ghost?,7/16/2025,Colorado River Connectivity Channel,CRCC Above CD Antenna,5/7/2025,11:30:00,415803,4439872,RBT,336,449,HA,pass,32,Handheld,adp,0,hasn't moved since ghost date but located in deeper crcc run
+230000226127,Ghost?,7/15/2025,Colorado River Connectivity Channel,CRCC Above CD Antenna,5/7/2025,11:30:00,415803,4439872,RBT,368,504,HA,pass,32,Handheld,adp,0,hasn't moved since ghost date
+230000226139,Ghost?,10/14/2025,Colorado River Connectivity Channel,CRCC Above US Split Flow,5/7/2025,10:45:00,416572,4439476,LOC,304,263,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date but located in deeper crcc run
+230000226174,Ghost,10/15/2025,Fraser River,Fraser River Ranch,9/2/2025,16:45:00,417229,4438617,LOC,448,915,HA,NA,32,Handheld,NA,0,"hasn't moved since ghost date, next to release site"
+230000226214,Ghost,7/15/2025,Colorado River,Sheriff Ranch Middle Field,5/6/2025,16:30:00,409595,4438221,LOC,356,384,HA,pass,32,Handheld,adp,0,"hasn't moved since ghost date, just downstream of release site"
+230000226264,Ghost,7/15/2025,Colorado River,Dark Timber Above Railroad,5/6/2025,14:45:00,410945,4438654,LOC,387,504,HA,NA,32,Handheld,adp,0,"hasn't moved since ghost date, next to release site"
+230000226299,Ghost,10/14/2025,Colorado River,Dark Timber Above Railroad,5/6/2025,14:45:00,410945,4438654,RBT,287,266,HA,NA,32,Handheld,adp,0,"hasn't moved since ghost date, just downstream of release site"
+230000226511,Ghost,4/14/2026,Colorado River,Upper River Run,10/1/2025,17:15:00,418781,4440027,LOC,277,198,HA,pass,32,Handheld,NA,0,"hasn't moved since ghost date, just downstream of release site"
+230000226558,Ghost,4/14/2026,Colorado River,Lower River Run,10/1/2025,15:30:00,418207,4439939,LOC,148,32,HA,pass,32,Handheld,NA,0,"hasn't moved since ghost date, just downstream of release site"
+230000226666,Ghost?,4/15/2026,Colorado River Connectivity Channel,CRCC Side Channel Below CS,9/30/2025,15:50:00,415774,4439934,LOC,190,69,HA,NA,32,Handheld,NA,0,hasn't moved since ghost date but located in deeper crcc run
+230000226682,Ghost?,4/14/2026,Colorado River Connectivity Channel,CRCC Side Channel Below CS,9/30/2025,15:50:00,415774,4439934,LOC,156,40,HA,NA,32,Handheld,NA,0,hasn't moved since ghost date but located in deeper crcc run
+230000226706,Ghost?,10/14/2025,Colorado River Connectivity Channel,CRCC Downstream Confluence,9/30/2025,14:10:00,415856,4440178,LOC,158,37,HA,NA,32,Handheld,NA,0,hasn't moved since ghost date but located in deeper crcc run
+230000226862,Ghost,10/15/2025,Fraser River,Fraser River Ranch,9/2/2025,16:45:00,417229,4438617,LOC,293,254,HA,pass,32,Handheld,NA,0,"hasn't moved since ghost date, next to release site"
+230000228126,Ghost?,4/23/2025,Fraser River,Fraser River Ranch,9/1/2020,12:00:00,417229,4438617,LOC,211,88,HA,NA,32,Handheld,left pelvic + adp,0,hasn't moved since ghost date
+230000228371,Ghost,10/17/2022,Colorado River,Lower River Run,10/5/2020,11:20:00,418207,4439939,LOC,303,267,HA,NA,32,Handheld,right pelvic + adp,0,"hasn't moved since ghost date across 4 years, next to release site"
+230000228514,Ghost,7/24/2023,Colorado River,Upper River Run,10/5/2020,17:00:00,418781,4440027,LOC,214,92,HA,NA,32,Handheld,right pelvic + adp,0,"hasn't moved since ghost date across 4 years, next to release site"
+230000228974,Ghost,7/26/2023,Colorado River,Below Red Barn Diversion #1,10/7/2020,11:20:00,412184,4439304,LOC,354,402,HA,pass,32,Handheld,adp,0,hasn't moved since ghost date across 4 years
+230000229029,Ghost,10/21/2020,Colorado River,Kinney Creek,10/7/2020,14:42:00,411432,4438897,LOC,327,310,HA,NA,32,Handheld,adp,0,"hasn't moved since ghost date across 7 years, next to release site"
+230000229078,Ghost,10/21/2020,Colorado River,Kinney Creek,10/7/2020,14:42:00,411432,4438897,LOC,395,543,HA,NA,32,Handheld,adp,0,"hasn't moved since ghost date across 7 years, just upstream from release site"
+230000272015,Ghost?,4/23/2025,Colorado River,Pool Above Red Barn Antenna,5/4/2021,12:00:00,412550,4439453,LOC,425,640,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000272327,Ghost,7/26/2023,Colorado River,Below Red Barn Diversion #2,5/4/2021,13:00:00,411887,4438898,LOC,371,506,HA,NA,32,Handheld,adp,0,"hasn't moved since ghost date, upstream of release site"
+230000272330,Ghost?,4/23/2025,Colorado River,Below Red Barn Diversion #2,5/4/2021,13:00:00,411887,4438898,LOC,338,368,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000272577,Ghost,4/22/2025,Colorado River,Below Red Barn Diversion #2,5/6/2021,13:30:00,411887,4438898,LOC,398,632,HA,NA,32,Handheld,adp,0,"hasn't moved since ghost date, just downstream of release site"
+230000272610,Ghost,7/28/2021,Colorado River,Sheriff Ranch Upper Field,5/4/2021,15:30:00,410165,4438558,LOC,221,110,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date across 6 years
+230000272734,Ghost,7/28/2021,Colorado River,Sheriff Ranch Upper Field,5/4/2021,15:30:00,410165,4438558,RBT,402,592,HA,pass,32,Handheld,adp,0,"recapped just before ghost date, detected on 2026 survey, hasn't moved since ghost date"
+230000294033,Ghost?,4/14/2026,Colorado River,Dark Timber Above Railroad,5/6/2025,14:45:00,410945,4438654,LOC,405,586,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date
+230000294046,Ghost?,10/15/2025,Colorado River,Below Red Barn Diversion #2,5/6/2025,14:00:00,411887,4438898,RBT,356,514,HA,pass,32,Handheld,adp,0,hasn't moved since ghost date
+230000294082,Ghost?,4/14/2026,Colorado River,Pool Above Red Barn Antenna,5/6/2025,12:15:00,412550,4439453,LOC,282,192,HA,NA,32,Handheld,adp,0,hasn't moved since ghost date but located in deeper crcc run
+230000294140,Ghost,10/15/2025,Fraser River,Fraser River Ranch,9/2/2025,16:45:00,417229,4438617,LOC,187,68,HA,NA,32,Handheld,NA,0,"hasn't moved since ghost date, right next to release site"
+230000294150,Ghost,10/15/2025,Colorado River,Chimney Rock Below Island,5/6/2025,11:30:00,413330,4440059,RBT,341,376,HA,pass,32,Handheld,adp,0,"hasn't moved since ghost date, right next to release site"
