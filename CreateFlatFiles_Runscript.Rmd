@@ -35,7 +35,7 @@ source(paste0("./miscR/map_polygon_readins.R"))
 # if column names change in any of these read-ins, might require some modification to code to get them to combine
 # also if you change read.csv to read_csv, it should read in quicker but column names will change
 # could be a later task
-Stationary <- readRDS("./data/WGFP_Stationary_Raw_20261103.rds")
+Stationary <- readRDS("./data/WGFP_Stationary_Raw_20261201.rds")
 
 Mobile <- read.csv("./data/WGFP_Mobile_Detect_AllData.csv" , colClasses= c(rep("character", 14), rep("numeric", 4), rep("character", 3)))
 
@@ -372,6 +372,13 @@ Release <- dummy_rows_list$Release
 # Date Wrangling ----------------------------------------------------------
 
 Stationary_withUTMSDSTCorrected <- addUTMsAndCorrectDSTStationary(Stationary = Stationary, test_tags = test_tags)
+
+##### for 'double tagged" fish, change detections of the "secondary" tag to "main tag ID"
+# as of 11/19/2026 this only affects 228898, gainign more detections because of 272263, but they're the same fish and 228898 is the main tag
+# it has just a few RB detections, so for now we keep it simple: just change entires of 230000272263 to 230000228898
+#if 230000272263 had more than RB detections or there were more tags with issues, this would be a bit more complicated, but it's not
+Stationary_withUTMSDSTCorrected$TAG[Stationary_withUTMSDSTCorrected$TAG == "230000272263"] <- "230000228898"
+
 
 # this readies raw files to be put into functions as well as displayed on Indivudal Datasets Page
 Mobile <- Mobile %>%

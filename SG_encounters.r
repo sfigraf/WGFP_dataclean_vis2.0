@@ -4470,3 +4470,86 @@ map
 
 x <- combinedData_df_list$All_Detections %>%
   filter(TAG == "450115000071409")
+
+#
+setdiff(unique(movements$det_type), unique(movements_old$det_type))
+names(movements)
+x1 <- movements %>%
+  right_join(movements_old)
+#######ghost tags 2026
+WGFP_GhostTags2025 <- read_csv("WGFP_GhostTags2025.csv") %>%
+  select(TagID, Analysis, Notes)
+WGFP_GhostTags2026 <- read_csv("WGFP_GhostTags2026.csv") %>%
+  select(TagID, Total)
+
+allNotes <- WGFP_GhostTags2026 %>%
+  left_join(WGFP_GhostTags2025, by = "TagID")
+
+write_csv(allNotes, "GhostTags2026WorkingCopy.csv")
+##############
+#my tags from the sheet i just filled out
+guess_encoding("GhostTags2026_finalpropsed.csv")
+
+GhostTags2026_finalpropsed <- read_csv("GhostTags2026_finalpropsed.csv", locale = locale(encoding = "ISO-8859-1")) %>%
+  mutate(TagID = as.character(TagID))
+
+# already known ghost tags
+ghostTags <- indiv_datasets_list$ghostdata
+#wnat to combine notes
+combinedNotes <- ghostTags %>%
+  left_join(GhostTags2026_finalpropsed, by = "TagID", suffix = c("_ghostTagsNotes", "_NewDataComemnts"))
+  
+write_csv(combinedNotes, "ghostTagsOnlytoCombineNOtes.csv")
+x <- combinedNotes %>%
+  mutate(Notes_NewDataComemnts == Notes_ghostTagsNotes)
+#wan tto get 2 files: one to put in working copy folder
+ghostTagsOnlytoCombineNOtes_Copy <- read_csv("ghostTagsOnlytoCombineNOtes - Copy.csv")
+onlyComments <- ghostTagsOnlytoCombineNOtes_Copy %>%
+  mutate(TagID = as.character(TagID)) %>%
+  select(TagID, Notes_ghostTagsNotes)
+
+#start with working copy
+x <- GhostTags2026_finalpropsed %>%
+  left_join(onlyComments, by = "TagID") %>%
+  arrange(desc(Total), TagID)
+write_csv(x, "fileForWorkingCopyU Drive.csv")
+
+###now make ghost tag file with ghost tags only
+#from wgfp_ghostTags 2026 flagged
+WGFP_GhostTags_new <- read_csv("WGFP_GhostTags_new.csv", 
+                               skip = 7)
+WGFP_GhostTags_new1 <- WGFP_GhostTags_new %>%
+  mutate(TagID = as.character(TagID)) %>%
+  select(TagID, Analysis, Notes) 
+
+ghsotTagsCondsened <- ghostTags %>%
+  select(TagID, GhostDate) %>%
+  right_join(WGFP_GhostTags_new1, by = "TagID")
+
+ghsotTagsCondsened1 <- GhostTags2026_finalpropsed %>%
+  select(TagID, `proposed ghost date`) %>%
+  right_join(ghsotTagsCondsened, by = "TagID") %>%
+  mutate(`proposed ghost date`)
+
+onghostDateCol <- ghsotTagsCondsened1 %>%
+  mutate(GhostDate = coalesce(mdy(`proposed ghost date`), GhostDate)) %>%
+  filter(Analysis %in% c("Confirmed ghost tag", "Likely ghost tag")) %>%
+  mutate(Event = if_else(Analysis == "Confirmed ghost tag", "Ghost", "Ghost?"))
+
+#join with release data
+onghostDateCol1 <- onghostDateCol %>%
+  left_join(indiv_datasets_list$releasedata, by = "TagID", suffix = c("", ".y")) %>%
+  select('TagID', 'Event', 'GhostDate', 'River', 'ReleaseSite', 'Date', 
+  'Time', 'UTM_X', 'UTM_Y', 'Species', 'Length', 'Weight', 'TagType', 'QAQC', 'TagSize', 'Ant', 
+  'FinClip', 'Mortality', 'Notes')
+write_csv(onghostDateCol1, "ghostTagsFinal.csv")
+
+#compare to current ghost tags
+difs1 <- anti_join(ghostTags, onghostDateCol1, by = "TagID")
+difs2 <- anti_join(onghostDateCol1, ghostTags, by = "TagID") 
+
+write_csv(difs2, "tagsToAdd2026.csv")
+write_csv(difs1, "oldtagsToAdd2026.csv")
+
+x <- indiv_datasets_list$releasedata %>%
+  filter(TagID == "230000143145")
