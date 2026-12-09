@@ -3833,3 +3833,723 @@ unknown_tags <- allData %>%
   filter(!str_detect(TAG, "^0000000|^999"))
 x <- combinedData_df_list$All_Detections %>%
   dplyr::filter(str_detect(TAG, "^0000000|^999"))
+#####
+WGFP_AvianPredation <- read_csv("data/WGFP_AvianPredation.csv", 
+                                col_types = cols(Comments = col_character()))
+Potential_Avian_Predated_tags <- read_csv("data/Potential Avian Predated tags.csv")
+pTagsYes <- Potential_Avian_Predated_tags %>%
+  filter(Opinion %in% c("yes", "Yes"))
+
+difsTags <- anti_join(WGFP_AvianPredation, pTagsYes, by = c("TagID" = "TAG"))
+difsOppTags <- anti_join(pTagsYes, WGFP_AvianPredation, by = c("TAG" = "TagID" ))
+
+
+######
+easyViewingTime <- function(time) {
+  diff_secs <- abs(as.numeric(time))
+  
+  if (diff_secs < 60) {
+    return(paste(diff_secs, "seconds"))
+  } else if (diff_secs < 3600) {
+    return(paste(round(diff_secs / 60, 2), "minutes"))
+  } else if (diff_secs < 86400) {
+    return(paste(round(diff_secs / 3600, 2), "hours"))
+  } else {
+    return(paste(round(diff_secs / 86400, 2), "days"))
+  }
+}
+usseqsNoMerg <- upstreamSeqs %>%
+  filter(!Species %in% c("MERG"))
+
+dsseqsNoMerg <- downstreamSeqs %>%
+  filter(!Species %in% c("MERG"))
+
+summarizedDs <- dsseqsNoMerg %>%
+  ungroup() %>%
+  summarize(meanJourneyLength = easyViewingTime(mean(`Time Between First/Last Detections (For Sorting)`)), 
+            medianJourneyLength = easyViewingTime(median(`Time Between First/Last Detections (For Sorting)`)), 
+            sdDevJourneyLength = easyViewingTime(sd(`Time Between First/Last Detections (For Sorting)`)), 
+            minJourneyLength = easyViewingTime(max(`Time Between First/Last Detections (For Sorting)`)), 
+            maxJourneyLength = easyViewingTime(min(`Time Between First/Last Detections (For Sorting)`))) %>%
+  mutate(SequenceDIrection = "downstreamHPtoRB") %>%
+  pivot_longer(
+    cols = -SequenceDIrection,
+    names_to = c("downstreamHPtoRB"),
+    #names_pattern = "(mean|min|max|median|sd)(.*)",
+    values_to = "value"
+  )
+# ggplot(df, aes(x = as.numeric(time_diff, units = "mins"))) +
+#   geom_histogram(binwidth = 5, fill = "steelblue", color = "white", boundary = 0) +
+#   labs(
+#     title = "Distribution of Time Intervals",
+#     x = "Time Difference (Minutes)",
+#     y = "Frequency"
+#   ) +
+#   scale_x_continuous(breaks = seq(0, max(as.numeric(df$time_diff)), by = 5))) +
+# need to vectorize this to get it to work with after_stat etc
+easyViewingTime_vec <- Vectorize(easyViewingTime)
+plot <- dsseqsNoMerg %>%
+  #mutate()
+  ggplot(aes(x = abs(as.numeric(`Time Between First/Last Detections (For Sorting)`)),
+             text = paste0("Range: ", easyViewingTime_vec(round(after_stat(xmin), 2)), " to ", 
+                           easyViewingTime_vec(round(after_stat(xmax), 1)), #" seconds",
+                    "<br>Count: ", after_stat(count))
+             #text = `Time Between First/Last Detections (User Friendly)`
+             )
+         ) +
+  geom_histogram(bins = 50, color = "steelblue", fill = "steelblue") +
+  scale_x_log10(labels = scales::label_log()) +
+  labs(
+    title = "Duration Distribution of Downstream Journeys From HP to RB",
+    x = "Log Time Difference (seconds)",
+    y = "Frequency", 
+    caption = "Avian Predated Tags Excluded"
+  ) +
+  theme_classic()
+ggplotly(plot, tooltip = "text")
+
+x <- difsTags[1:12, ]
+dfisOpposite <- anti_join()
+write.csv(x, "tagsToAdd.csv")
+#ghost tags/mobile qaqc
+mobileTagsTo_CHeckOUt <- read_excel("mobileTagsTo CHeckOUt.xlsx")
+
+ghosttags <- indiv_datasets_list$ghostdata
+
+notGhost <- mobileTagsTo_CHeckOUt %>%
+  mutate(TagID = as.character(TagID)) %>%
+  anti_join(ghosttags, by = "TagID")
+
+write.csv(notGhost, "nonGhostTagstoChecl.csv")
+
+##mobile discrepancies in the counting data for annual report
+mobile <- indiv_datasets_list$mobiledata
+x <- mobile %>%
+  distinct(TagID, .keep_all = TRUE) 
+difs <- anti_join(x, mobileTags, by = c("TagID" = "TAG"))
+length(unique(mobile$TagID))
+
+x1 <- combinedData_df_list$All_Events %>%
+  filter(TAG == "230000228701")
+
+mobileALlEvents <- All_EventsData %>%
+  filter(Event %in% c(mobileCodes$FrontendSiteCode, "G1"))
+mobileDifs <- anti_join(mobileALlEvents, mobile, by = c("TAG" = "TagID", "Event" = "Ant"))
+mobileDifs <- anti_join(mobile, mobileALlEvents, by = c("TagID" = "TAG")) #, "Ant" = "Event"
+
+mobileDifs2 <- mobile %>%
+  distinct(TagID, Ant, Date, Time, .keep_all = TRUE)
+mobileDifs <- anti_join(mobile, mobileDifs2)
+##logins
+# Credentials - load from database
+load_credentials <- function() {
+  con <- dbConnect(SQLite(), db_path)
+  creds <- dbGetQuery(con, "SELECT username as user, password, is_admin FROM user_credentials")
+  dbDisconnect(con)
+  return(creds)
+}
+####
+usgs15Min <- USGSData$USGS15Min
+ptdDataWide <- PTData$PTDataWide
+
+x <- ptdDataWide %>%
+  mutate(gageDif = USGSGageHeightFt - Water_Level_NoIce_ft)
+rbOnly <- x %>%
+  filter(Site == "Red Barn") %>%
+  select(dateTime, USGSDischarge, USGSGageHeightFt, Water_Level_NoIce_ft, gageDif)
+
+plot <- rbOnly %>%
+  ggplot(aes(x = gageDif, text = as.character(gageDif))) +
+  geom_histogram()  +
+  ggtitle("RB Only Difs") +
+  theme_classic()
+ggplotly(plot)
+
+#rite_xlsx(rbOnly, "RedBarnUSGSandPTData.xlsx")
+#make reverse rating curves for each year
+
+# RED BARN 2020 -----------------------------------------------------------
+
+
+rbOnly2020 <- rbOnly %>%
+  filter(year(dateTime) == 2020, 
+         Water_Level_NoIce_ft > 0,
+         !is.na(gageDif))
+#plotting against each other to decide to do a linear model (y = mx+b)
+plot <- rbOnly2020 %>%
+  ggplot(aes(x = USGSGageHeightFt, y = Water_Level_NoIce_ft)) +
+  geom_point() +
+  ggtitle("Red Barn 2020 USGS vs gage height") +
+  theme_classic()
+ggplotly(plot)
+
+model <- lm(Water_Level_NoIce_ft ~ USGSGageHeightFt, data = rbOnly2020)
+
+# See the results
+summary(model)
+#r squared = .8912
+#residuals
+plot(model)
+
+##add line to the plot from before
+intercept_val <- coef(model)[1]
+slope_val <- coef(model)[2]
+
+plot <- rbOnly2020 %>%
+  ggplot(aes(x = USGSGageHeightFt, y = Water_Level_NoIce_ft)) +
+  geom_point() +
+  ggtitle("Red Barn 2020 USGS vs gage height") +
+  theme_classic() +
+  geom_abline(intercept = intercept_val, slope = slope_val, color = "blue", linewidth = 1) 
+  #geom_abline(intercept = 0, slope = 1, linetype = "dashed", color = "gray")
+
+ggplotly(plot)
+
+##predicting values
+#get usgs values
+new_usgs_values <- data.frame(USGSGageHeightFt = c(1.2, 1.5, 2.1)) 
+
+# Use the model to predict your site's height
+predicted_gage_heights <- predict(model, newdata = new_usgs_values)
+new_usgs_values$PredictedGageheight <- predicted_gage_heights
+predictedVals <- new_usgs_values
+
+
+# Red bArn 2021 -----------------------------------------------------------
+rbOnly2021 <- rbOnly %>%
+  filter(year(dateTime) == 2021, 
+         Water_Level_NoIce_ft > 0,
+         !is.na(gageDif))
+#plotting against each other to decide to do a linear model (y = mx+b)
+plot <- rbOnly2021 %>%
+  ggplot(aes(x = USGSGageHeightFt, y = Water_Level_NoIce_ft)) +
+  geom_point() +
+  ggtitle("Red Barn 2021 USGS vs gage height") +
+  theme_classic()
+ggplotly(plot)
+
+model <- lm(Water_Level_NoIce_ft ~ USGSGageHeightFt, data = rbOnly2021)
+
+# See the results
+summary(model)
+#r squared = .8912
+#residuals
+plot(model)
+resids <- residuals(model)
+#outliers; need to recalculate for these vals?
+#clean data; no outliers
+#
+
+##flag outliers
+#add residuelas as a column
+rbOnly2021$resids <- residuals(model)
+rbOnly2021$is_outlier <- abs(rbOnly2021$resids) > 3 * sd(rbOnly2021$resids)
+
+# 3. Check how many you have
+table(rbOnly2021$is_outlier)
+#recalulte model with outliers removed
+rbOnly2021_noOutliers <- rbOnly2021 %>%
+  filter(!is_outlier)
+modelNoOutliersFromModel1 <- lm(Water_Level_NoIce_ft ~ USGSGageHeightFt, data = rbOnly2021_noOutliers)
+
+# See the results
+summary(modelNoOutliersFromModel1)
+
+##add line to the plot from before
+intercept_val <- coef(model)[1]
+slope_val <- coef(model)[2]
+#slope val .8346057
+
+#'No outlier' model values
+intercept_valNoOutliers <- coef(modelNoOutliersFromModel1)[1]
+slope_valNoOutliers <- coef(modelNoOutliersFromModel1)[2]
+
+plot <- rbOnly2021 %>%
+  ggplot(aes(x = USGSGageHeightFt, y = Water_Level_NoIce_ft, color = is_outlier, alpha = .6)) +
+  geom_point() +
+  ggtitle("Red Barn 2021 USGS vs gage height") +
+  theme_classic() +
+  scale_color_manual(values = c("FALSE" = "steelblue", "TRUE" = "red")) +
+  geom_abline(intercept = intercept_val, slope = slope_val, color = "blue", linewidth = 1) +
+  geom_abline(intercept = intercept_valNoOutliers, slope = slope_valNoOutliers, linetype = "dashed", color = "cyan")
+
+ggplotly(plot)
+
+##predicting values
+#get usgs values
+new_usgs_values <- data.frame(USGSGageHeightFt = c(1.2, 1.5, 2.1)) 
+
+# Use the model to predict your site's height
+predicted_gage_heights <- predict(model, newdata = new_usgs_values)
+new_usgs_values$PredictedGageheight <- predicted_gage_heights
+predictedVals <- new_usgs_values
+
+
+####old pressure transducer file stuff
+
+##note: usgs data and all events data in utc
+#  lubridate::tz(ptdDataWide$dateTime)
+#usgs15Min <- USGSData$USGS15Min
+ptdDataWide <- PTData$PTDataWide
+
+#ptdDataWide$dateTime <- lubridate::force_tz(ptdDataWide$dateTime, tzone = "UTC") 
+# ptdDataWide$dateTime <- force_tz(ptdDataWide$dateTime, tzone = "America/Denver")
+# 
+# # 2. Now convert it to UTC (this will shift the actual hours to match UTC)
+# ptdDataWide$dateTime <- with_tz(ptdDataWide$dateTime, tzone = "UTC")
+start_date <- as.POSIXct("2022-04-02 00:00:00", tz = "UTC")
+end_date   <- as.POSIXct("2022-04-21 08:00:00", tz = "UTC")
+
+ptdDataWide <- ptdDataWide %>%
+  filter(dateTime >= start_date & dateTime <= end_date)
+# ptdDataWide <- ptdDataWide %>%
+#   filter(dateTime >= "2022-04-02 00:00:00" & dateTime <= "2022-04-21 08:00:00") 
+
+x <- ptdDataWide %>%
+  mutate(gageDif = USGSGageHeightFt - Water_Level_NoIce_ft)
+rbOnly <- x %>%
+  filter(Site == "Red Barn") %>%
+  select(dateTime, USGSDischarge, USGSGageHeightFt, Water_Level_NoIce_ft, gageDif)
+
+plot <- rbOnly %>%
+  ggplot(aes(x = gageDif, text = as.character(gageDif))) +
+  geom_histogram()  +
+  ggtitle("RB Only Difs") +
+  theme_classic()
+ggplotly(plot)
+
+#rite_xlsx(rbOnly, "RedBarnUSGSandPTData.xlsx")
+#make reverse rating curves for each year
+
+# RED BARN 2020 -----------------------------------------------------------
+
+
+rbOnly2020 <- rbOnly %>%
+  filter(year(dateTime) == 2020, 
+         Water_Level_NoIce_ft > 0,
+         !is.na(gageDif))
+#plotting against each other to decide to do a linear model (y = mx+b)
+plot <- rbOnly2020 %>%
+  ggplot(aes(x = USGSGageHeightFt, y = Water_Level_NoIce_ft)) +
+  geom_point() +
+  ggtitle("Red Barn 2020 USGS vs gage height") +
+  theme_classic()
+ggplotly(plot)
+
+model <- lm(Water_Level_NoIce_ft ~ USGSGageHeightFt, data = rbOnly2020)
+
+# See the results
+summary(model)
+#r squared = .8912
+#residuals
+plot(model)
+
+##add line to the plot from before
+intercept_val <- coef(model)[1]
+slope_val <- coef(model)[2]
+
+plot <- rbOnly2020 %>%
+  ggplot(aes(x = USGSGageHeightFt, y = Water_Level_NoIce_ft)) +
+  geom_point() +
+  ggtitle("Red Barn 2020 USGS vs gage height") +
+  theme_classic() +
+  geom_abline(intercept = intercept_val, slope = slope_val, color = "blue", linewidth = 1) 
+#geom_abline(intercept = 0, slope = 1, linetype = "dashed", color = "gray")
+
+ggplotly(plot)
+
+##predicting values
+#get usgs values
+new_usgs_values <- data.frame(USGSGageHeightFt = c(1.2, 1.5, 2.1)) 
+
+# Use the model to predict your site's height
+predicted_gage_heights <- predict(model, newdata = new_usgs_values)
+new_usgs_values$PredictedGageheight <- predicted_gage_heights
+predictedVals <- new_usgs_values
+
+
+# Red bArn 2021 -----------------------------------------------------------
+rbOnly2021 <- rbOnly %>%
+  filter(year(dateTime) == 2021, 
+         Water_Level_NoIce_ft > 0,
+         !is.na(gageDif))
+#plotting against each other to decide to do a linear model (y = mx+b)
+plot <- rbOnly2021 %>%
+  ggplot(aes(x = USGSGageHeightFt, y = Water_Level_NoIce_ft)) +
+  geom_point() +
+  ggtitle("Red Barn 2021 USGS vs gage height") +
+  theme_classic()
+ggplotly(plot)
+
+model <- lm(Water_Level_NoIce_ft ~ USGSGageHeightFt, data = rbOnly2021)
+
+# See the results
+summary(model)
+#r squared = .8912
+#residuals
+plot(model)
+resids <- residuals(model)
+#outliers; need to recalculate for these vals?
+#clean data; no outliers
+#
+
+##flag outliers
+#add residuelas as a column
+rbOnly2021$resids <- residuals(model)
+rbOnly2021$is_outlier <- abs(rbOnly2021$resids) > 3 * sd(rbOnly2021$resids)
+numberOfOutliers <- rbOnly2021 %>%
+  filter(is_outlier) %>%
+  nrow()
+# 3. Check how many you have
+table(rbOnly2021$is_outlier)
+#recalulte model with outliers removed
+rbOnly2021_noOutliers <- rbOnly2021 %>%
+  filter(!is_outlier)
+modelNoOutliersFromModel1 <- lm(Water_Level_NoIce_ft ~ USGSGageHeightFt, data = rbOnly2021_noOutliers)
+
+# See the results
+summary(modelNoOutliersFromModel1)
+
+##add line to the plot from before
+intercept_val <- coef(model)[1]
+slope_val <- coef(model)[2]
+#slope val .8346057
+
+#'No outlier' model values
+intercept_valNoOutliers <- coef(modelNoOutliersFromModel1)[1]
+slope_valNoOutliers <- coef(modelNoOutliersFromModel1)[2]
+
+plot <- rbOnly2021 %>%
+  ggplot(aes(x = USGSGageHeightFt, y = Water_Level_NoIce_ft, color = is_outlier, alpha = .6)) +
+  geom_point() +
+  ggtitle("Red Barn 2021 USGS vs gage height") +
+  theme_classic() +
+  scale_color_manual(values = c("FALSE" = "steelblue", "TRUE" = "red")) +
+  geom_abline(intercept = intercept_val, slope = slope_val, color = "blue", linewidth = 1) +
+  geom_abline(intercept = intercept_valNoOutliers, slope = slope_valNoOutliers, linetype = "dashed", color = "cyan")
+
+ggplotly(plot)
+
+rb2021Analyized <- pressureTransducerQAQCFunction(rbOnly2021)
+
+rb2021Analyized$plotIwthModels
+rb2021Outliers <- rb2021Analyized$subsetDataWithOutliers %>%
+  filter(is_outlier) 
+##predicting values ofr 2021 red barn using model without the outliers
+rb2021Predicted <- rb2021Analyized$subsetDataWithOutliers %>%
+  mutate(predictedValue = predict(rb2021Analyized$noOutliersModelList$noOutliersModel, newdata = .)) 
+
+# #get usgs values
+# new_usgs_values <- data.frame(USGSGageHeightFt = rb2021Outliers$USGSGageHeightFt) 
+# 
+# # Use the model to predict your site's height
+# predicted_gage_heights <- predict(rb2021Analyized$noOutliersModelList$noOutliersModel, newdata = new_usgs_values)
+# new_usgs_values$PredictedGageheight <- predicted_gage_heights
+# predictedVals <- new_usgs_values
+
+
+# red barn 2022 -----------------------------------------------------------
+rbOnly2022 <- rbOnly %>%
+  filter(year(dateTime) == 2022, 
+         Water_Level_NoIce_ft > 0,
+         !is.na(gageDif))
+
+rb2022Analyized <- pressureTransducerQAQCFunction(rbOnly2022)
+
+rb2022Analyized$plotIwthModels
+rb2022WithOutliers <- rb2022Analyized$subsetDataWithOutliers
+
+aprilGrouping <- rb2022WithOutliers %>%
+  filter(predictedValueDif < -.15)
+#date range of april correction
+# 2022-04-02 00:00:00
+# 2022-04-21 08:00:00
+#specify as UTC since that's what the data is in
+start_date <- as.POSIXct("2022-04-02 00:00:00", tz = "UTC")
+end_date   <- as.POSIXct("2022-04-21 08:00:00", tz = "UTC")
+aprilGrouping2 <- rb2022WithOutliers %>%
+  filter(dateTime >= start_date & dateTime <= end_date) 
+
+#avg predicted - actual difference 
+#this is our constant to correct for in our date range
+april2022Rbconstant <- mean(aprilGrouping2$predictedValueDif)
+
+aprilGroupingCorrected <- aprilGrouping2 %>%
+  mutate(AprilcorrectedPtgageValue = Water_Level_NoIce_ft + april2022Rbconstant)
+
+rb2022WithOutliersAprilGroupCorrected <- rb2022WithOutliers %>%
+  #remove old aril data
+  anti_join(aprilGroupingCorrected, by = "dateTime") %>%
+  #make new column for "corrected" data
+  mutate(AprilcorrectedPtgageValue = Water_Level_NoIce_ft) %>%
+  #add back new april data with corrected valyues
+  bind_rows(aprilGroupingCorrected)
+
+rb2022WithOutliersAprilGroupCorrected2 <- rb2022WithOutliersAprilGroupCorrected %>%
+  rename(Water_Level_NoIce_ftBeforeCorection = Water_Level_NoIce_ft, 
+         Water_Level_NoIce_ft = AprilcorrectedPtgageValue)
+#runfunction agaon on new april corrected data
+rb2022AprilCorrectedGroup <- pressureTransducerQAQCFunction(rb2022WithOutliersAprilGroupCorrected2)
+
+rb2022AprilCorrectedGroup$plotIwthModels
+
+
+#normalize to the one where there is the most frequent difference
+rbOnlyFeatured <- rbOnly %>%
+  filter()
+
+
+# (ptdDataWide, "combinedUSGSandPTData.csv")
+
+### 
+allEvents <- combinedData_df_list$All_Events
+
+mergs <- allEvents %>%
+  filter(Species == "MERG")
+
+allEventsAvianOnly<- combinedData_df_list$All_Events %>%
+  dplyr::filter(TAG %in% unique(indiv_datasets_list$avian_preddata$TagID) | Species %in% c("MERG")) 
+
+allEventsAvianExcluded <- combinedData_df_list$All_Events %>%
+  dplyr::filter(!TAG %in% unique(indiv_datasets_list$avian_preddata$TagID), 
+                !Species %in% c("MERG")) 
+
+equals <- allEventsAvianExcluded %>%
+  filter(!Event %in% c("Release", "Recapture", "Recapture and Release", "M1", "M2") ) %>%
+  inner_join(allEventsAvianOnly, by = "Datetime")
+
+
+###########3
+# ONE TIME DALYLIGHT SAVIGNGS STATIONARY CORRECTION
+#actually ended up keeping data as is and applying correction in runscript
+Stationary <- readRDS("./data/WGFP_Stationary_Raw_20260507.rds")
+utmsStationary <- addUTMsAndReformatStationary(Stationary = Stationary)
+
+#Growth rates
+growthRates <- combinedData_df_list$QAQCtables$growthRates
+
+# 10/28/2026 removing biomark data from matt study
+x1 <- Biomark %>%
+  filter(`Reader ID` != "01")
+write_rds(x1, "WGFP_Biomark_Raw_20261006_01dataremoved.rds")
+tagsUnique <- Biomark %>%
+  distinct(`DEC Tag ID`)
+
+fitlered <- Biomark %>%
+  filter(`DEC Tag ID` == "999.000000007425")
+
+###
+my_data <- read_csv("your_file.dat")
+
+x <- release %>%
+  filter(TagID  %in% "23000022641")
+biomark <- indiv_datasets_list$biomarkdata
+x <- biomark %>%
+  mutate(dateTime = ymd_hms(paste(`Scan Date`, `Scan Time`)), 
+         `Download Date` = mdy(`Download Date`)) %>%
+  arrange(`Download Date`) %>%
+  filter(year(`Download Date`) == as.POSIXlt(2026))
+##### seeing if fethermans reelase data is the same as ours
+library(readxl)
+Fetherman_Tag_Releases_MASTER <- read_excel("Tag Releases MASTER.xlsx", 
+                                  sheet = "MASTER 6-26")
+sgRelewase <- indiv_datasets_list$releasedata %>%
+  filter(!Species %in% c("TGM")) %>%
+  select(-Comments)
+# x <- sgRelewase %>%
+#   filter(!str_starts(TagID, "226|230"))
+names(Fetherman_Tag_Releases_MASTER)
+disrepancies1 <- sgRelewase %>%
+  left_join(Fetherman_Tag_Releases_MASTER, by = c("TagID" = "Full Tag #")) %>%
+  select(TagID, Date, Date...2, Species.x, Species.y, Length, Length...4, Weight, Weight...5, ReleaseSite, `Release Location`, Mortality) %>%
+  filter(is.na(Length...4), Species.x != "MERG")
+
+disrepancies2 <- sgRelewase %>%
+  right_join(Fetherman_Tag_Releases_MASTER, by = c("TagID" = "Full Tag #")) %>%
+  select(TagID, Date, Date...2, Species.x, Species.y, Length, Length...4, Weight, Weight...5, ReleaseSite, `Release Location`, Mortality) %>%
+  filter(is.na(Length))
+
+write_csv(disrepancies1, "tagsInOUrDataNotInFethermans.csv")
+write_csv(disrepancies2, "tagsInFethermanDataNotInOurs.csv")
+
+x <- Fetherman_Tag_Releases_MASTER %>%
+  count(`Full Tag #`) %>%
+  filter(n >1)
+
+sgRelease2024 <- sgRelewase %>%
+  mutate(Date = ymd(Date)) %>%
+  filter(year(Date) == 2024)
+cat(x$`Full Tag #`, sep = ", ")
+x <- Fetherman_Tag_Releases_MASTER %>%
+  filter(str_detect(`Full Tag #`, "1382"), `Release Location` == "Kaibab Park")
+
+x1 <- x %>%
+  left_join(sgRelease2024, by = c("Release Location" = "ReleaseSite", "Species", "Length...4" = "Length", "Weight...5" = "Weight")) %>%
+  select(TagID, `Full Tag #`, Date, Date...2, Species, Length...4, Weight...5, `Release Location`, Mortality) 
+write_csv(x1, "Kaibab2024.csv")
+weirdTagSequence <- unique(x$`Full Tag #`)
+cat(weirdTagSequence, sep = ", ")
+
+x2 <- x %>%
+  mutate(CorrectCode = str_replace(`Full Tag #`, "^2260013", "2260003")) %>%
+  filter(!CorrectCode %in% CorrectSGcodes)
+###seeing if there is anything different
+CorrectSGcodes <- c(
+  "226000382868",
+  "226000382921",
+  "226000382769",
+  "226000382827",
+  "226000382842",
+  "226000382792",
+  "226000382773",
+  "226000382865",
+  "226000382771",
+  "226000382916",
+  "226000382857",
+  "226000382823",
+  "226000382979",
+  "226000382809",
+  "226000382977",
+  "226000382888",
+  "226000382821",
+  "226000382815",
+  "226000382758",
+  "226000382901",
+  "226000382785",
+  "226000382925",
+  "226000382997",
+  "226000382938",
+  "226000382982",
+  "226000382861",
+  "226000382933",
+  "226000382810",
+  "226000382894"
+)
+
+## 
+alldata <- combinedData_df_list$All_Detections
+x <- alldata %>%
+  filter(TAG == "230000292262") %>%
+  mutate(Scan_Date2 = ymd(as.character(Scan_Date)))
+utmCRS <- st_crs(32613)
+dataInutms <- sf::st_as_sf(x, coords = c("UTM_X", "UTM_Y"), crs = utmCRS, remove = FALSE)
+#reproject
+
+latLongCRS <- st_crs("+proj=longlat +datum=WGS84 +no_defs") #should be same as +init=epsg:4326
+reproject <- sf::st_transform(dataInutms, latLongCRS) %>%
+  mutate(
+    long = st_coordinates(.)[, "X"],
+    lat = st_coordinates(.)[, "Y"]
+  )
+
+map <- leaflet() %>%
+  addProviderTiles(providers$Esri.WorldImagery,
+                   options = providerTileOptions(maxZoom = 19.5)
+  ) %>% addCircleMarkers(
+    data = reproject,
+    clusterOptions = markerClusterOptions(
+      spiderfyOnMaxZoom = TRUE,
+      spiderfyDistanceMultiplier = 1.8
+    ),
+    lng = ~long, 
+    lat = ~lat,
+    # group = as.character(cat),       # Sets the group name for layer control
+    color = "red",
+    # radius = 5,
+    # stroke = FALSE,
+    # fillOpacity = 0.8,
+    popup = ~paste(
+      reproject$Scan_Date, "<br>"
+      # df_subset$Time, "<br>",
+      # df_subset$Lat_DD, "<br>",
+      # df_subset$Long_DD, "<br>",
+      #df_subset$TagID
+    ) # Optional popup
+  )
+map
+
+x <- combinedData_df_list$All_Detections %>%
+  filter(TAG == "450115000071409")
+
+#
+setdiff(unique(movements$det_type), unique(movements_old$det_type))
+names(movements)
+x1 <- movements %>%
+  right_join(movements_old)
+#######ghost tags 2026
+WGFP_GhostTags2025 <- read_csv("WGFP_GhostTags2025.csv") %>%
+  select(TagID, Analysis, Notes)
+WGFP_GhostTags2026 <- read_csv("WGFP_GhostTags2026.csv") %>%
+  select(TagID, Total)
+
+allNotes <- WGFP_GhostTags2026 %>%
+  left_join(WGFP_GhostTags2025, by = "TagID")
+
+write_csv(allNotes, "GhostTags2026WorkingCopy.csv")
+##############
+#my tags from the sheet i just filled out
+guess_encoding("GhostTags2026_finalpropsed.csv")
+
+GhostTags2026_finalpropsed <- read_csv("GhostTags2026_finalpropsed.csv", locale = locale(encoding = "ISO-8859-1")) %>%
+  mutate(TagID = as.character(TagID))
+
+# already known ghost tags
+ghostTags <- indiv_datasets_list$ghostdata
+#wnat to combine notes
+combinedNotes <- ghostTags %>%
+  left_join(GhostTags2026_finalpropsed, by = "TagID", suffix = c("_ghostTagsNotes", "_NewDataComemnts"))
+  
+write_csv(combinedNotes, "ghostTagsOnlytoCombineNOtes.csv")
+x <- combinedNotes %>%
+  mutate(Notes_NewDataComemnts == Notes_ghostTagsNotes)
+#wan tto get 2 files: one to put in working copy folder
+ghostTagsOnlytoCombineNOtes_Copy <- read_csv("ghostTagsOnlytoCombineNOtes - Copy.csv")
+onlyComments <- ghostTagsOnlytoCombineNOtes_Copy %>%
+  mutate(TagID = as.character(TagID)) %>%
+  select(TagID, Notes_ghostTagsNotes)
+
+#start with working copy
+x <- GhostTags2026_finalpropsed %>%
+  left_join(onlyComments, by = "TagID") %>%
+  arrange(desc(Total), TagID)
+write_csv(x, "fileForWorkingCopyU Drive.csv")
+
+###now make ghost tag file with ghost tags only
+#from wgfp_ghostTags 2026 flagged
+WGFP_GhostTags_new <- read_csv("WGFP_GhostTags_new.csv", 
+                               skip = 7)
+WGFP_GhostTags_new1 <- WGFP_GhostTags_new %>%
+  mutate(TagID = as.character(TagID)) %>%
+  select(TagID, Analysis, Notes) 
+
+ghsotTagsCondsened <- ghostTags %>%
+  select(TagID, GhostDate) %>%
+  right_join(WGFP_GhostTags_new1, by = "TagID")
+
+ghsotTagsCondsened1 <- GhostTags2026_finalpropsed %>%
+  select(TagID, `proposed ghost date`) %>%
+  right_join(ghsotTagsCondsened, by = "TagID") %>%
+  mutate(`proposed ghost date`)
+
+onghostDateCol <- ghsotTagsCondsened1 %>%
+  mutate(GhostDate = coalesce(mdy(`proposed ghost date`), GhostDate)) %>%
+  filter(Analysis %in% c("Confirmed ghost tag", "Likely ghost tag")) %>%
+  mutate(Event = if_else(Analysis == "Confirmed ghost tag", "Ghost", "Ghost?"))
+
+#join with release data
+onghostDateCol1 <- onghostDateCol %>%
+  left_join(indiv_datasets_list$releasedata, by = "TagID", suffix = c("", ".y")) %>%
+  select('TagID', 'Event', 'GhostDate', 'River', 'ReleaseSite', 'Date', 
+  'Time', 'UTM_X', 'UTM_Y', 'Species', 'Length', 'Weight', 'TagType', 'QAQC', 'TagSize', 'Ant', 
+  'FinClip', 'Mortality', 'Notes')
+write_csv(onghostDateCol1, "ghostTagsFinal.csv")
+
+#compare to current ghost tags
+difs1 <- anti_join(ghostTags, onghostDateCol1, by = "TagID")
+difs2 <- anti_join(onghostDateCol1, ghostTags, by = "TagID") 
+
+write_csv(difs2, "tagsToAdd2026.csv")
+write_csv(difs1, "oldtagsToAdd2026.csv")
+
+x <- indiv_datasets_list$releasedata %>%
+  filter(TagID == "230000143145")

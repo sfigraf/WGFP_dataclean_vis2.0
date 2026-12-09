@@ -2,7 +2,7 @@
 #then this function will just be combining everything
 # Create Function
 ## this function is up to date for new antennas 
-All_combined_events_function <- function(Stationary, Mobile, Biomark, Release, Recaptures){
+All_combined_events_function <- function(Stationary, Mobile, Biomark, Release, Recaptures, allPressureTransducerDataWithDischarge, windyGapContinuous){
   
   start_time <- Sys.time()
   startMessage <- "Running All_combined_events_function: Combining and cleaning Stationary, Mobile, Biomark, Release, and Recapture csv inputs."
@@ -35,8 +35,8 @@ All_combined_events_function <- function(Stationary, Mobile, Biomark, Release, R
   
   ###Create one big clean dataset
   condensedWGFP <- Stationary %>%
-    select(DTY, ARR, TAG, SCD, UTM_X, UTM_Y) %>%
-    rename(Scan_Date = DTY, Scan_Time = ARR, Site_Code = SCD, UTM_X = UTM_X, UTM_Y = UTM_Y)
+    select(DTY_DSTcorrected, ARR_DSTcorrected, TAG, SCD, UTM_X, UTM_Y) %>%
+    rename(Scan_Date = DTY_DSTcorrected, Scan_Time = ARR_DSTcorrected, Site_Code = SCD, UTM_X = UTM_X, UTM_Y = UTM_Y)
   
   
   condensedBiomark <- biomarkCleaned %>%
@@ -61,7 +61,7 @@ All_combined_events_function <- function(Stationary, Mobile, Biomark, Release, R
   allDetections <- bind_rows(condensedMobileAndBiomark, condensedWGFP)
   
   cleanedAllDetections <- allDetections %>%
-    filter(Scan_Date >= as.Date("2020-08-06")) %>% #right before the first date of marker tag detections on stationary antennas
+    filter(Scan_Date >= as_date("2020-08-06")) %>% #right before the first date of marker tag detections on stationary antennas
     mutate(
       Scan_DateTime = ymd_hms(paste(Scan_Date, Scan_Time)), 
       Scan_Date = ymd(Scan_Date)) %>%
@@ -142,7 +142,7 @@ All_combined_events_function <- function(Stationary, Mobile, Biomark, Release, R
   #these arguments come from the createFlatFilesRunscript
   condensedAllEventsWithReleaseandEnvironmentalInfo <- combineEnvironmentalandDetectionsData(Detections = condensedAllEventsWithReleaseInfo,
                                              allPressureTransducerDataWithDischarge = allPressureTransducerDataWithDischarge,
-                                             DischargeData = windyGap
+                                             DischargeData = windyGapContinuous
                                              )
   #this is the final df 
   
@@ -172,8 +172,9 @@ All_combined_events_function <- function(Stationary, Mobile, Biomark, Release, R
     arrange(Datetime) 
   
   ####QAQC Stuff
-  ###get growth rates for QAQC tab
-  growthRates <- getGrowthRates(Release = Release, Recaptures = Recaptures)
+  
+  ###get growth rates for QAQC tab 
+  growthRates <- getGrowthRates(Release = Release, Recaptures = Recaptures) 
   
   ###tags released after detections
   
@@ -195,7 +196,8 @@ All_combined_events_function <- function(Stationary, Mobile, Biomark, Release, R
   QAQCtables <- list("tagsWithMoreThan1Release" = tagsWithMoreThan1Release,
                      "detectionsBeforeReleaseEvent" = dataBeforeRelease,
                      "tagsWithMoreThan1Species" = tagsWithMoreThan1Species,
-                     "growthRates" = growthRates)
+                     "growthRates" = growthRates
+  )
 
   df_list <- list("All_Detections" = cleanedAllDetections, 
                   "All_Events_most_relevant" = allEventsRelevantToStations,

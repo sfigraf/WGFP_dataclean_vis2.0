@@ -25,31 +25,32 @@ for (i in list.files("./functions/")) {
   }
 }
 
-for (i in list.files("./miscR/")) {
-  if (grepl(".R", i)) {
-    source(paste0("./miscR/",i))
-  }
-}
+source(paste0("./miscR/map_polygon_readins.R"))
+# for (i in list.files("./miscR/")) {
+#   if (grepl(".R", i)) {
+#     source(paste0("./miscR/",i))
+#   }
+# }
 
 # if column names change in any of these read-ins, might require some modification to code to get them to combine
 # also if you change read.csv to read_csv, it should read in quicker but column names will change
 # could be a later task
-Stationary <- readRDS("./data/WGFP_Stationary_Raw_20251202.rds")
+Stationary <- readRDS("./data/WGFP_Stationary_Raw_20261201.rds")
 
 Mobile <- read.csv("./data/WGFP_Mobile_Detect_AllData.csv" , colClasses= c(rep("character", 14), rep("numeric", 4), rep("character", 3)))
 
-Biomark <- readRDS("./data/WGFP_Biomark_Raw_20251104.rds")
+Biomark <- readRDS("./data/WGFP_Biomark_Raw_20261103.rds")
 
 # need to have tagID as a numeric field in the .csv file in order to be read in correctly as opposed to 2.3E+11 
 
-Release <- read.csv("./data/WGFP_ReleaseData_Master_20251203.csv", na.strings = c(""," ","NA"), colClasses=c(rep("character",7), "numeric", "numeric",rep("character",9))) %>%
+Release <- read.csv("./data/WGFP_ReleaseData_Master_20260715.csv", na.strings = c(""," ","NA"), colClasses=c(rep("character",7), "numeric", "numeric",rep("character",9))) %>%
   janitor::remove_empty()
-Recaptures <- read.csv("./data/WGFP_RecaptureData_Master_20251020.csv", na.strings = c(""," ","NA"), colClasses = c(rep("character", 7), rep("numeric", 2), rep("character", 8))) %>%
+Recaptures <- read.csv("./data/WGFP_RecaptureData_Master_20261104.csv", na.strings = c(""," ","NA"), colClasses = c(rep("character", 7), rep("numeric", 2), rep("character", 8))) %>%
   janitor::remove_empty()
 
 ###Avian predation
 AvianPredation <- read_csv("./data/WGFP_AvianPredation.csv", 
-                           col_types = cols(TagID = col_character(),Comments = col_character()))
+                           col_types = cols(TagID = col_character(), Comments = col_character()))
 #Potential Avian Predated tags
 checkedTags <- read_csv("data/Potential Avian Predated tags.csv") 
 
@@ -76,9 +77,11 @@ names(wgfpMetadata) <- excel_sheets("./data/WGFP Metadata.xlsx")
 pTList <- list()
 
 for (file in list.files("data/PressureTransducer")) {
-  filereadin <- read_csv(file.path("data/PressureTransducer/", file))
-  filename <- na.omit(unique(filereadin$Site))
-  pTList[[filename]] <- filereadin
+  if(endsWith(file, ".csv")){
+    filereadin <- read_csv(file.path("data/PressureTransducer/", file))
+    filename <- na.omit(unique(filereadin$Site))
+    pTList[[filename]] <- filereadin
+  }
 }
 
 #binding all rows and getting names to be the same as the Site Visit Names; 
@@ -116,6 +119,7 @@ end_time = Sys.time()
 ```{r USGSData, include = TRUE, echo = FALSE}
 usgsTime <- Sys.time()
 #reading in USGS data with upt to date data
+
 windyGapDaily <- read_waterdata_daily(monitoring_location_id = "USGS-09034250", #code for windy gap
                        parameter_code = c("00060", "00010"), #this is parameter codes for discharge and celsius water temp; more can be added if needed. https://help.waterdata.usgs.gov/codes-and-parameters/parameters
                        time = c("2020-08-06", Sys.Date())
@@ -129,22 +133,101 @@ windyGapDaily <- windyGapDaily %>%
 
 windyGapDaily <- windyGapDaily %>%
   mutate(WtempF = (tempC * 9/5) + 32)
+
 #sometimes this can fail if USGS is having issues on their end
-#maybe this function readNWISuv should be replaced with read_waterdata_latest_continuous but no error on that yet. monitor
-windyGap <- readNWISuv(siteNumbers = "09034250", #code for windy gap
-                       parameterCd = c("00060", "00010"), #this is parameter code for discharge; more can be added if needed
-                       startDate = "2020-08-06", #if you want to do times it is this format: "2014-10-10T00:00Z",
-                       endDate = Sys.Date(),
-                       tz = "America/Denver")
+###since the new water data continupous only retunrs 3 year datasets, use this from purrr to combine it together
+#Set up total date range, make sure it's in denver timezone or else we'll lose data when getting start/end dates for date chunks
 
-windyGap <- renameNWISColumns(windyGap) %>%
-  mutate(Wtemp_Inst = (Wtemp_Inst * 9/5) + 32) %>%
-  rename(USGSDischarge = Flow_Inst, 
-         USGSWatertemp = Wtemp_Inst)
-#this is to make attaching these readings to detections later
-windyGap$dateTime <- lubridate::force_tz(windyGap$dateTime, tzone = "UTC") 
+archiveUSGS <- "data/flatFilesforApp/USGSData.rds"
+#sometimes old values are QAQC'd and edited so this gives a good buffer (120 days) to capture those values
+lookbackDays <- 120
 
-allPressureTransducerDataWithDischarge <- windyGap[,c("dateTime", "USGSDischarge", "USGSWatertemp")] %>%
+# Determine start date for the current pull
+if (file.exists(archiveUSGS)) {
+  existingUSGSdata <- readRDS(archiveUSGS)
+  archiveUSGScontinuous <- existingUSGSdata$USGS15Min
+
+  fetch_start <- as.character(Sys.Date() - lookbackDays)
+} else {
+  # First time setup: pull everything back to 2020 using chunking with map2_dfr
+  existingUSGSdata <- NULL
+  fetch_start <- "2020-08-06"
+}
+
+fetch_end <- as.character(Sys.Date())
+
+# Fetch data (Chunk only if pulling > 2 years on an initial run)
+fetch_start_time <- as.POSIXct(paste(fetch_start, "00:00:00"), tz = "America/Denver")
+fetch_end_time   <- Sys.time()
+
+# Create the sequence of start dates (every 2 years)
+starts <- seq(from = fetch_start_time, to = fetch_end_time, by = "2 years")
+# Create the sequence of end dates
+# take all the start dates (skipping the first one), subtract 1 day, 
+# and then tack final end_date onto the very end.
+ends   <- c(starts[-1] - 1, fetch_end_time)
+
+#  Loop through the intervals, pull the data, and bind the rows together
+#map2 = map over 2 vectors or lists in parrallel: starts and ends
+#_dfr = return resultting in df by rows, not lists
+rawPullData <- map2_dfr(
+  starts, # Start dates for each chunk
+  ends, # End dates for each chunk
+  #~ means make a anonmymous function
+  ~ read_waterdata_continuous(
+      monitoring_location_id = "USGS-09034250",
+      parameter_code = c("00060", "00010", "00065"),
+      time = c(as.character(.x), as.character(.y))
+  )
+)
+
+newUSGSData <- rawPullData %>%
+  
+  # Translate the numeric codes into human-readable names
+  mutate(
+    parameter_code = replace_values(
+      parameter_code,
+      "00060" ~ "USGSDischarge",
+      "00010" ~ "USGSWatertemp",
+      "00065" ~ "USGSGageHeightFt"
+    )
+  ) %>%
+  # Pivot to wide format
+  pivot_wider(
+    id_cols = c(monitoring_location_id, time),
+    names_from = parameter_code,
+    values_from = value
+  )
+newUSGSDataRenamed <- newUSGSData %>%
+  mutate(USGSWatertemp = (`USGSWatertemp` * 9/5) + 32) %>%
+  rename(dateTime = time)
+
+#this is to make attaching these readings to detections later; doesn't change any data
+newUSGSDataRenamed$dateTime <- lubridate::force_tz(newUSGSDataRenamed$dateTime, tzone = "UTC") 
+if (!is.null(existingUSGSdata)) {
+  # Remove the overlapping window from the existing archive, then append the fresh pull
+  cutoff_time <- as.POSIXct(paste(fetch_start, "00:00:00"), tz = "UTC")
+  
+  windyGapRenamed <- archiveUSGScontinuous %>%
+    filter(dateTime < cutoff_time) %>%
+    bind_rows(newUSGSDataRenamed) %>%
+    arrange(dateTime)
+} else {
+  windyGapRenamed <- newUSGSDataRenamed %>% 
+    arrange(dateTime)
+}
+
+#for joining with WindyGapDaily since windy gap daily doesn't get daily average staff gage readings (code 00065)
+avgGageHeightDaily <- windyGapRenamed %>%
+  group_by(Date = date(dateTime)) %>%
+  summarize(avgDailyGageHeight = round(mean(USGSGageHeightFt, na.rm = T), 2)) %>%
+  #gets rid of NaNs; not really sure it's an issue but ensures unfiromity on data. mostly worreid about how it might get plotted
+  mutate(across(where(is.numeric), ~ifelse(is.nan(.), NA, .)))
+
+windyGapDaily <- windyGapDaily %>%
+  left_join(avgGageHeightDaily, by = "Date")
+
+allPressureTransducerDataWithDischarge <- windyGapRenamed[,c("dateTime", "USGSDischarge", "USGSWatertemp", "USGSGageHeightFt")] %>%
   #we're going to get a "many" relationship here because the discharge is joined to each site reading so it causes each disharge timestamp that has a matching PT logger reading to get multiplied by at least 3 (1 for RB, HP, and CF)
   #another weird thing here: sometimes there is instances where USGSdischarge is recorded twice at the same time ie (2022-11-06 01:00:00)
   #but the values are within like 2 cfs of each other so it seems fine
@@ -155,13 +238,12 @@ allPressureTransducerDataWithDischarge <- windyGap[,c("dateTime", "USGSDischarge
                                           TRUE ~ Water_Level_NoIce_ft)))
 
 allPressureTransducerDataWithDischarge_Long <- allPressureTransducerDataWithDischarge %>%
-  pivot_longer(cols = c(contains("_"), "USGSDischarge", "USGSWatertemp"), names_to = "EnvVariable", values_to = "Reading")
+  pivot_longer(cols = c(contains("_"), "USGSDischarge", "USGSWatertemp", "USGSGageHeightFt"), names_to = "EnvVariable", values_to = "Reading")
 
 usgsTime2 <- Sys.time()
 ```
+
 #### `r paste("Reading in USGS Data took", round(difftime(usgsTime2, usgsTime, units = "mins"), 2), "minutes.")`
-
-
 
 ```{r QAQCduplicateTags, include = FALSE, echo = FALSE}
 #checking if ghost tags have 1 tag entry for each
@@ -199,9 +281,8 @@ if(nrow(problemReleaseTags) > 0){
   problemReleaseTagsMessage <- ""
 }
 ```
-<span style="color:red; font-size: 30px;" >`r problemGhostTagsMessage`</span>
-<span style="color:red; font-size: 30px;" >`r problemAvianPredationTagsMessage`</span>
-<span style="color:red; font-size: 30px;" >`r problemReleaseTagsMessage`</span>
+
+[`r problemGhostTagsMessage`]{style="color:red; font-size: 30px;"} [`r problemAvianPredationTagsMessage`]{style="color:red; font-size: 30px;"} [`r problemReleaseTagsMessage`]{style="color:red; font-size: 30px;"}
 
 ```{r metadatavariables, include=FALSE, echo = FALSE}
 ###Variables that are used throughout the funcitons
@@ -290,7 +371,14 @@ Release <- dummy_rows_list$Release
 
 # Date Wrangling ----------------------------------------------------------
 
-utmsStationary <- addUTMsAndReformatStationary(Stationary = Stationary)
+Stationary_withUTMSDSTCorrected <- addUTMsAndCorrectDSTStationary(Stationary = Stationary, test_tags = test_tags)
+
+##### for 'double tagged" fish, change detections of the "secondary" tag to "main tag ID"
+# as of 11/19/2026 this only affects 228898, gainign more detections because of 272263, but they're the same fish and 228898 is the main tag
+# it has just a few RB detections, so for now we keep it simple: just change entires of 230000272263 to 230000228898
+#if 230000272263 had more than RB detections or there were more tags with issues, this would be a bit more complicated, but it's not
+Stationary_withUTMSDSTCorrected$TAG[Stationary_withUTMSDSTCorrected$TAG == "230000272263"] <- "230000228898"
+
 
 # this readies raw files to be put into functions as well as displayed on Indivudal Datasets Page
 Mobile <- Mobile %>%
@@ -322,12 +410,16 @@ GhostTags <- GhostTags %>%
 ```
 
 ```{r wrangling, include = FALSE, echo = FALSE}
-######################## DATA WRANGLING
+######################## DATA WRANGLING/COMBINING
 
 #putting detection data into a function that cleans and readies data for wrangling, display, filtering, mapping, plotting
-AllCombinedEvents <- All_combined_events_function(Stationary = utmsStationary, Mobile = Mobile, Release = Release, Biomark = Biomark, Recaptures = Recaptures)
+AllCombinedEvents <- All_combined_events_function(Stationary = Stationary_withUTMSDSTCorrected, 
+                                                  Mobile = Mobile, Release = Release, Biomark = Biomark, Recaptures = Recaptures, 
+                                                  allPressureTransducerDataWithDischarge = allPressureTransducerDataWithDischarge, 
+                                                  windyGapContinuous = windyGapRenamed)
 
-Cleaned_Stationary_FishdetectionsOnly <- utmsStationary %>%
+Cleaned_Stationary_FishdetectionsOnly <- Stationary_withUTMSDSTCorrected %>%
+  select(DTY_DSTcorrected, ARR_DSTcorrected, TAG, SCD, UTM_X, UTM_Y) %>%
   filter(grepl("^230|^226", TAG))
 
 
@@ -353,12 +445,10 @@ enc_hist_wide_df <- enc_hist_wide_list$enc_wide_list$encountersAndRelease_wide_s
 # applies get_movements_function
 Movements_list <- get_movements_function(combined_events_stations, dailyUSGSData = windyGapDaily, eventsWithPeriodsSelect = encounterMARKStates$eventsWithPeriodsSelectForMovementJoining, wgfpMetadata$TimePeriods)
 
-
-
 # ### Avian Predation: grouping together different methods of finding avian predated fish
 avianPredationList <- avianPredationListFunction(All_Events = AllCombinedEvents$df_list$All_Events, 
                                        AvianPredation = AvianPredation, 
-                                       enc_hist_wide_listPossibleAvianPredation = enc_hist_wide_list$enc_wide_list$possibleAvianPredation, 
+                                       enc_hist_wide_listPossibleAvianPredation = enc_hist_wide_list$enc_wide_list$predationList, #predationList
                                        encounterMARKStates = encounterMARKStates, 
                                        Movements_list = Movements_list, ghostdata = GhostTags, 
                                        checkedTags = checkedTags)
@@ -400,7 +490,7 @@ indiv_datasets_list_og <- list(
   "ghostdata" = GhostTags,
   "avian_preddata" = AvianPredation, 
   "PTDataRawCombined" = allPressureTransducerData,
-  "USGSData15Min" = windyGap,
+  "USGSData15Min" = windyGapRenamed,
   "SiteVisitDataCombined" = WGFP_SiteVisits_FieldData
 )
 
@@ -426,7 +516,7 @@ PTData <- list(
 )
 
 USGSData <- list(
-  "USGS15Min" = windyGap, 
+  "USGS15Min" = windyGapRenamed, 
   "USGSDaily" = windyGapDaily
 )
 
@@ -440,9 +530,13 @@ SiteVisitData <- list(
 ```
 
 #### `r AllCombinedEvents$endMessage`
+
 #### `r DailyDetectionsStationsStates$endMessage`
+
 #### `r encounterMARKStates$endMessage`
+
 #### `r enc_hist_wide_list$endMessage`
+
 #### `r Movements_list$message`
 
 ```{r qaqcTables, echo = FALSE, results='asis'}
@@ -471,12 +565,22 @@ if (nrow(DailyDetectionsStationsStates$spatialList$noState) > 0) {
   DT::datatable(DailyDetectionsStationsStates$spatialList$noState)
 }
 
+if (nrow(DailyDetectionsStationsStates$spatialList$noState) > 0) {
+  cat('<span style="color:red; font-size: 30px;"><strong>The following tags could not be assigned a state (aside from TGM) because their boundary was outside the states polygon: </strong></span><br><br>')
+  DT::datatable(DailyDetectionsStationsStates$spatialList$noState)
+}
+ReleaseQAQC <- cleanedRelease %>%
+  filter(Species != "TGM", 
+  !str_starts(TagID, "226|230"))
+if (nrow(ReleaseQAQC) > 0) {
+  cat('<span style="color:red; font-size: 30px;"><strong>The following tags in the release file do not start with 230 or 226: </strong></span><br><br>')
+  cat(unique(ReleaseQAQC$TagID), sep = ", ")
+}
+
 
 ```
 
-
-<span style="color:red; font-size: 30px;" >`r encounterMARKStates$timePeriodsMessage`</span>
-
+[`r encounterMARKStates$timePeriodsMessage`]{style="color:red; font-size: 30px;"}
 
 ```{r saveFiles, include = FALSE, echo=FALSE}
 saveFilestartTime <- Sys.time()
@@ -496,6 +600,7 @@ allFlatFiles <- list(
 )
 
 for(filename in names(allFlatFiles)){
+  print(filename)
   saveRDS(allFlatFiles[[filename]], paste0("data/flatFilesforApp/", filename, ".rds"))
 }
 saveFilesEndTime <- Sys.time()
@@ -506,4 +611,5 @@ whole_doc_endTime <- Sys.time()
 ```
 
 #### `r savingFilesEndMessage`
+
 ## `r paste("The whole document took", round(whole_doc_endTime-whole_doc_startTime,2), "minutes to run.  Flat Files are saved to the flat files directory and the data vis app is ready to run with the most updated data.")`
