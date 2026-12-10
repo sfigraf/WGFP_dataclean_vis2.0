@@ -89,7 +89,7 @@ for (file in list.files("data/PressureTransducer")) {
 allPressureTransducerData <- bind_rows(pTList) %>%
   ####DATETIME_local is the DST corrected row
   mutate(DateTime = lubridate::mdy_hm(DateTime_local)) %>%
-  select(-DateTime_raw) %>%
+  select(-DateTime_raw, -DateTime_local) %>%
   left_join(distinct(wgfpMetadata$AntennaMetadata[, c("PressureTransducerSiteName", "DetectionDistanceSiteName")]), by = c("Site" = "PressureTransducerSiteName")) %>%
   select(Site = DetectionDistanceSiteName, everything(), -Site)
 
