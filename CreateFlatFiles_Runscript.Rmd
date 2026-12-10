@@ -87,7 +87,9 @@ for (file in list.files("data/PressureTransducer")) {
 #binding all rows and getting names to be the same as the Site Visit Names; 
 #important for assigning colors to sites and getting them to show up on graph
 allPressureTransducerData <- bind_rows(pTList) %>%
-  mutate(DateTime = lubridate::mdy_hm(DateTime)) %>%
+  ####DATETIME_local is the DST corrected row
+  mutate(DateTime = lubridate::mdy_hm(DateTime_local)) %>%
+  select(-DateTime_raw) %>%
   left_join(distinct(wgfpMetadata$AntennaMetadata[, c("PressureTransducerSiteName", "DetectionDistanceSiteName")]), by = c("Site" = "PressureTransducerSiteName")) %>%
   select(Site = DetectionDistanceSiteName, everything(), -Site)
 
