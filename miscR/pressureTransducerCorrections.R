@@ -178,7 +178,8 @@ plot <- plotReady %>%
   theme(legend.position = "bottom", legend.direction = "vertical")
 
 plot
-ggplotly(plot)
+x <- ggplotly(plot)
+saveWidget(x, file = "allData_RBCorrections.html", selfcontained = TRUE)
 #subset because that one plot is huge
 plotReady2020 <- plotReady %>%
   filter(year(dateTime) == 2020)
@@ -366,8 +367,121 @@ plot <- plotReady2025 %>%
 
 ggplotly(plot)
 
-plotReady2020 <- plotReady %>%
-  filter(year(dateTime) == 2020)
+plotReady2026 <- plotReady %>%
+  filter(year(dateTime) == 2026)
+
+plot <- plotReady2026 %>%
+  ggplot(aes(x = dateTime, y = Water_Level, color = Normalization_Method)) +
+  geom_point(alpha = 0.5, size = 1) + # alpha = 0.5 makes points slightly transparent so you can see overlap
+  theme_minimal() +
+  scale_color_manual(
+    values = c(
+      "Water_Level_NoIce_ft" = "gray60",                     # Raw data in gray
+      "USGSGageHeightFt" = "cyan",
+      "normalizedWaterLevelBySlopeNormalized" = "blue",      # Option B in blue
+      "normalizedWaterLevelByOffset" = "red"                 # Option A in red
+    ),
+    labels = c(
+      "Raw Data (NoIce)", 
+      "USGS Hitching Post Gage",
+      "Slope & Offset Correction",
+      "Offset Correction Only"
+    )
+  ) +
+  labs(
+    title = "Comparison of Normalization Methods Over Time",
+    x = "Date",
+    y = "Water Level (ft)",
+    color = "Legend"
+  ) +
+  theme(legend.position = "bottom", legend.direction = "vertical")
+
+ggplotly(plot)
+
+
+# 2026 red barn scratch ---------------------------------------------------
+
+library(dplyr)
+#rbOnly from line 120 ish above
+rbCalsOnly <- calibrationDates %>%
+  filter(Site == "Red Barn")
+rbOnlyWithChunks <- rbOnly %>%
+  left_join(
+    rbCalsOnly, 
+    by = join_by(
+      #site_name == site_name,
+      dateTime >= DataCalStart,
+      dateTime <= DataCalEnd
+    )
+  ) 
+# 1. Flag stable baseflow hours (low rate of change at both gages)
+df_flagged <- rbOnlyWithChunks %>%
+  arrange(dateTime) %>%
+  mutate(
+    chunk_id = paste(DataCalStart, DataCalEnd, sep = "_to_"),
+    usgs_change = abs(USGSGageHeightFt - lag(USGSGageHeightFt)),
+    site_change = abs(Water_Level_NoIce_ft - lag(Water_Level_NoIce_ft)),
+    # Adjust 0.02 ft/hr threshold if your stream is very flashy or very large
+    is_baseflow = !is.na(usgs_change) & usgs_change <= 0.02 & site_change <= 0.02
+  ) %>%
+  relocate(is_baseflow, site_change, usgs_change, .after = gageDif)
+# good baseflow: like 9/15/201 to 11/9/2021
+
+# 2. Compute the median datum difference (USGS - Site) during baseflow per chunk
+chunk_offsets <- df_flagged %>%
+  filter(is_baseflow) %>%
+  group_by(chunk_id, DataCalStart, DataCalEnd) %>%
+  summarise(
+    n_baseflow_hrs = n(),
+    median_gageDif = median(gageDif, na.rm = TRUE),
+    iqr_gageDif = IQR(gageDif, na.rm = TRUE), # Spread check: > 0.15 ft suggests drift or storm noise
+    .groups = "drop"
+  ) %>%
+  arrange(DataCalStart)
+
+# Plot all baseflow gageDif across the 6 years to inspect step jumps and within-chunk drift
+x <- ggplot(df_flagged %>% filter(is_baseflow), aes(x = dateTime, y = gageDif, color = chunk_id)) +
+  geom_point(alpha = 0.3, size = 0.8) +
+  geom_hline(
+    data = chunk_offsets,
+    aes(yintercept = median_gageDif, color = chunk_id),
+    linewidth = 1
+  ) +
+  labs(
+    title = "Baseflow Datum Offset (USGS - Site) by Calibration Chunk",
+    y = "gageDif (ft)",
+    x = NULL
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+ggplotly(x)
+# chunk_offsets <- df_flagged %>%
+#   group_by(chunk_id, DataCalStart, DataCalEnd) %>%
+#   summarise(
+#     n_baseflow_hrs = sum(is_baseflow, na.rm = TRUE),
+#     # Fall back to all points in chunk if a short chunk has < 24 baseflow hours
+#     median_gageDif = if (n_baseflow_hrs >= 24) {
+#       median(gageDif[is_baseflow], na.rm = TRUE)
+#     } else {
+#       median(gageDif, na.rm = TRUE)
+#     },
+#     sdGageDif = sd(gageDif),
+#     .groups = "drop"
+#   ) %>%
+#   arrange(DataCalStart)
+# 
+# # 3. Pick your master anchor datum (e.g., Chunk 1, or change row index to your best-surveyed chunk)
+# anchor_offset <- chunk_offsets$median_gageDif[1]
+# 
+# # 4. Shift all chunks to align with the anchor datum
+# df_corrected <- df_flagged %>%
+#   left_join(chunk_offsets %>% select(chunk_id, median_gageDif, n_baseflow_hrs), by = "chunk_id") %>%
+#   mutate(
+#     # How much this chunk's datum drifted from the anchor chunk's datum
+#     datum_shift_ft = median_gageDif - anchor_offset,
+#     Water_level_corrected_ft = Water_Level_NoIce_ft + datum_shift_ft
+#   )
+
 # print(final_table)
 # write_csv(final_table, "firstModelResultsNoOutliersRedBarn.csv")
 # rbOnly2022 <- rbOnly %>%
@@ -557,6 +671,7 @@ hitchingPostModelTableResults <- modelListData(allHPTransducerQAQC)
 
 allHPTransducerQAQC$`Hitching Post_4`$flowModelList$dailyFlowModelList$ggplotly
 allHPTransducerQAQC$`Hitching Post_4`$USGSGageHeightList$plotIwthModels
+allHPTransducerQAQC$`Hitching Post_20`
 # Confluence --------------------------------------------------------------
 
 #correlated to hydrology
@@ -581,7 +696,10 @@ cf2025Filtered <- cfOnly %>%
 together <- cf2025Filtered %>%
   left_join(reconFlow1, by = c("date1" = "Date")) %>%
   ggplot(aes(x = CFFlow, y = dailyGageHegith)) +
-  geom_point()
+  geom_point()  +
+  labs(
+    title = paste(start_date, "to", end_date)
+  )
 
 ### correlation when not averaged at all?
 cf2025Filtered <- cfOnly %>%
@@ -592,7 +710,10 @@ cf2025Filtered <- cfOnly %>%
 together <- cf2025Filtered %>%
   left_join(reconFlow1, by = "Date") %>%
   ggplot(aes(x = CFFlow, y = Water_Level_NoIce_ft)) +
-  geom_point()
+  geom_point() +
+  labs(
+    title = paste(start_date, "to", end_date)
+  )
 
 ###testing function on comfulence data
 start_date <- as.POSIXct("2023-03-05 12:00:00", tz = "UTC")
