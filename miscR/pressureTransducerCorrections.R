@@ -440,21 +440,465 @@ chunk_offsets <- df_flagged %>%
   arrange(DataCalStart)
 
 # Plot all baseflow gageDif across the 6 years to inspect step jumps and within-chunk drift
-x <- ggplot(df_flagged %>% filter(is_baseflow), aes(x = dateTime, y = gageDif, color = chunk_id)) +
-  geom_point(alpha = 0.3, size = 0.8) +
-  geom_hline(
-    data = chunk_offsets,
-    aes(yintercept = median_gageDif, color = chunk_id),
-    linewidth = 1
-  ) +
+# x <- ggplot(df_flagged %>% filter(is_baseflow), aes(x = dateTime, y = gageDif, color = chunk_id)) +
+#   geom_point(alpha = 0.3, size = 0.8) +
+#   geom_hline(
+#     data = chunk_offsets,
+#     aes(yintercept = median_gageDif, color = chunk_id),
+#     linewidth = 1
+#   ) +
+#   labs(
+#     title = "Baseflow Datum Offset (USGS - Site) by Calibration Chunk",
+#     y = "gageDif (ft)",
+#     x = NULL
+#   ) +
+#   theme_minimal() +
+#   theme(legend.position = "none")
+# ggplotly(x)
+
+mid_iqr_chunks <- chunk_offsets %>%
+  filter(iqr_gageDif >= 0.10 & iqr_gageDif <= 0.20) %>%
+  pull(chunk_id)
+
+x <- df_flagged %>%
+  filter(is_baseflow, chunk_id %in% mid_iqr_chunks) %>%
+  ggplot(aes(x = dateTime, y = gageDif)) +
+  geom_point(alpha = 0.4, size = 0.8) +
+  geom_smooth(method = "lm", color = "red", se = FALSE) +
+  facet_wrap(~ chunk_id, scales = "free_x") +
+  labs(title = "Checking 0.10 - 0.20 ft IQR Chunks for Drift vs. Seasonal Wave", y = "gageDif (ft)", x = NULL) +
+  theme_minimal()
+ggplotly(x)
+#### chunk ID
+anchor_offset <- chunk_offsets %>%
+  filter(chunk_id == "2022-11-02 11:00:00_to_2022-11-15 23:00:00") %>% # or use slice(1) for the first chunk
+  pull(median_gageDif)
+
+df_corrected <- df_flagged %>%
+  left_join(chunk_offsets %>% select(chunk_id, median_gageDif, iqr_gageDif), by = "chunk_id") %>%
+  mutate(
+    # Shift moves each chunk's median baseflow offset to match anchor_offset
+    constant_shift_ft = median_gageDif - anchor_offset,
+    
+    # Apply to flat chunks (IQR <= 0.14)
+    Water_level_corrected_ft = if_else(
+      iqr_gageDif <= 0.05,
+      Water_Level_NoIce_ft + constant_shift_ft,
+      NA_real_ # Leaves higher-IQR/drifting chunks flagged for separate handling
+    )
+  )
+
+library(dplyr)
+library(ggplot2)
+
+anchor_id <- "2022-11-02 11:00:00_to_2022-11-15 23:00:00"
+
+anchor_val <- chunk_offsets %>%
+  filter(chunk_id == anchor_id) %>%
+  pull(median_gageDif)
+
+df_corrected %>%
+  filter(is_baseflow, !is.na(Water_level_corrected_ft)) %>%
+  mutate(corrected_gageDif = USGSGageHeightFt - Water_level_corrected_ft) %>%
+  ggplot(aes(x = dateTime, y = corrected_gageDif, color = chunk_id)) +
+  geom_point(alpha = 0.35, size = 0.8) +
+  geom_hline(yintercept = anchor_val, linetype = "dashed", color = "black", linewidth = 0.8) +
   labs(
-    title = "Baseflow Datum Offset (USGS - Site) by Calibration Chunk",
-    y = "gageDif (ft)",
+    title = "Post-Correction Baseflow Offset (Should Align on Dashed Anchor Line)",
+    subtitle = paste("Anchored to:", anchor_id),
+    y = "USGS - Corrected Site Level (ft)",
     x = NULL
   ) +
   theme_minimal() +
   theme(legend.position = "none")
+
+ggplot(df_corrected, aes(x = dateTime)) +
+  geom_line(aes(y = USGSGageHeightFt, color = "USGS Upstream Gage"), alpha = 0.6, linewidth = 0.4) +
+  geom_line(aes(y = Water_level_corrected_ft, color = "Corrected Site Level (IQR <= 0.14)"), linewidth = 0.5) +
+  scale_color_manual(values = c("USGS Upstream Gage" = "gray55", "Corrected Site Level (IQR <= 0.14)" = "#0072B2")) +
+  labs(
+    title = "6-Year Hydrograph: Corrected Flat Chunks vs. USGS Gage",
+    y = "Water Level (ft)",
+    x = NULL,
+    color = NULL
+  ) +
+  theme_minimal() +
+  theme(legend.position = "top")
+
+# Replace with the DataCalStart timestamp of a boundary between two flat chunks
+boundary_date <- as.POSIXct("2022-11-02 11:00:00", tz = attr(df_corrected$dateTime, "tzone"))
+#check boundary chunks around 7 days of dates to see if there's still any "jumps" in the data around chunk boundaries. we want tnone
+df_corrected %>%
+  filter(dateTime >= boundary_date - as.difftime(7, units = "days"),
+         dateTime <= boundary_date + as.difftime(7, units = "days")) %>%
+  ggplot(aes(x = dateTime)) +
+  geom_line(aes(y = Water_Level_NoIce_ft, color = "Raw (HOBOware)"), linetype = "dashed") +
+  geom_line(aes(y = Water_level_corrected_ft, color = "Corrected"), linewidth = 0.8) +
+  geom_vline(xintercept = boundary_date, color = "red", linetype = "dotted") +
+  labs(
+    title = "Chunk Boundary Check (+/- 7 Days)",
+    y = "Water Level (ft)",
+    x = NULL,
+    color = NULL
+  ) +
+  theme_minimal() +
+  theme(legend.position = "top")
+####### rest of chunks
+library(dplyr)
+library(ggplot2)
+
+high_iqr_chunks <- chunk_offsets %>%
+  filter(iqr_gageDif > 0.14) %>%
+  pull(chunk_id)
+
+x <- df_flagged %>%
+  filter(is_baseflow, chunk_id %in% high_iqr_chunks) %>%
+  ggplot(aes(x = dateTime, y = gageDif)) +
+  geom_point(alpha = 0.4, size = 0.8, color = "#D55E00") +
+  geom_smooth(method = "lm", color = "black", se = FALSE, linewidth = 0.7) +
+  facet_wrap(~ chunk_id, scales = "free_x") +
+  labs(
+    title = "Diagnosing Chunks with IQR > 0.05 ft (Baseflow Only)",
+    subtitle = "Diagonal ramp = linear drift | Sudden step = mid-chunk bump | Gentle wave = seasonal stage shift",
+    y = "gageDif (USGS - Site, ft)",
+    x = NULL
+  ) +
+  theme_minimal()
+
+x
+
+#chunks good to go with just offset:
+c("2023-06-01_to_2023-07-14 23:00:00", "2024-04-02 14:00:00_to_2024-08-06 10:00:00")
+# List the chunk_ids that show a clear diagonal drift ramp
+drift_chunks <- c("2021-11-18_to_2022-03-27 12:00:00", "2025-04-01 12:00:00_to_2025-11-03 11:00:00", 
+                  "2026-04-08 12:00:00_to_2026-11-03 11:00:0")
+
+# Fit linear time-drift models on baseflow points for each drifting chunk
+drift_models <- df_flagged %>%
+  filter(is_baseflow, chunk_id %in% drift_chunks) %>%
+  group_by(chunk_id) %>%
+  summarise(
+    # Convert POSIXct to numeric hours from chunk start to avoid huge slope numbers
+    t0 = min(dateTime),
+    drift_slope = coef(lm(gageDif ~ as.numeric(difftime(dateTime, min(dateTime), units = "hours"))))[2],
+    drift_intercept = coef(lm(gageDif ~ as.numeric(difftime(dateTime, min(dateTime), units = "hours"))))[1],
+    .groups = "drop"
+  )
+###
+
+anchor_id <- "2022-11-02 11:00:00_to_2022-11-15 23:00:00"
+anchor_offset <- chunk_offsets %>%
+  filter(chunk_id == anchor_id) %>%
+  pull(median_gageDif)
+
+# Chunks with IQR > 0.14 that showed a seasonal wave (flat trendline) rather than drift
+seasonal_constant_chunks <- setdiff(high_iqr_chunks, drift_chunks)
+
+df_final <- df_flagged %>%
+  left_join(chunk_offsets %>% select(chunk_id, median_gageDif, iqr_gageDif), by = "chunk_id") %>%
+  left_join(drift_models, by = "chunk_id") %>%
+  mutate(
+    # Calculate time-varying offset for drifting chunks, or constant offset for flat/seasonal chunks
+    estimated_gageDif = case_when(
+      chunk_id %in% drift_chunks ~ drift_intercept + drift_slope * as.numeric(difftime(dateTime, t0, units = "hours")),
+      TRUE ~ median_gageDif
+    ),
+    applied_shift_ft = estimated_gageDif - anchor_offset,
+    Water_level_corrected_ft = Water_Level_NoIce_ft + applied_shift_ft,
+    correction_method = case_when(
+      chunk_id %in% drift_chunks ~ "linear_drift",
+      iqr_gageDif <= 0.14 ~ "constant_flat",
+      TRUE ~ "constant_seasonal"
+    )
+  )
+######### final plot
+anchor_id <- "2022-11-02 11:00:00_to_2022-11-15 23:00:00"
+
+anchor_offset <- chunk_offsets %>%
+  filter(chunk_id == anchor_id) %>%
+  pull(median_gageDif)
+
+df_final %>%
+  filter(is_baseflow) %>%
+  mutate(corrected_gageDif = USGSGageHeightFt - Water_level_corrected_ft) %>%
+  ggplot(aes(x = dateTime, y = corrected_gageDif, color = chunk_id)) +
+  geom_point(alpha = 0.35, size = 0.8) +
+  geom_hline(yintercept = anchor_offset, linetype = "dashed", color = "black", linewidth = 0.8) +
+  labs(
+    title = "Final 6-Year Baseflow Offset Alignment (All Chunks)",
+    subtitle = paste("All chunks centered on anchor:", anchor_id),
+    y = "USGS - Corrected Site Level (ft)",
+    x = NULL
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+###suammry tablke
+library(dplyr)
+
+chunk_summary_table <- df_final %>%
+  group_by(chunk_id, DataCalStart, DataCalEnd, correction_method) %>%
+  summarise(
+    total_hrs = n(),
+    baseflow_hrs = sum(is_baseflow, na.rm = TRUE),
+    
+    # Pre-correction median baseflow offset
+    raw_median_gageDif_ft = round(median(gageDif[is_baseflow], na.rm = TRUE), 3),
+    
+    # Shift applied (constant chunks have a single number; linear_drift shows start -> end)
+    shift_start_ft = round(first(applied_shift_ft), 3),
+    shift_end_ft   = round(last(applied_shift_ft), 3),
+    median_shift_ft = round(median(applied_shift_ft, na.rm = TRUE), 3),
+    
+    # Post-correction median baseflow offset (should equal anchor_offset across all chunks)
+    corrected_median_gageDif_ft = round(
+      median((USGSGageHeightFt - Water_level_corrected_ft)[is_baseflow], na.rm = TRUE),
+      3
+    ),
+    .groups = "drop"
+  ) %>%
+  arrange(DataCalStart) %>%
+  mutate(
+    # Readable summary string showing single shift vs. drift range
+    shift_summary_ft = if_else(
+      correction_method == "linear_drift",
+      paste0(shift_start_ft, " to ", shift_end_ft),
+      as.character(median_shift_ft)
+    )
+  ) %>%
+  select(
+    chunk_id,
+    correction_method,
+    baseflow_hrs,
+    raw_median_gageDif_ft,
+    shift_summary_ft,
+    corrected_median_gageDif_ft
+  )
+
+library(ggplot2)
+x <- df_final %>%
+  filter(Water_Level_NoIce_ft)
+library(ggplot2)
+
+library(ggplot2)
+
+x <- df_final %>%
+  #filter(dateTime > as.POSIXct("2026-01-01 00:00:00")) %>%
+  ggplot(aes(x = dateTime)) +
+  # 1. Upstream USGS gage in the background
+  geom_line(
+    aes(y = USGSGageHeightFt, color = "USGS Upstream Gage"),
+    linewidth = 0.35,
+    alpha = 0.55,
+    na.rm = TRUE
+  ) +
+  # 2. Original uncorrected site water level (Before)
+  geom_line(
+    aes(y = Water_Level_NoIce_ft, color = "Original (Before)"),
+    linewidth = 0.35,
+    alpha = 0.55,
+    na.rm = TRUE
+  ) +
+  # 3. Corrected site water level colored by method (After)
+  geom_line(
+    aes(y = Water_level_corrected_ft, color = correction_method, group = 1),
+    linewidth = 0.5,
+    na.rm = TRUE
+  ) +
+  scale_x_datetime(date_breaks = "6 months", date_labels = "%b %Y") +
+  scale_color_manual(
+    values = c(
+      "USGS Upstream Gage" = "gray70",
+      "Original (Before)"  = "#CC79A7",
+      "constant_flat"      = "#0072B2",
+      "constant_seasonal"  = "#009E73",
+      "linear_drift"       = "#D55E00"
+    ),
+    labels = c(
+      "USGS Upstream Gage" = "USGS Upstream Gage",
+      "Original (Before)"  = "Original (Before)",
+      "constant_flat"      = "After: Constant (Flat)",
+      "constant_seasonal"  = "After: Constant (Seasonal)",
+      "linear_drift"       = "After: Linear Drift"
+    )
+  ) +
+  labs(
+    title = "6-Year Water Level: Before vs. After Correction & USGS Gage",
+    subtitle = "Datum-aligned to 2022-11-02 – 2022-11-15 reference period",
+    x = NULL,
+    y = "Water Level (ft)",
+    color = NULL
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "top",
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    panel.grid.minor = element_blank()
+  )
+x
 ggplotly(x)
+####### same thing just consolidated
+library(dplyr)
+library(ggplot2)
+
+# ==============================================================================
+# STEP 1: Isolate Baseflow & Build Calibration Chunk Summary Spreadsheet
+# ==============================================================================
+df_flagged <- rbOnlyWithChunks %>%
+  arrange(dateTime) %>%
+  mutate(
+    chunk_id = paste(DataCalStart, DataCalEnd, sep = "_to_"),
+    usgs_change = abs(USGSGageHeightFt - lag(USGSGageHeightFt)),
+    site_change = abs(Water_Level_NoIce_ft - lag(Water_Level_NoIce_ft)),
+    is_baseflow = !is.na(usgs_change) & usgs_change <= 0.02 & site_change <= 0.02
+  )
+
+chunk_spreadsheet <- df_flagged %>%
+  filter(is_baseflow) %>%
+  group_by(chunk_id, DataCalStart, DataCalEnd) %>%
+  summarise(
+    baseflow_hrs = n(),
+    median_gageDif = median(gageDif, na.rm = TRUE),
+    iqr_gageDif = IQR(gageDif, na.rm = TRUE),
+    needs_visual_review = iqr_gageDif > 0.10,
+    .groups = "drop"
+  ) %>%
+  arrange(DataCalStart)
+
+# Export initial chunk spreadsheet for review
+write.csv(chunk_spreadsheet, "calibration_chunks_iqr_review.csv", row.names = FALSE)
+
+# ==============================================================================
+# STEP 2: Visually Inspect Suspect Chunks (IQR > 0.10 ft)
+# ==============================================================================
+suspect_chunks <- chunk_spreadsheet %>%
+  filter(needs_visual_review) %>%
+  pull(chunk_id)
+
+ggplot(df_flagged %>% filter(is_baseflow, chunk_id %in% suspect_chunks),
+       aes(x = dateTime, y = gageDif)) +
+  geom_point(alpha = 0.4, size = 0.8, color = "#D55E00") +
+  geom_smooth(method = "lm", color = "black", se = FALSE, linewidth = 0.7) +
+  facet_wrap(~ chunk_id, scales = "free_x") +
+  labs(
+    title = "Suspect Chunks (IQR > 0.10 ft): Seasonal Wave vs. Linear Drift",
+    y = "gageDif (USGS - Site, ft)",
+    x = NULL
+  ) +
+  theme_minimal()
+
+# ==============================================================================
+# STEP 3: Fit Linear Drift Models & Apply Anchor-Based Corrections
+# ==============================================================================
+# Specify your verified anchor chunk and any chunks confirmed to have linear drift
+anchor_id <- "2022-11-02 11:00:00_to_2022-11-15 23:00:00"
+drift_chunks <- c("2021-11-18_to_2022-03-27 12:00:00", "2025-04-01 12:00:00_to_2025-11-03 11:00:00", 
+                  "2026-04-08 12:00:00_to_2026-11-03 11:00:0")
+anchor_offset <- chunk_spreadsheet %>%
+  filter(chunk_id == anchor_id) %>%
+  pull(median_gageDif)
+
+drift_models <- df_flagged %>%
+  filter(is_baseflow, chunk_id %in% drift_chunks) %>%
+  group_by(chunk_id) %>%
+  summarise(
+    t0 = min(dateTime),
+    drift_intercept = coef(lm(gageDif ~ as.numeric(difftime(dateTime, min(dateTime), units = "hours"))))[1],
+    drift_slope = coef(lm(gageDif ~ as.numeric(difftime(dateTime, min(dateTime), units = "hours"))))[2],
+    .groups = "drop"
+  )
+
+df_final <- df_flagged %>%
+  left_join(chunk_spreadsheet %>% select(chunk_id, median_gageDif, iqr_gageDif), by = "chunk_id") %>%
+  left_join(drift_models, by = "chunk_id") %>%
+  mutate(
+    estimated_gageDif = case_when(
+      chunk_id %in% drift_chunks ~ drift_intercept + drift_slope * as.numeric(difftime(dateTime, t0, units = "hours")),
+      TRUE ~ median_gageDif
+    ),
+    applied_shift_ft = estimated_gageDif - anchor_offset,
+    Water_level_corrected_ft = Water_Level_NoIce_ft + applied_shift_ft,
+    correction_method = case_when(
+      chunk_id %in% drift_chunks ~ "linear_drift",
+      iqr_gageDif <= 0.10 ~ "constant_flat",
+      TRUE ~ "constant_seasonal"
+    )
+  )
+
+x <- df_final %>%
+  #filter(dateTime > as.POSIXct("2025-01-01 00:00:00") & dateTime < as.POSIXct("2026-01-01 00:00:00")) %>%
+  ggplot(aes(x = dateTime)) +
+  # 1. Upstream USGS gage in the background
+  geom_line(
+    aes(y = USGSGageHeightFt, color = "USGS Upstream Gage"),
+    linewidth = 0.35,
+    alpha = 0.55,
+    na.rm = TRUE
+  ) +
+  # 2. Original uncorrected site water level (Before)
+  geom_line(
+    aes(y = Water_Level_NoIce_ft, color = "Original (Before)"),
+    linewidth = 0.35,
+    alpha = 0.55,
+    na.rm = TRUE
+  ) +
+  # 3. Corrected site water level colored by method (After)
+  geom_line(
+    aes(y = Water_level_corrected_ft, color = correction_method, group = 1),
+    linewidth = 0.5,
+    na.rm = TRUE
+  ) +
+  scale_x_datetime(date_breaks = "6 months", date_labels = "%b %Y") +
+  scale_color_manual(
+    values = c(
+      "USGS Upstream Gage" = "gray70",
+      "Original (Before)"  = "#CC79A7",
+      "constant_flat"      = "#0072B2",
+      "constant_seasonal"  = "#009E73",
+      "linear_drift"       = "#D55E00"
+    ),
+    labels = c(
+      "USGS Upstream Gage" = "USGS Upstream Gage",
+      "Original (Before)"  = "Original (Before)",
+      "constant_flat"      = "After: Constant (Flat)",
+      "constant_seasonal"  = "After: Constant (Seasonal)",
+      "linear_drift"       = "After: Linear Drift"
+    )
+  ) +
+  labs(
+    title = "6-Year Water Level: Before vs. After Correction & USGS Gage",
+    subtitle = "Datum-aligned to 2022-11-02 – 2022-11-15 reference period",
+    x = NULL,
+    y = "Water Level (ft)",
+    color = NULL
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "top",
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    panel.grid.minor = element_blank()
+  )
+x
+ggplotly(x)
+
+# ==============================================================================
+# STEP 4: Export Final Audit Log & Corrected Time Series
+# ==============================================================================
+final_audit_table <- df_final %>%
+  group_by(chunk_id, DataCalStart, DataCalEnd, correction_method) %>%
+  summarise(
+    baseflow_hrs = sum(is_baseflow, na.rm = TRUE),
+    raw_median_gageDif_ft = round(median(gageDif[is_baseflow], na.rm = TRUE), 3),
+    shift_start_ft = round(first(applied_shift_ft), 3),
+    shift_end_ft = round(last(applied_shift_ft), 3),
+    corrected_median_gageDif_ft = round(
+      median((USGSGageHeightFt - Water_level_corrected_ft)[is_baseflow], na.rm = TRUE), 3
+    ),
+    .groups = "drop"
+  ) %>%
+  arrange(DataCalStart)
+
+write.csv(final_audit_table, "final_chunk_correction_log.csv", row.names = FALSE)
+write.csv(df_final, "water_level_6yr_corrected.csv", row.names = FALSE)
 # chunk_offsets <- df_flagged %>%
 #   group_by(chunk_id, DataCalStart, DataCalEnd) %>%
 #   summarise(
