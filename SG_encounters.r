@@ -4362,15 +4362,15 @@ names(Fetherman_Tag_Releases_MASTER)
 disrepancies1 <- sgRelewase %>%
   left_join(Fetherman_Tag_Releases_MASTER, by = c("TagID" = "Full Tag #")) %>%
   select(TagID, Date, Date...2, Species.x, Species.y, Length, Length...4, Weight, Weight...5, ReleaseSite, `Release Location`, Mortality) %>%
-  filter(is.na(Length...4), Species.x != "MERG")
+  filter(is.na(Length...4), Species.x != "MERG", Mortality != 1)
 
 disrepancies2 <- sgRelewase %>%
   right_join(Fetherman_Tag_Releases_MASTER, by = c("TagID" = "Full Tag #")) %>%
   select(TagID, Date, Date...2, Species.x, Species.y, Length, Length...4, Weight, Weight...5, ReleaseSite, `Release Location`, Mortality) %>%
   filter(is.na(Length))
 
-write_csv(disrepancies1, "tagsInOUrDataNotInFethermans.csv")
-write_csv(disrepancies2, "tagsInFethermanDataNotInOurs.csv")
+write_csv(disrepancies1, "tagsInOUrDataNotInFethermans_2.csv")
+write_csv(disrepancies2, "tagsInFethermanDataNotInOurs_2.csv")
 
 x <- Fetherman_Tag_Releases_MASTER %>%
   count(`Full Tag #`) %>%
@@ -4425,6 +4425,154 @@ CorrectSGcodes <- c(
   "226000382810",
   "226000382894"
 )
+
+EF_Recaptures_MASTER_1_ <- read_excel("EF Recaptures MASTER (1).xlsx", 
+                                      col_types = c("text", "date", "text", 
+                                                    "text", "text", "text", "text", "text", 
+                                                    "text", "text", "date", "numeric", 
+                                                    "numeric", "numeric", "text", "text", 
+                                                    "text", "text", "date", "numeric", 
+                                                    "numeric", "numeric", "text", "date", 
+                                                    "numeric", "numeric", "numeric", 
+                                                    "text", "date", "numeric", "numeric", 
+                                                    "numeric", "text", "date", "numeric", 
+                                                    "numeric"))
+# get in same format as mine
+library(dplyr)
+library(tidyr)
+
+df_clean <- EF_Recaptures_MASTER_1_ %>%
+  # 1. Remove empty spacer columns (if they contain only NAs)
+  select(-any_of(c("...9", "...17", "...22", "...27", "...32"))) %>%
+  
+  # 2. Standardize names into variable_eventNumber format
+  rename(
+    # Fish-level metadata (stays constant across all rows for a fish)
+    species        = `Species`,
+    tag_size       = `Tag Size`,
+    short_tag      = `Short Tag #`,
+    full_tag       = `Full Tag #`,
+    new_tag_size   = `New Tag Size`,
+    new_short_tag  = `New Tag Short #`,
+    new_full_tag   = `New Full Tag #`,
+    
+    # Event 0: Initial Release
+    location_0     = `Release Location`,
+    date_0         = `Date...2`,
+    length_0       = `Length...4`,
+    weight_0       = `Weight...5`,
+    
+    # Event 1: Recapture 1
+    location_1     = `Recapture Location...10`,
+    date_1         = `Date...11`,
+    length_1       = `Length...12`,
+    weight_1       = `Weight...13`,
+    
+    # Event 2: Recapture 2
+    location_2     = `Recapture Location...18`,
+    date_2         = `Date...19`,
+    length_2       = `Length...20`,
+    weight_2       = `Weight...21`,
+    
+    # Event 3: Recapture 3
+    location_3     = `Recapture Location...23`,
+    date_3         = `Date...24`,
+    length_3       = `Length...25`,
+    weight_3       = `Weight...26`,
+    
+    # Event 4: Recapture 4
+    location_4     = `Recapture Location...28`,
+    date_4         = `Date...29`,
+    length_4       = `Length...30`,
+    weight_4       = `Weight...31`,
+    
+    # Event 5: Recapture 5
+    location_5     = `Recapture Location...33`,
+    date_5         = `Date...34`,
+    length_5       = `Length...35`,
+    weight_5       = `Weight...36`
+  )
+x <- df_clean %>%
+  filter(!is.na(length_0) & is.na(suppressWarnings(as.numeric(length_0)))) %>%
+  select(full_tag, length_0)
+
+df_long_converted <- df_clean %>%
+  mutate(
+    # Force all length and weight columns to numeric (double)
+    across(starts_with(c("length_", "weight_")), ~ as.numeric(as.character(.))),
+    
+    # Prevent the same type-mismatch error on your date columns
+    across(starts_with("date_"), as.Date)
+  ) %>%
+  pivot_longer(
+    cols = matches("_[0-9]+$"),
+    names_to = c(".value", "capture_event"),
+    names_sep = "_"
+  ) %>%
+  filter(!is.na(date) | !is.na(location) | !is.na(length) | !is.na(weight)) %>%
+  mutate(capture_event = as.integer(capture_event))
+df_long_converted2 <- df_long_converted %>%
+  filter(capture_event > 0)
+
+df2_ready <- df_long_converted2 %>%
+  select(
+    tag = full_tag,       # Change to short_tag if df_1's TagID uses short tags
+    capture_event,
+    date,
+    length,
+    weight,
+    species,
+    site = location
+  ) %>%
+  mutate(
+    across(c(tag, species, site), ~ str_trim(as.character(.))),
+    date = as.Date(date),
+    across(c(length, weight), as.numeric)
+  )
+# 2. Prepare df_1 (your original long dataframe)
+df1_ready <- sgRecaps %>%
+  select(
+    tag     = TagID,
+    date    = Date,
+    length  = Length,
+    weight  = Weight,
+    species = Species,
+    site    = RecaptureSite,
+    river   = River          # Kept in case you need to combine River + RecaptureSite
+  ) %>%
+  mutate(
+    across(c(tag, species, site, river), ~ str_trim(as.character(.))),
+    date = as.Date(date),
+    across(c(length, weight), as.numeric)
+  ) %>%
+  # Create capture_event (1, 2, 3...) ordered chronologically per fish
+  arrange(tag, date) %>%
+  group_by(tag) %>%
+  mutate(capture_event = row_number()) %>%
+  ungroup()
+in_sgRecaps_only <- anti_join(df1_ready, df2_ready, by = c("tag", "capture_event"))
+in_fethermanData_only <- anti_join(df2_ready, df1_ready, by = c("tag", "capture_event"))
+
+write_csv(in_sgRecaps_only, "in_sgRecaps_only.csv")
+sgRecaps <- indiv_datasets_list$recapdata %>%
+  select(-Comments)
+# x <- sgRelewase %>%
+#   filter(!str_starts(TagID, "226|230"))
+names(EF_Recaptures_MASTER_1_)
+disrepancies1 <- sgRecaps %>%
+  left_join(EF_Recaptures_MASTER_1_, by = c("TagID" = "Full Tag #")) %>%
+  select(TagID, Date, Date...2, Species.x, Species.y, Length, Length...4, Weight, Weight...5, ReleaseSite, `Release Location`, Mortality) %>%
+  filter(is.na(Length...4), Species.x != "MERG", Mortality != 1)
+
+disrepancies2 <- sgRecaps %>%
+  right_join(EF_Recaptures_MASTER_1_, by = c("TagID" = "Full Tag #")) %>%
+  select(TagID, Date, Date...2, Species.x, Species.y, Length, Length...4, Weight, Weight...5, ReleaseSite, `Release Location`, Mortality) %>%
+  filter(is.na(Length))
+
+write_csv(disrepancies1, "tagsInOUrDataNotInFethermans_2.csv")
+write_csv(disrepancies2, "tagsInFethermanDataNotInOurs_2.csv")
+
+
 
 ## 
 alldata <- combinedData_df_list$All_Detections

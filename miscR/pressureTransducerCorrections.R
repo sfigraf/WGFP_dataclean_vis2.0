@@ -1309,3 +1309,88 @@ CUModelTableResults <- modelListData(allCUTransducerQAQC, flowModel = TRUE)
 CUModelTableResults2 <- CUModelTableResults %>%
   filter(model_type %in% c("dailyFlowModelList", "allDataFlowModelList")) %>%
   pivot_wider(id_cols = site_name, names_from = model_type, values_from = c("slope_val", "intercept_val"))
+#### putting them together with relevant columns after saving
+
+# Aggregating -------------------------------------------------------------
+
+
+base_dir <- if (dir.exists("../data/PressureTransducer/PressureTransducerCorrections/Outputs")) {
+  "../data/PressureTransducer/PressureTransducerCorrections/Outputs"
+} else {
+  "data/PressureTransducer/PressureTransducerCorrections/Outputs"
+}
+
+if (!dir.exists(base_dir)) {
+  stop(paste("Cannot find directory:", normalizePath(base_dir, mustWork = FALSE),
+             "\nCurrent working directory is:", getwd()))
+}
+sites <- c("RB", "HP", "CF", "CS", "CD", "CU")
+
+site_labels <- c(
+  "RB" = "Red Barn (RB)",
+  "HP" = "Hitching Post (HP)",
+  "CF" = "Confluence (CF)",
+  "CS" = "Connectivity Side Channel (CS)",
+  "CD" = "Connectivity Downstream (CD)",
+  "CU" = "Connectivity Upstream (CU)"
+)
+
+target_cols <- c(
+  "Site", "dateTime", "USGSDischarge", "USGSGageHeightFt",
+  "Water_Level_NoIce_ft", "gageDif", "DataCalStart", "DataCalEnd",
+  "ref_flow", "RefStage_ft", "applied_shift_ft",
+  "Water_level_corrected_ft", "correction_method"
+)
+
+load_site_data <- function(site_code) {
+  file_path <- file.path(
+    base_dir,
+    site_code,
+    paste0(site_code, "_water_level_6yr_corrected.csv")
+  )
+  
+  if (!file.exists(file_path)) {
+    warning(paste("File not found:", file_path))
+    return(NULL)
+  }
+  
+  df <- read_csv(file_path, show_col_types = FALSE)
+  
+  # Ensure Site column exists and matches folder code
+  df$Site <- site_code
+  
+  # Standardize any `ref_flow_*` column (e.g., ref_flow_cfs, ref_flow_CUs) -> `ref_flow`
+  ref_flow_col <- grep("^ref_flow", names(df), value = TRUE)
+  if (length(ref_flow_col) > 0) {
+    df <- df %>% rename(ref_flow = all_of(ref_flow_col[1]))
+  }
+  
+  # Calculate raw gageDif if not already saved in the CSV
+  if (!"gageDif" %in% names(df)) {
+    if ("RefStage_ft" %in% names(df) && any(!is.na(df$RefStage_ft))) {
+      df$gageDif <- df$RefStage_ft - df$Water_Level_NoIce_ft
+    } else if ("USGSGageHeightFt" %in% names(df)) {
+      df$gageDif <- df$USGSGageHeightFt - df$Water_Level_NoIce_ft
+    }
+  }
+  
+  # Add any missing expected columns as NA so all 6 sites bind cleanly
+  missing_cols <- setdiff(target_cols, names(df))
+  for (col in missing_cols) {
+    df[[col]] <- NA
+  }
+  
+  df %>%
+    select(all_of(target_cols)) %>%
+    mutate(
+      dateTime = as.POSIXct(dateTime, tz = "UTC"),
+      across(
+        c(USGSDischarge, USGSGageHeightFt, Water_Level_NoIce_ft, gageDif,
+          ref_flow, RefStage_ft, applied_shift_ft, Water_level_corrected_ft),
+        as.numeric
+      ),
+      across(c(Site, DataCalStart, DataCalEnd, correction_method), as.character)
+    )
+}
+
+all_sites_df <- map_dfr(sites, load_site_data)

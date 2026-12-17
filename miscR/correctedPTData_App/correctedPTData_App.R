@@ -6,8 +6,8 @@ library(lubridate)
 library(ggplot2)
 library(plotly)
 
-base_dir <- if (dir.exists("../data/PressureTransducer/PressureTransducerCorrections/Outputs")) {
-  "../data/PressureTransducer/PressureTransducerCorrections/Outputs"
+base_dir <- if (dir.exists("../../data/PressureTransducer/PressureTransducerCorrections/Outputs")) {
+  "../../data/PressureTransducer/PressureTransducerCorrections/Outputs"
 } else {
   "data/PressureTransducer/PressureTransducerCorrections/Outputs"
 }
@@ -89,7 +89,6 @@ load_site_data <- function(site_code) {
 }
 
 all_sites_df <- map_dfr(sites, load_site_data)
-print(nrow(all_sites_df))
 # ==============================================================================
 # 2. SHINY USER INTERFACE
 # ==============================================================================
@@ -127,7 +126,7 @@ ui <- fluidPage(
           "Original (Before) Only" = "original",
           "Overlay Both"           = "both"
         ),
-        selected = "both"
+        selected = "original"
       ),
       
       # 4. Reference Overlays
@@ -140,7 +139,7 @@ ui <- fluidPage(
           "USGS Discharge (cfs, Right)"    = "USGSDischarge",
           "Reference Flow (cfs, Right)"    = "ref_flow"
         ),
-        selected = c("USGSGageHeightFt", "RefStage_ft")
+        selected = c("USGSGageHeightFt")
       ),
       
       # 5. Outlier Spike Filter
@@ -160,7 +159,7 @@ ui <- fluidPage(
           "Interactive (ggplotly with Hover)" = "plotly",
           "Static High-Res (ggplot)"          = "ggplot"
         ),
-        selected = "plotly"
+        selected = "ggplot"
       )
     ),
     
@@ -198,7 +197,7 @@ server <- function(input, output, session) {
     }
   })
   
-  # Reactive filtered dataset
+  # Reactive filtered dataset with custom hover text for EVERY trace
   filtered_data <- reactive({
     req(input$selected_site, input$date_range)
     
@@ -219,25 +218,53 @@ server <- function(input, output, session) {
     
     df %>%
       mutate(
-        hover_text = paste0(
-          "<b>Site:</b> ", Site, "<br>",
-          "<b>Date/Time:</b> ", format(dateTime, "%Y-%m-%d %H:%M"), "<br>",
+        dt_fmt = format(dateTime, "%Y-%m-%d %H:%M"),
+        hover_corrected = paste0(
+          "<b>Site:</b> ", Site, " (Corrected)<br>",
+          "<b>Date/Time:</b> ", dt_fmt, "<br>",
           "<b>Corrected WL:</b> ", round(Water_level_corrected_ft, 3), " ft<br>",
           "<b>Original WL:</b> ", round(Water_Level_NoIce_ft, 3), " ft<br>",
           "<b>Raw gageDif:</b> ", round(gageDif, 3), " ft<br>",
           "<b>Applied Shift:</b> ", round(applied_shift_ft, 3), " ft<br>",
           "<b>Method:</b> ", correction_method, "<br>",
           "<b>Cal Chunk:</b> ", DataCalStart, " to ", DataCalEnd
+        ),
+        hover_original = paste0(
+          "<b>Original (Before)</b><br>",
+          "<b>Date/Time:</b> ", dt_fmt, "<br>",
+          "<b>Original WL:</b> ", round(Water_Level_NoIce_ft, 3), " ft<br>",
+          "<b>Raw gageDif:</b> ", round(gageDif, 3), " ft"
+        ),
+        hover_usgs_stage = paste0(
+          "<b>USGS Gage Height</b><br>",
+          "<b>Date/Time:</b> ", dt_fmt, "<br>",
+          "<b>Stage:</b> ", round(USGSGageHeightFt, 3), " ft"
+        ),
+        hover_ref_stage = paste0(
+          "<b>Reconstructed Stage (from Flow)</b><br>",
+          "<b>Date/Time:</b> ", dt_fmt, "<br>",
+          "<b>Expected Stage (RefStage_ft):</b> ", round(RefStage_ft, 3), " ft<br>",
+          "<b>Source Flow:</b> ", round(ref_flow, 1), " cfs"
+        ),
+        hover_usgs_flow = paste0(
+          "<b>USGS Discharge</b><br>",
+          "<b>Date/Time:</b> ", dt_fmt, "<br>",
+          "<b>Discharge:</b> ", round(USGSDischarge, 1), " cfs"
+        ),
+        hover_ref_flow = paste0(
+          "<b>Reference Flow</b><br>",
+          "<b>Date/Time:</b> ", dt_fmt, "<br>",
+          "<b>Flow:</b> ", round(ref_flow, 1), " cfs<br>",
+          "<b>Converted Stage:</b> ", round(RefStage_ft, 3), " ft"
         )
       )
   })
   
-  # Build the core ggplot object
+  # Build the core ggplot object with hover points on all active layers
   build_plot <- reactive({
     df <- filtered_data()
     validate(need(nrow(df) > 0, "No data available for this site and date range."))
     
-    # Calculate scaling factor if any flow/discharge overlay is checked
     max_stage <- max(
       c(df$Water_level_corrected_ft, df$Water_Level_NoIce_ft,
         df$USGSGageHeightFt, df$RefStage_ft),
@@ -254,59 +281,84 @@ server <- function(input, output, session) {
     
     p <- ggplot(df, aes(x = dateTime))
     
-    # --- Reference Stage Overlays ---
+    # --- 1. USGS Gage Height (ft) ---
     if ("USGSGageHeightFt" %in% input$ref_overlays && any(!is.na(df$USGSGageHeightFt))) {
-      p <- p + geom_line(
-        aes(y = USGSGageHeightFt, color = "USGS Gage Height (ft)"),
-        linewidth = 0.4, alpha = 0.65, na.rm = TRUE
-      )
+      p <- p +
+        geom_line(
+          aes(y = USGSGageHeightFt, color = "USGS Gage Height (ft)"),
+          linewidth = 0.4, alpha = 0.65, na.rm = TRUE
+        ) +
+        geom_point(
+          aes(y = USGSGageHeightFt, color = "USGS Gage Height (ft)", text = hover_usgs_stage),
+          size = 0.4, alpha = 0.01, na.rm = TRUE
+        )
     }
     
+    # --- 2. Reconstructed Reference Stage (ft) ---
     if ("RefStage_ft" %in% input$ref_overlays && any(!is.na(df$RefStage_ft))) {
-      p <- p + geom_line(
-        aes(y = RefStage_ft, color = "Reconstructed Stage (ft)"),
-        linewidth = 0.4, alpha = 0.65, na.rm = TRUE
-      )
+      p <- p +
+        geom_line(
+          aes(y = RefStage_ft, color = "Reconstructed Stage (ft)"),
+          linewidth = 0.4, alpha = 0.65, na.rm = TRUE
+        ) +
+        geom_point(
+          aes(y = RefStage_ft, color = "Reconstructed Stage (ft)", text = hover_ref_stage),
+          size = 0.4, alpha = 0.01, na.rm = TRUE
+        )
     }
     
-    # --- Reference Discharge / Flow Overlays (Scaled) ---
+    # --- 3. USGS Discharge (cfs, scaled) ---
     if ("USGSDischarge" %in% input$ref_overlays && any(!is.na(df$USGSDischarge))) {
-      p <- p + geom_line(
-        aes(y = USGSDischarge / flow_scale, color = "USGS Discharge (cfs)"),
-        linewidth = 0.35, alpha = 0.50, na.rm = TRUE
-      )
+      p <- p +
+        geom_line(
+          aes(y = USGSDischarge / flow_scale, color = "USGS Discharge (cfs)"),
+          linewidth = 0.35, alpha = 0.50, na.rm = TRUE
+        ) +
+        geom_point(
+          aes(y = USGSDischarge / flow_scale, color = "USGS Discharge (cfs)", text = hover_usgs_flow),
+          size = 0.4, alpha = 0.01, na.rm = TRUE
+        )
     }
     
+    # --- 4. Reference Flow (cfs, scaled) ---
     if ("ref_flow" %in% input$ref_overlays && any(!is.na(df$ref_flow))) {
-      p <- p + geom_line(
-        aes(y = ref_flow / flow_scale, color = "Reference Flow (cfs)"),
-        linewidth = 0.35, alpha = 0.50, na.rm = TRUE
-      )
+      p <- p +
+        geom_line(
+          aes(y = ref_flow / flow_scale, color = "Reference Flow (cfs)"),
+          linewidth = 0.35, alpha = 0.50, na.rm = TRUE
+        ) +
+        geom_point(
+          aes(y = ref_flow / flow_scale, color = "Reference Flow (cfs)", text = hover_ref_flow),
+          size = 0.4, alpha = 0.01, na.rm = TRUE
+        )
     }
     
-    # --- Original Water Level (Before) ---
+    # --- 5. Original Water Level (Before) ---
     if (input$wl_mode %in% c("original", "both")) {
-      p <- p + geom_line(
-        aes(y = Water_Level_NoIce_ft, color = "Original (Before)"),
-        linewidth = 0.45, alpha = 0.65, na.rm = TRUE
-      )
+      p <- p +
+        geom_line(
+          aes(y = Water_Level_NoIce_ft, color = "Original (Before)"),
+          linewidth = 0.45, alpha = 0.65, na.rm = TRUE
+        ) +
+        geom_point(
+          aes(y = Water_Level_NoIce_ft, color = "Original (Before)", text = hover_original),
+          size = 0.4, alpha = 0.01, na.rm = TRUE
+        )
     }
     
-    # --- Corrected Water Level (After, colored by correction_method) ---
+    # --- 6. Corrected Water Level (After, colored by correction_method) ---
     if (input$wl_mode %in% c("corrected", "both")) {
       p <- p +
         geom_line(
           aes(y = Water_level_corrected_ft, color = correction_method, group = 1),
           linewidth = 0.6, na.rm = TRUE
         ) +
-        # Invisible/subtle points carry rich hover tooltips cleanly in ggplotly
         geom_point(
-          aes(y = Water_level_corrected_ft, color = correction_method, text = hover_text),
+          aes(y = Water_level_corrected_ft, color = correction_method, text = hover_corrected),
           size = 0.4, alpha = 0.01, na.rm = TRUE
         )
     }
     
-    # Y-axis (with secondary flow axis if flow is active)
     if (has_flow) {
       p <- p + scale_y_continuous(
         name = "Water Level (ft)",
@@ -351,7 +403,7 @@ server <- function(input, output, session) {
         panel.grid.minor = element_blank()
       )
   })
-  
+
   # Dynamically render either ggplotly or static ggplot
   output$plot_container <- renderUI({
     if (input$plot_engine == "plotly") {
